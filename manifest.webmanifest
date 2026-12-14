@@ -1,0 +1,30 @@
+{
+  "name": "野球人生🎰",
+  "short_name": "野球人生",
+  "description": "高校野球から大学・社会人・独立リーグ、プロキャリアまで進める無料の野球人生ゲーム。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05081c",
+  "theme_color": "#05081c",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
