@@ -7,8 +7,8 @@
    ・caches.match が reject してもネットワークへフォールバックする。
    ・ナビゲーションは正規キー（./index.html）を取得し、オフライン時は
      キャッシュ済み index.html を返す。
-   ※ ゲームを更新したら CACHE_NAME のバージョンを上げること（例: yjs-pwa-v4）。 */
-var CACHE_NAME = "yjs-pwa-v4";
+   ※ ゲームを更新したら CACHE_NAME のバージョンを上げること（例: yjs-pwa-v5）。 */
+var CACHE_NAME = "yjs-pwa-v5";
 var CORE_ASSETS = [
   "./index.html",
   "./og-image.png",
