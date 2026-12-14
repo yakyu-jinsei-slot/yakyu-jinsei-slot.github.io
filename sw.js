@@ -7,8 +7,11 @@
    ・caches.match が reject してもネットワークへフォールバックする。
    ・ナビゲーションは正規キー（./index.html）を取得し、オフライン時は
      キャッシュ済み index.html を返す。
-   ※ ゲームを更新したら CACHE_NAME のバージョンを上げること（例: yjs-pwa-v5）。 */
-var CACHE_NAME = "yjs-pwa-v5";
+   ※ ゲームを更新したら、下の CACHE_NAME の末尾の版数を1つ上げること。
+     （版数の文字列はこのファイル内で CACHE_NAME の行にだけ書く。
+       コメント等に同じ文字列を書くと、単純置換でコメント側だけ書き換わり
+       CACHE_NAME が上がらない事故になるため） */
+var CACHE_NAME = "yjs-pwa-v6";
 var CORE_ASSETS = [
   "./index.html",
   "./og-image.png",
@@ -52,6 +55,15 @@ self.addEventListener("install", function (event) {
       });
     }).then(function () {
       return self.skipWaiting();
+    }).catch(function (err) {
+      /* install 失敗時は空（index.html なし）の自キャッシュを掃除してから失敗させる。
+         index.html が入っている場合は残す（activate 側の保護と整合）。 */
+      return caches.open(CACHE_NAME).then(function (cache) {
+        return cache.match(indexKey());
+      }).then(function (hasIndex) {
+        if (!hasIndex) return caches.delete(CACHE_NAME);
+        return undefined;
+      }).catch(function () { return undefined; }).then(function () { throw err; });
     })
   );
 });
@@ -117,15 +129,24 @@ self.addEventListener("fetch", function (event) {
   });
   event.waitUntil(network.then(function () {}, function () {}));
 
+  /* 自キャッシュだけを検索する（旧キャッシュ削除に失敗しても古い版を返さない） */
+  function ownMatch(k) {
+    return caches.open(CACHE_NAME).then(function (cache) { return cache.match(k); });
+  }
   event.respondWith(
-    caches.match(key).then(function (cached) {
+    ownMatch(key).then(function (cached) {
       if (cached) return cached;
       return network;
     }).catch(function () {
       return network;
     }).catch(function () {
       if (req.mode === "navigate") {
-        return caches.match(indexKey()).then(function (cached) {
+        /* 自キャッシュ優先。自キャッシュに無くネットワークも失敗したときだけ
+           旧キャッシュへフォールバックする（真っ白より旧版表示を優先）。 */
+        return ownMatch(indexKey()).then(function (cached) {
+          if (cached) return cached;
+          return caches.match(indexKey());
+        }).then(function (cached) {
           return cached || Response.error();
         }).catch(function () { return Response.error(); });
       }
