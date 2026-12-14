@@ -310,10 +310,31 @@ h1{font-size:22px;line-height:1.15}
 #s0 details{margin-top:2px}
 #s0 summary{min-height:32px;padding:4px 0}
 }
+/* v8 team/display/pro fixes */
+.teamRow.auto select{border-color:#3aa0ff}
+.teamRow.weak select{border-color:#ffb71a!important;box-shadow:0 0 0 1px #ffb71a}
+.teamRow select{min-height:44px}
+.teamRow select:disabled{opacity:.55}
+#s0 .big{min-height:44px}
+#s0 summary,.savedCardItem summary,.albumDetail summary{min-height:44px;display:flex;align-items:center}
+.panelClose{min-height:44px}
+.albumPosChips button{min-height:44px}
+.cardActions .tg,.cardActions .delCardBtn,.albumDetail .tg,.delCardBtn{min-height:44px}
+.savedCardItem>.tg{display:block;width:100%;margin-top:6px;min-height:44px;white-space:normal;line-height:1.35}
+button[data-rank-unavailable]:disabled{opacity:.55}
+#rankUnavailable{display:none;margin-top:6px;text-align:center}
+#teamBtnRow:has(#rankBtn:disabled)+#rankUnavailable{display:block}
+.albumItem.invalidCard,.savedCardItem.invalidCard{border-color:#ffb71a}
+.invalidBadge{color:#ffb71a;font-weight:800;white-space:nowrap}
+.teamNotice{display:flex;gap:8px;align-items:flex-start}
+.teamNotice>span{flex:1}
+.cardActions{flex-wrap:wrap}.cardActions .rankReason{flex-basis:100%}
+.teamNotice button{flex:none;min-height:44px;padding:6px 10px;border-radius:999px;border:1px solid #3aa0ff;background:#0a1030;color:var(--tx)}
+@media(max-height:720px){#s0 .big{min-height:44px}#s0 summary{min-height:44px}.positionSlot{min-height:44px}}
 </style></head><body><div id="app"><div id="mh"></div>
 <section id="s0" class="scr on"><div class="mu" style="margin-top:8px">同い年の高校球児 41,000人</div><h1>野球人生スロット</h1>
 <div class="box"><label class="mu" for="nm">名前</label><input id="nm" placeholder="空欄ならランダムな名前" maxlength="10"><div class="positionIntro">次の人生のポジションを選ぶ（カード詳細は選手アルバムで見られます）</div><div class="positionBoard" id="positionBoard" aria-label="野球の守備位置選択"><button class="positionSlot" data-pos="左翼手" type="button" aria-label="左翼手を選択（次の人生のポジション）"><span class="positionSlotLabel">左翼手</span><small>新しい選手を始める</small></button><button class="positionSlot" data-pos="中堅手" type="button" aria-label="中堅手を選択（次の人生のポジション）"><span class="positionSlotLabel">中堅手</span><small>新しい選手を始める</small></button><button class="positionSlot" data-pos="右翼手" type="button" aria-label="右翼手を選択（次の人生のポジション）"><span class="positionSlotLabel">右翼手</span><small>新しい選手を始める</small></button><button class="positionSlot" data-pos="三塁手" type="button" aria-label="三塁手を選択（次の人生のポジション）"><span class="positionSlotLabel">三塁手</span><small>新しい選手を始める</small></button><button class="positionSlot" data-pos="遊撃手" type="button" aria-label="遊撃手を選択（次の人生のポジション）"><span class="positionSlotLabel">遊撃手</span><small>新しい選手を始める</small></button><button class="positionSlot" data-pos="二塁手" type="button" aria-label="二塁手を選択（次の人生のポジション）"><span class="positionSlotLabel">二塁手</span><small>新しい選手を始める</small></button><button class="positionSlot" data-pos="一塁手" type="button" aria-label="一塁手を選択（次の人生のポジション）"><span class="positionSlotLabel">一塁手</span><small>新しい選手を始める</small></button><button class="positionSlot" data-pos="投手" type="button" aria-label="投手を選択（次の人生のポジション）"><span class="positionSlotLabel">投手</span><small>新しい選手を始める</small></button><button class="positionSlot" data-pos="捕手" type="button" aria-label="捕手を選択（次の人生のポジション）"><span class="positionSlotLabel">捕手</span><small>新しい選手を始める</small></button></div><div class="fieldCaption" id="fieldCaption">選択中：中堅手</div></div><select id="pos" style="display:none"></select>
-<button class="big" id="cont" style="display:none;background:linear-gradient(#8fd1ff,#3aa0ff);box-shadow:0 5px 0 #1b64a8;color:#06203a"></button><button class="big" id="go">はじめる</button><button class="big" id="selBtn" style="background:linear-gradient(#ffd24a,#ffb71a);box-shadow:0 5px 0 #a86e00;color:#3a2400">大学セレクションで遊ぶ</button><div class="mu" id="selHint" style="text-align:center">選択中ポジションで挑戦（投手9球・5枚／野手5打席・3出塁で合格）。本編セーブに影響なし</div><div id="cardBtnRow"><button class="big" id="albumBtn" aria-expanded="false" aria-controls="albumPanel" style="background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">選手アルバム</button><button class="big" id="cardsBtn" aria-expanded="false" aria-controls="cardsPanel" style="display:none;background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">プロ入り選手</button></div><div id="albumPanel" class="box" role="region" aria-label="選手アルバム" style="display:none;text-align:left"></div><div id="cardsPanel" class="box" role="region" aria-label="プロ入り選手" style="display:none;text-align:left"></div><div id="teamBtnRow"><button class="big" id="teamBtn" aria-expanded="false" aria-controls="teamPanel" style="background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">マイチーム編成</button><button class="big" id="rankBtn" aria-expanded="false" aria-controls="rankPanel" disabled style="background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">全国ランキング</button></div><div id="teamPanel" class="box" role="region" aria-label="マイチーム編成" style="display:none;text-align:left"></div><div id="rankPanel" class="box" role="region" aria-label="全国ランキング" style="display:none;text-align:left"></div><details><summary>確率について</summary>この作品はフィクションです。高校球児の人数や順位は雰囲気を出すための目安で、実際の進路や確率を示すものではありません。ごくまれに、成長判定1回あたり41,000分の1の確率で覚醒イベントが起こります（12回の成長判定を通した人生全体では約3,400人に1人程度です）。</details></section>
+<button class="big" id="cont" style="display:none;background:linear-gradient(#8fd1ff,#3aa0ff);box-shadow:0 5px 0 #1b64a8;color:#06203a"></button><button class="big" id="go">はじめる</button><button class="big" id="selBtn" style="background:linear-gradient(#ffd24a,#ffb71a);box-shadow:0 5px 0 #a86e00;color:#3a2400">大学セレクションで遊ぶ</button><div class="mu" id="selHint" style="text-align:center">選択中ポジションで挑戦（投手9球・5枚／野手5打席・3出塁で合格）。本編セーブに影響なし</div><div id="cardBtnRow"><button class="big" id="albumBtn" aria-expanded="false" aria-controls="albumPanel" style="background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">選手アルバム</button><button class="big" id="cardsBtn" aria-expanded="false" aria-controls="cardsPanel" style="display:none;background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">プロ入り選手</button></div><div id="albumPanel" class="box" role="region" aria-label="選手アルバム" style="display:none;text-align:left"></div><div id="cardsPanel" class="box" role="region" aria-label="プロ入り選手" style="display:none;text-align:left"></div><div id="teamBtnRow"><button class="big" id="teamBtn" aria-expanded="false" aria-controls="teamPanel" style="background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">マイチーム編成</button><button class="big" id="rankBtn" aria-expanded="false" aria-controls="rankPanel" disabled style="background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">全国ランキング</button></div><div class="mu" id="rankUnavailable">全国ランキングはこの版では利用できません（ランキング機能が有効な版で登録・閲覧できます）。</div><div id="teamPanel" class="box" role="region" aria-label="マイチーム編成" style="display:none;text-align:left"></div><div id="rankPanel" class="box" role="region" aria-label="全国ランキング" style="display:none;text-align:left"></div><details><summary>確率について</summary>この作品はフィクションです。高校球児の人数や順位は雰囲気を出すための目安です。プロ入りできるのは約250人に1人程度で、高校卒業時の指名圏は同学年41,000人中124位以内（総合84以上が目安）です。大学・社会人・独立リーグでは成長は緩やかになり、リーグでの実績や年次ドラフト抽選でプロ入りを目指します。ごくまれに、成長判定1回あたり41,000分の1の確率で覚醒イベントが起こります（12回の成長判定を通した人生全体では約3,400人に1人程度です）。覚醒してもプロ入りが確定するわけではありません。</details></section>
 <section id="s1" class="scr"><div class="mu" id="lf"></div><div class="yr" id="yr"></div><div class="mu" id="stor" style="min-height:40px"></div>
 <div class="row" style="align-items:center"><div style="font-size:14px">総合</div><div style="font-size:30px;font-weight:900;min-width:60px" id="pw">0</div><div class="bar" style="flex:1"><i id="pb"></i></div></div>
 <div class="reels" style="display:none" aria-hidden="true"><div class="rl">?</div><div class="rl">?</div><div class="rl">?</div></div><div class="growthPanel" id="growthPanel" aria-live="polite"><div class="growthTitle">今年の成長</div><div class="growthHint">「タップして1年を回す」を押すと、今年の能力成長が決まります。</div></div><div class="gain" id="gn" style="display:none"></div><div class="dots" id="dots"></div><div class="box" id="sts" style="padding:10px"></div>
@@ -367,12 +388,12 @@ let type='野手',g,busy=false;
 	function setFieldPosition(p){const nextType=p=='投手'?'投手':'野手';if(type!==nextType)setType(nextType);if(!POS[type].includes(p))return;$('#pos').value=p;syncFieldPosition()}
 	function setType(t){type=t;document.querySelectorAll('.tg[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('#pos').innerHTML=POS[t].map(p=>`<option>${p}</option>`).join('');if(t=='野手')$('#pos').value='中堅手';syncFieldPosition()}
 	document.querySelectorAll('.tg').forEach(b=>b.onclick=()=>b.dataset.t&&setType(b.dataset.t));setType('野手');document.querySelectorAll('.positionSlot').forEach(e=>{e.onclick=()=>setFieldPosition(e.dataset.pos)});
-const rankOf=p=>cl(Math.round(41000*Math.exp(-(p-23)/9)),1,41000);
+const rankOf=p=>cl(Math.round(41000*Math.exp(-(p-23)/10.5)),1,41000);
 let life=0;try{life=Math.max(0,parseInt(localStorage.getItem('yk_life'),10)||0)}catch(e){}
 function persistLife(){try{localStorage.setItem('yk_life',String(life))}catch(e){}}
 $('#go').onclick=()=>{let rawSave=null;try{rawSave=localStorage.getItem('yk_save')}catch(e){}if(rawSave&&!(window.__ow&&window.__owRaw===rawSave)){const okSave=!!ld();askC(okSave?'セーブデータがあります。新しく始めると上書きされます。始めますか？':'読み込めない保存データがあります。新しく始めると上書きされ、元のデータは失われます。始めますか？',()=>{window.__ow=1;window.__owRaw=rawSave;$('#go').click();window.__ow=0;window.__owRaw=null});return}lastSaveRaw=rawSave;cancelAsync();tone(600,.1);try{life=Math.max(life,parseInt(localStorage.getItem('yk_life'),10)||0)}catch(e){}life++;persistLife();g={name:playerName(),type,pos:$('#pos').value,batHand:HAND()+'打ち',throwHand:HAND()+'投げ',pitchForm:type=='投手'?rareForm(RARE_PITCH_FORMS,PITCH_FORMS):'',battingForm:rareForm(RARE_BATTING_FORMS,BATTING_FORMS),jerseyNo:null,jerseyStage:'',formOrigin:'',formChanged:false,fastballName:Math.random()<.03?'フォーシーム':'ストレート',used:[],log:[],luck:0,po:Object.keys(PT).sort(()=>Math.random()-.5),qm:Object.fromEntries(Object.keys(PT).map(k=>[k,.6+Math.random()*.8])),wt:Object.fromEntries(Object.keys(PT).map(k=>[k,.5+Math.random()])),sr:.35+Math.random()*.25,mote:Math.random()*100,partner:'',magicYear:'',rareBuild:(()=>{const r=Math.random();return type=='投手'?(r<.00005?'変化球不全':r<.0001?'制球不全':r<.00015?'変化球特化':''):(r<.00005?'パワー特化':r<.0001?'守備特化':'')})(),rival:{n:pick(SUR)},names:type=='投手'?PIT:BAT,sts:(type=='投手'?PIT:BAT).map(n=>n=='球速'?8+Math.random()*(60-40)*92/126:8),inc:null,show:false,i:0,pw:8,rush:0,mS:false,strong:false,starter:false,hist:[],early:0,age:6};applyInitialFormBonus();if(type=='投手')g.po=weightedPitchOrder(g.pitchForm);rc();renderSlot();show('s1')};
 function setR(e,k){e.textContent=COL[k].n;e.className='rl'+(k==4?' rb':'');e.style.background=k==4?'':COL[k].c}
-function renderGrowthResult(before,after,gain,k,ev,awakened,rushNotice,rushThisTurn,rushCount){const rows=g.names.map((n,i)=>{const raw=after[i]-before[i];if(Math.abs(raw)<0.05)return'';const cls=raw>0?'up':'down';const fmt=v=>n=='球速'?kmh(v)+'km/h':(Math.round(v*10)/10).toFixed(1);const dv=n=='球速'?Math.round(raw*126/92*10)/10:Math.round(raw*10)/10;return `<div class="growthRow ${cls}"><span>${n}</span><span class="growthValue ${cls}">${fmt(before[i])} → ${fmt(after[i])} <b class="growthDelta">${dv>0?'+':''}${dv.toFixed(1)}${n=='球速'?'km/h':''}</b></span></div>`}).join('');const totalBefore=Math.round(before.reduce((a,b)=>a+b,0)/before.length),totalAfter=Math.round(after.reduce((a,b)=>a+b,0)/after.length),actual=after.reduce((a,b)=>a+b,0)-before.reduce((a,b)=>a+b,0),label=awakened?'覚醒!!':ev=='フリーズ!!'?'大成長':rushThisTurn?'成長期RUSH':COL[k].n;$('#growthPanel').className='growthPanel rank'+k+(rushThisTurn&&!awakened?' rush':'');$('#growthPanel').innerHTML=`<div class="growthTitle">${rushThisTurn&&!awakened?rushNotice:'成長結果'}</div><div class="growthRank">${label}　成長合計 +${Math.max(0,Math.round(actual))}${rushThisTurn&&!awakened?'　／ 成長量1.5倍':''}</div>${rows||'<div class="growthHint">能力値に変化はありませんでした。</div>'}<div class="growthHint">総合能力値 ${totalBefore} → ${totalAfter} ／ 成長基準 +${Math.round(gain)}</div>${rushThisTurn&&!awakened?`<div class="growthHint">RUSH ${rushCount}/3${rushNotice.includes('継続')||g.rush>0?'　次回も継続抽選あり':''}</div>`:''}${g.type=='投手'&&g.i<6?'<div class="growthHint">変化球能力は中学1年から成長対象です。</div>':''}`}
+function renderGrowthResult(before,after,gain,k,ev,awakened,rushNotice,rushThisTurn,rushCount){const rows=g.names.map((n,i)=>{const raw=after[i]-before[i];if(Math.abs(raw)<0.05)return'';const cls=raw>0?'up':'down';const fmt=v=>n=='球速'?kmh(v)+'km/h':(Math.round(v*10)/10).toFixed(1);const dv=n=='球速'?Math.round(raw*126/92*10)/10:Math.round(raw*10)/10;return `<div class="growthRow ${cls}"><span>${n}</span><span class="growthValue ${cls}">${fmt(before[i])} → ${fmt(after[i])} <b class="growthDelta">${dv>0?'+':''}${dv.toFixed(1)}${n=='球速'?'km/h':''}</b></span></div>`}).join('');const totalBefore=Math.round(before.reduce((a,b)=>a+b,0)/before.length),totalAfter=Math.round(after.reduce((a,b)=>a+b,0)/after.length),actual=after.reduce((a,b)=>a+b,0)-before.reduce((a,b)=>a+b,0),label=awakened?'覚醒!!':ev=='フリーズ!!'?'大成長':rushThisTurn?'成長期RUSH':COL[k].n;$('#growthPanel').className='growthPanel rank'+k+(rushThisTurn&&!awakened?' rush':'');$('#growthPanel').innerHTML=`<div class="growthTitle">${rushThisTurn&&!awakened?rushNotice:'成長結果'}</div><div class="growthRank">${label}　成長合計 +${Math.max(0,Math.round(actual))}${rushThisTurn&&!awakened?'　／ 成長量1.5倍':''}</div>${rows||'<div class="growthHint">能力値に変化はありませんでした。</div>'}<div class="growthHint">総合能力値 ${totalBefore} → ${totalAfter} ／ 成長基準 +${Math.round(gain*100)/100}</div>${rushThisTurn&&!awakened?`<div class="growthHint">RUSH ${rushCount}/3${rushNotice.includes('継続')||g.rush>0?'　次回も継続抽選あり':''}</div>`:''}${g.type=='投手'&&g.i<6?'<div class="growthHint">変化球能力は中学1年から成長対象です。</div>':''}`}
 function waitGrowthResult(){return new Promise((resolve,reject)=>{growthWaitReject=reject;$('#sbtn').disabled=false;$('#sbtn').textContent='次へ';$('#sbtn').onclick=()=>{growthWaitReject=null;busy=false;resolve()}})}
 function goAfterGrowth(){if(g.i==6)junior('elem',()=>fork('mid'));else if(g.i==9)junior('mid',()=>fork('hs'));else if(g.i==10||g.i==11)junior(g.i==10?'hs1':'hs2',()=>{renderSlot();show('s1')});else if((g.i==4||g.i==5)&&!g.lg)littleScout();else if(g.i==12)toMatch();else{renderSlot();show('s1')}}
 function proceedAfterGrowth(){g.pendingGrowth=null;g.i++;g.age=6+g.i;g.pendingGoEvent=g.i==4?{rv:true}:(g.i!=6&&g.i!=9&&g.i<12&&Math.random()<.4)?{rv:false}:null;sv('go');if(g.pendingGoEvent)event(goAfterGrowth,g.pendingGoEvent.rv);else goAfterGrowth()}
@@ -389,9 +410,9 @@ if(g.luck){P.splice(0,5,.18,.24,.26,.24,.08);g.luck=0}let r=Math.random(),k=0,a=
 if(awakened){k=4;ev='覚醒!!'}else if(Math.random()<.035){k=4;ev='フリーズ!!'}else if(g.i>=6&&rushCount==0&&Math.random()<.04){g.rush=1;rushCount=1;rushThisTurn=true;rushStarted=true;ev='成長期RUSH突入!!'}else if(rushThisTurn){ev='成長期RUSH継続!'}
 const rl=[...document.querySelectorAll('.rl')].filter(e=>e.offsetParent!==null);rl.forEach(e=>delete e.dataset.s);const stops=[600,900,1200+(k>=3?600:0)];let t0=performance.now(),pauseStart=0;
 const spinGen=gameGen;await new Promise((res,rej)=>{const iv=setInterval(()=>{if(spinGen!=gameGen){clearInterval(iv);rej(cancelErr());return}if(modalOpen){if(!pauseStart)pauseStart=performance.now();return}if(pauseStart){t0+=performance.now()-pauseStart;pauseStart=0}const t=performance.now()-t0;rl.forEach((e,i)=>{if(t<stops[i]){setR(e,Math.random()*5|0);if(Math.random()<.3)tone(300+Math.random()*200,.04,'square',.02)}else if(!e.dataset.s){setR(e,k);e.dataset.s=1;tone(500+i*160,.15)}});if(t>stops[2]){clearInterval(iv);res()}},70)});
-let gain=COL[k].g*(rushThisTurn?1.5:1);if(ev=='フリーズ!!')gain+=6;
+let gain=COL[k].g*(rushThisTurn?1.5:1);if(ev=='フリーズ!!')gain+=6;gain=Math.round(gain*.8*100)/100;
 if(k>=3){$('#flash').classList.remove('f');void $('#flash').offsetWidth;$('#flash').classList.add('f');chord(k==4?[523,659,784,1047,1319]:[523,659,784])}
-const before=[...g.sts];g.newq=0;distribute(gain,k);if(awakened){addAll(10);rc();g.awakened=true;g.log.push(`${YN[g.i]}：覚醒イベント発生！全能力+10`)}let rushNotice='';if(rushThisTurn){if(rushCount>=3){rushNotice='成長期RUSH終了';g.rush=0}else if(Math.random()<.70){g.rush=rushCount+1;rushNotice=rushStarted?'成長期RUSH突入!!':'成長期RUSH継続!'}else{g.rush=0;rushNotice=rushStarted?'成長期RUSH突入!!':'成長期RUSH終了'}}const after=[...g.sts];renderGrowthResult(before,after,gain,k,ev,awakened,rushNotice,rushThisTurn,rushCount);g.show=true;g.hist[g.i]=k;if(g.i<6)g.early+=gain;g.pendingGrowth={before,after,gain,k,ev,awakened,rushNotice,rushThisTurn,rushCount};
+const before=[...g.sts];g.newq=0;distribute(gain,k);if(awakened){addAll(10,true);rc();g.awakened=true;g.log.push(`${YN[g.i]}：覚醒イベント発生！全能力+10`)}let rushNotice='';if(rushThisTurn){if(rushCount>=3){rushNotice='成長期RUSH終了';g.rush=0}else if(Math.random()<.70){g.rush=rushCount+1;rushNotice=rushStarted?'成長期RUSH突入!!':'成長期RUSH継続!'}else{g.rush=0;rushNotice=rushStarted?'成長期RUSH突入!!':'成長期RUSH終了'}}const after=[...g.sts];renderGrowthResult(before,after,gain,k,ev,awakened,rushNotice,rushThisTurn,rushCount);g.show=true;g.hist[g.i]=k;if(g.i<6)g.early+=gain;g.pendingGrowth={before,after,gain,k,ev,awakened,rushNotice,rushThisTurn,rushCount};
 const gn=$('#gn');gn.textContent=awakened?'覚醒!! 全能力+10（通常成長 +'+gain+'）':(ev?ev+' ':'')+'+'+gain;gn.className='gain p'+(awakened?' awk':'');gn.style.display='none';renderSts();if(g.newq){$('#stor').textContent='✨ 魔球「'+g.uq+'」を習得!';chord([523,659,784,1047,1319],'sawtooth')}$('#pw').textContent=tot();$('#pb').style.width=cl(g.pw,0,100)+'%';
 sv('growthResult');await waitGrowthResult();proceedAfterGrowth()}
 /* ---------- ステータス ---------- */
@@ -401,34 +422,36 @@ const S=n=>{if(n=='選球眼')n='ミート';const i=g.names.indexOf(n);return i<
 const capK=()=>M?M.cap:!g?156:g.league=='大学リーグ'?159:g.league=='社会人リーグ'?166:g.league=='独立リーグ'?160:g.i>=9?156:g.i>=6?145:120,kmh=v=>Math.min(capK(),Math.round(40+(v-8)*126/92)),gr=v=>v>=90?'S':v>=80?'A':v>=65?'B':v>=50?'C':v>=35?'D':v>=20?'E':'F';
 function stsHtml(){return g.names.map((n,i)=>{const v=Math.round(g.sts[i]),d=g.show&&g.inc?g.inc[i]:0;return `<div style="display:flex;align-items:center;gap:6px;font-size:13px;margin:4px 0"><span style="width:52px">${n}</span><b style="width:${n=='球速'?64:24}px;text-align:right;${n=='球速'&&Math.round(90+(v-8)*75/92)>capK()?'color:#ffb71a':''}">${n=='球速'?kmh(v)+'km/h':v}</b><span style="width:14px;color:#ffd24a;font-weight:800">${gr(v)}</span><div class="bar" style="flex:1;height:8px"><i style="width:${v}%"></i></div><span style="width:64px;color:#ffd24a;font-size:12px">${Math.abs(d)>=0.05?(d>0?'+':'')+(n=='球速'?(Math.round(d*126/92*10)/10).toFixed(1)+'km/h':(Math.round(d*10)/10).toFixed(1)):''}</span></div>`}).join('')}
 function renderSts(){$('#sts').innerHTML=stsHtml()}
-function addSt(n,a){if((g.rareBuild=='変化球不全'&&n=='変化球')||(g.rareBuild=='制球不全'&&n=='制球'))return;if(a>0&&((g.rareBuild=='変化球特化'&&n=='変化球')||(g.rareBuild=='パワー特化'&&n=='パワー')||(g.rareBuild=='守備特化'&&n=='守備')))a*=1.5;const i=g.names.indexOf(n);if(i>=0)g.sts[i]=cl(g.sts[i]+a,0,100)}
-function addAll(a){const before=[...g.sts];g.sts=g.sts.map((v,i)=>((g.rareBuild=='変化球不全'&&g.names[i]=='変化球')||(g.rareBuild=='制球不全'&&g.names[i]=='制球')||(g.type=='投手'&&g.i<6&&g.names[i]=='変化球'))?v:cl(v+a,0,100));const partial=g.names.filter((n,i)=>Math.abs((g.sts[i]-before[i])-a)>.001);g.addAllNote=partial.length?`（${partial.join('・')}は上限・下限・成長対象外・特性のため増減が小さい、または変化なし）`:''}
+const growthScale=()=>g&&g.league?.25:.8;
+const gv=v=>{const x=Math.round(v*growthScale()*100)/100;return (x>0?'+':'')+x};
+function addSt(n,a){a*=growthScale();if((g.rareBuild=='変化球不全'&&n=='変化球')||(g.rareBuild=='制球不全'&&n=='制球'))return;if(a>0&&((g.rareBuild=='変化球特化'&&n=='変化球')||(g.rareBuild=='パワー特化'&&n=='パワー')||(g.rareBuild=='守備特化'&&n=='守備')))a*=1.5;const i=g.names.indexOf(n);if(i>=0)g.sts[i]=cl(g.sts[i]+a,0,100)}
+function addAll(a,raw){if(!raw)a*=growthScale();const before=[...g.sts];g.sts=g.sts.map((v,i)=>((g.rareBuild=='変化球不全'&&g.names[i]=='変化球')||(g.rareBuild=='制球不全'&&g.names[i]=='制球')||(g.type=='投手'&&g.i<6&&g.names[i]=='変化球'))?v:cl(v+a,0,100));const partial=g.names.filter((n,i)=>Math.abs((g.sts[i]-before[i])-a)>.001);g.addAllNote=partial.length?`（${partial.join('・')}は上限・下限・成長対象外・特性のため増減が小さい、または変化なし）`:''}
 const rc=()=>{g.pw=Math.round(g.sts.reduce((a,b)=>a+b,0)/g.sts.length);const magicPeriod=()=>g.league?`${g.league}${g.leagueYear}年目`:YN[Math.min(g.i,11)];if(!g.uq&&g.type=='投手'&&kmh(S('球速'))>=150&&S('変化球')<20){g.uq='ホップアップストレート';g.magicYear=magicPeriod();g.newq=1;g.log.push(`${g.magicYear}：魔球「${g.uq}」を習得!`)}if(!g.uq&&g.type=='投手'&&S('変化球')>=90){g.uq=pick(UQ);g.magicYear=magicPeriod();g.newq=1;g.log.push(`${g.magicYear}：魔球「${g.uq}」を習得!`)}},mainS=()=>g.type=='投手'?'球速':'パワー',skS=()=>g.type=='投手'?'制球':'ミート',stS=()=>g.type=='投手'?'スタミナ':'走力';
-function loveBreakEv(partner){const m=mainS();return {id:'loveBreak',t:'恋人との別れ',d:`${partner}との関係について、将来を考える時が来た。`,o:[{l:'感謝を伝えて別れる',f:()=>{const old=g.partner||partner;g.partner='';return `${old}に感謝を伝え、別々の道を歩むことにした。`}},{l:'今の恋人を大切にする',f:()=>{addSt(m,3);return '今の関係を大切にすると決めた。'+m+'+3。'}}]}}
+function loveBreakEv(partner){const m=mainS();return {id:'loveBreak',t:'恋人との別れ',d:`${partner}との関係について、将来を考える時が来た。`,o:[{l:'感謝を伝えて別れる',f:()=>{const old=g.partner||partner;g.partner='';return `${old}に感謝を伝え、別々の道を歩むことにした。`}},{l:'今の恋人を大切にする',f:()=>{addSt(m,3);return '今の関係を大切にすると決めた。'+m+gv(3)+'。'}}]}}
 function loveList(A,m,s,st){
 const mk=(t0,d,l1,r1,f1,l2,r2,f2)=>({t:t0,lv:1,d,o:[{l:l1,f:()=>{f1();return r1}},{l:l2,f:()=>{f2();return r2}}]});
 const L=[[
-mk('幼馴染からのお守り','隣に住む幼馴染が「試合、がんばってね」とお守りをくれた。','ありがとうと受け取る','心があたたかくなった。全能力+2',()=>addAll(2),'照れて走って逃げる',m+'+3。恥ずかしさを練習にぶつけた。',()=>addSt(m,3)),
-mk('クラスの子からの応援','同じクラスの子が「次の試合、見に行くよ!」と声をかけてくれた。','「見に来て!」と答える','応援を力に変えた。全能力+2',()=>addAll(2),'「勝ったら教えるよ」と言う',s+'+3。気合いが入った。',()=>addSt(s,3))],[
-mk('幼馴染の差し入れ','毎日の練習を見ていた幼馴染が、差し入れを持ってきた。','ありがたくいただく','元気が出た。全能力+2',()=>addAll(2),'「試合で返すよ」と約束する',m+'+4。約束を胸にがんばる。',()=>addSt(m,4)),
-mk('クラスメイトからの手紙','クラスメイトから、応援の手紙をもらった。','返事を書く','気持ちが軽くなった。全能力+2',()=>addAll(2),'お守りにして練習に戻る',s+'+4。',()=>addSt(s,4)),
-mk('マネージャーの応援','マネージャーが「最後まで一緒にがんばろう」と声をかけてくれた。','「もちろん!」と答える','チームの絆が深まった。全能力+2',()=>addAll(2),'黙ってうなずく',st+'+4。',()=>addSt(st,4))],[
-mk('マネージャーの告白','ずっと支えてくれたマネージャーに告白された。','気持ちを受け止める','心が満たされた。全能力+2',()=>addAll(2),'今は野球に集中',m+'+4。気合い十分!',()=>addSt(m,4)),
-mk('幼馴染の告白','ずっと隣にいた幼馴染に、「ずっと好きだった」と言われた。','気持ちに応える','心の支えができた。全能力+3',()=>addAll(3),'「野球が終わるまで待って」と伝える',s+'+5。必ず結果を出すと決めた。',()=>addSt(s,5)),
-mk('クラスメイトの告白','同じクラスの人に放課後呼び出され、告白された。','付き合う','毎日が楽しくなった。全能力+2',()=>addAll(2),'丁寧に断る',m+'+3。',()=>addSt(m,3)),
-mk('後輩の告白','よく練習を手伝ってくれる後輩に告白された。','受け入れる','やる気が出た。全能力+2',()=>addAll(2),'気持ちだけ受け取る',st+'+4。',()=>addSt(st,4)),
-mk('先輩からの告白','憧れの先輩から「ずっと見てたよ」と告白された。','お付き合いする','全能力+2',()=>addAll(2),'今は野球だけ',m+'+4。',()=>addSt(m,4))]];
+mk('幼馴染からのお守り','隣に住む幼馴染が「試合、がんばってね」とお守りをくれた。','ありがとうと受け取る','心があたたかくなった。全能力'+gv(2),()=>addAll(2),'照れて走って逃げる',m+gv(3)+'。恥ずかしさを練習にぶつけた。',()=>addSt(m,3)),
+mk('クラスの子からの応援','同じクラスの子が「次の試合、見に行くよ!」と声をかけてくれた。','「見に来て!」と答える','応援を力に変えた。全能力'+gv(2),()=>addAll(2),'「勝ったら教えるよ」と言う',s+gv(3)+'。気合いが入った。',()=>addSt(s,3))],[
+mk('幼馴染の差し入れ','毎日の練習を見ていた幼馴染が、差し入れを持ってきた。','ありがたくいただく','元気が出た。全能力'+gv(2),()=>addAll(2),'「試合で返すよ」と約束する',m+gv(4)+'。約束を胸にがんばる。',()=>addSt(m,4)),
+mk('クラスメイトからの手紙','クラスメイトから、応援の手紙をもらった。','返事を書く','気持ちが軽くなった。全能力'+gv(2),()=>addAll(2),'お守りにして練習に戻る',s+gv(4)+'。',()=>addSt(s,4)),
+mk('マネージャーの応援','マネージャーが「最後まで一緒にがんばろう」と声をかけてくれた。','「もちろん!」と答える','チームの絆が深まった。全能力'+gv(2),()=>addAll(2),'黙ってうなずく',st+gv(4)+'。',()=>addSt(st,4))],[
+mk('マネージャーの告白','ずっと支えてくれたマネージャーに告白された。','気持ちを受け止める','心が満たされた。全能力'+gv(2),()=>addAll(2),'今は野球に集中',m+gv(4)+'。気合い十分!',()=>addSt(m,4)),
+mk('幼馴染の告白','ずっと隣にいた幼馴染に、「ずっと好きだった」と言われた。','気持ちに応える','心の支えができた。全能力'+gv(3),()=>addAll(3),'「野球が終わるまで待って」と伝える',s+gv(5)+'。必ず結果を出すと決めた。',()=>addSt(s,5)),
+mk('クラスメイトの告白','同じクラスの人に放課後呼び出され、告白された。','付き合う','毎日が楽しくなった。全能力'+gv(2),()=>addAll(2),'丁寧に断る',m+gv(3)+'。',()=>addSt(m,3)),
+mk('後輩の告白','よく練習を手伝ってくれる後輩に告白された。','受け入れる','やる気が出た。全能力'+gv(2),()=>addAll(2),'気持ちだけ受け取る',st+gv(4)+'。',()=>addSt(st,4)),
+mk('先輩からの告白','憧れの先輩から「ずっと見てたよ」と告白された。','お付き合いする','全能力'+gv(2),()=>addAll(2),'今は野球だけ',m+gv(4)+'。',()=>addSt(m,4))]];
 return L[A].map((e,i)=>{e.id='love'+A+'-'+i;return e})}
 function loveEv(){const A=g.i<=6?0:g.i<=9?1:2;if(g.partner)return loveBreakEv(g.partner);return pick(loveList(A,mainS(),skS(),stS()))}
 function allLoveEvents(partner){const out=[0,1,2].flatMap(A=>loveList(A,mainS(),skS(),stS()));const pn=partner||g.partner;if(pn)out.push(loveBreakEv(pn));return out}
 function findEvent(pe){if(!pe)return null;const cands=[...evList(),...allLoveEvents(pe.partnerBefore)];return cands.find(e=>pe.id&&e.id===pe.id)||cands.find(e=>e.t===pe.title)||null}
 function evList(){const R=g.rival.n;const list=[
-		...(g.type=='投手'&&g.i>=6?[{t:'変化球の研究',d:'元プロの投手から、新しい変化球の握りを教わった。',o:[{l:'変化球を研究する（変化球+8）',f:()=>{const had=!!g.uq,beforePn=pn();addSt('変化球',8);if(!g.uq&&gr(S('変化球'))=='S'){g.uq=pick(UQ);g.magicYear=g.league?`${g.league}${g.leagueYear}年目`:YN[Math.min(g.i,11)];g.newq=1}const afterPn=pn();return `変化球+8。${!had&&g.uq?'魔球「'+g.uq+'」を習得！':had?'魔球は習得済みのため、新しい魔球の習得はなし。':afterPn>beforePn?'新しい変化球「'+g.po[afterPn-1]+'」が使えるようになった！':'魔球の習得には変化球Sランク（90以上）が必要。'}`}},{l:'制球を磨く',f:()=>{addSt('制球',8);return '制球+8。狙ったところへ投げられるようになった。'}}]}]:[]),
-{t:'ライバル出現!',d:`チームに${R}という天才が入ってきた。練習でも試合でも、いつも一歩先を行かれる…`,o:[{l:'毎日勝負を挑む',f:()=>{if(Math.random()<.6){addAll(4);return'刺激を受けて全能力+4!二人で高め合った。'}addAll(-1);return'勝てずに自信を失った…全能力-1'}},{l:'自分のペースを貫く',f:()=>{addSt(skS(),5);return skS()+'+5。我が道を行く。'}}]},
-{t:'ケガ',d:'練習中に体を痛めてしまった。大事な時期なのに…',o:[{l:'無理して出る',f:()=>{if(Math.random()<.5){addAll(-5);return'悪化して長期離脱…全能力-5'}addAll(3);return'気迫のプレーで覚醒!全能力+3'}},{l:'しっかり治す',f:()=>{addSt(stS(),-2);if(g.league){const ms=g.type=='投手'?'メンタル':'守備';addSt(ms,3);return'しっかり治して復帰した。'+stS()+'-2、'+ms+'+3。'}g.rush=Math.max(g.rush||0,1);return'フォームを見直した。'+stS()+'-2、成長期RUSH突入!'}}]},
-{t:'名将との出会い',d:'近所の元プロが練習を見に来た。「お前、素質あるぞ」',o:[{l:'厳しい指導を受ける',f:()=>{addSt(mainS(),9);addSt(stS(),-3);return mainS()+'+9、'+stS()+'-3。地獄の特訓だった。'}},{l:'ほどほどに教わる',f:()=>{addAll(2);return'基礎が固まった。全能力+2'}}]},
-{t:'神社でお願い',d:'帰り道の神社。小銭を握りしめた。',o:[{l:'必勝祈願',f:()=>{g.luck=1;return'次の成長判定が当たりやすくなる!'}},{l:'神頼みはやめて素振り',f:()=>{addSt(skS(),4);return skS()+'+4。自分を信じた。'}}]},
-{t:'夜の自主練',d:['日が暮れても、公園の街灯の下でボールを投げていた。','部活が終わっても、家の前で素振りを続けていた。','夜遅くまで明かりのついたグラウンド。'][g.i<=6?0:g.i<=9?1:2],o:[{l:['暗くなるまで練習を続ける','夜までもう少し練習する','日が変わるまで続ける'][g.i<=6?0:g.i<=9?1:2],f:()=>{addSt(skS(),7);addSt(stS(),-2);return skS()+'+7、'+stS()+'-2'}},{l:['ごはんを食べて早く寝る','しっかり寝る','しっかり寝る'][g.i<=6?0:g.i<=9?1:2],f:()=>{addSt(stS(),5);return stS()+'+5。ぐっすり眠った。'}}]},
+		...(g.type=='投手'&&g.i>=6?[{t:'変化球の研究',d:'元プロの投手から、新しい変化球の握りを教わった。',o:[{l:'変化球を研究する（変化球'+gv(8)+'）',f:()=>{const had=!!g.uq,beforePn=pn();addSt('変化球',8);if(!g.uq&&gr(S('変化球'))=='S'){g.uq=pick(UQ);g.magicYear=g.league?`${g.league}${g.leagueYear}年目`:YN[Math.min(g.i,11)];g.newq=1}const afterPn=pn();return `変化球${gv(8)}。${!had&&g.uq?'魔球「'+g.uq+'」を習得！':had?'魔球は習得済みのため、新しい魔球の習得はなし。':afterPn>beforePn?'新しい変化球「'+g.po[afterPn-1]+'」が使えるようになった！':'魔球の習得には変化球Sランク（90以上）が必要。'}`}},{l:'制球を磨く',f:()=>{addSt('制球',8);return '制球'+gv(8)+'。狙ったところへ投げられるようになった。'}}]}]:[]),
+{t:'ライバル出現!',d:`チームに${R}という天才が入ってきた。練習でも試合でも、いつも一歩先を行かれる…`,o:[{l:'毎日勝負を挑む',f:()=>{if(Math.random()<.6){addAll(4);return'刺激を受けて全能力'+gv(4)+'!二人で高め合った。'}addAll(-1);return'勝てずに自信を失った…全能力'+gv(-1)}},{l:'自分のペースを貫く',f:()=>{addSt(skS(),5);return skS()+gv(5)+'。我が道を行く。'}}]},
+{t:'ケガ',d:'練習中に体を痛めてしまった。大事な時期なのに…',o:[{l:'無理して出る',f:()=>{if(Math.random()<.5){addAll(-5);return'悪化して長期離脱…全能力'+gv(-5)}addAll(3);return'気迫のプレーで覚醒!全能力'+gv(3)}},{l:'しっかり治す',f:()=>{addSt(stS(),-2);if(g.league){const ms=g.type=='投手'?'メンタル':'守備';addSt(ms,3);return'しっかり治して復帰した。'+stS()+gv(-2)+'、'+ms+gv(3)+'。'}g.rush=Math.max(g.rush||0,1);return'フォームを見直した。'+stS()+gv(-2)+'、成長期RUSH突入!'}}]},
+{t:'名将との出会い',d:'近所の元プロが練習を見に来た。「お前、素質あるぞ」',o:[{l:'厳しい指導を受ける',f:()=>{addSt(mainS(),9);addSt(stS(),-3);return mainS()+gv(9)+'、'+stS()+gv(-3)+'。地獄の特訓だった。'}},{l:'ほどほどに教わる',f:()=>{addAll(2);return'基礎が固まった。全能力'+gv(2)}}]},
+{t:'神社でお願い',d:'帰り道の神社。小銭を握りしめた。',o:[{l:'必勝祈願',f:()=>{g.luck=1;return'次の成長判定が当たりやすくなる!'}},{l:'神頼みはやめて素振り',f:()=>{addSt(skS(),4);return skS()+gv(4)+'。自分を信じた。'}}]},
+{t:'夜の自主練',d:['日が暮れても、公園の街灯の下でボールを投げていた。','部活が終わっても、家の前で素振りを続けていた。','夜遅くまで明かりのついたグラウンド。'][g.i<=6?0:g.i<=9?1:2],o:[{l:['暗くなるまで練習を続ける','夜までもう少し練習する','日が変わるまで続ける'][g.i<=6?0:g.i<=9?1:2],f:()=>{addSt(skS(),7);addSt(stS(),-2);return skS()+gv(7)+'、'+stS()+gv(-2)}},{l:['ごはんを食べて早く寝る','しっかり寝る','しっかり寝る'][g.i<=6?0:g.i<=9?1:2],f:()=>{addSt(stS(),5);return stS()+gv(5)+'。ぐっすり眠った。'}}]},
 loveEv()];list.forEach(e=>{if(!e.id)e.id='ev:'+e.t});return list.filter(e=>g.i<12||!e.t.includes('クラス'))}
 function renderEvent(e,next){show('s2');const pe=g.pendingEvent;$('#fkh').textContent=`${(pe&&pe.grade)||YN[Math.min(g.i,11)]}の出来事`;$('#fkt').textContent=e.t;
 if(pe&&pe.chosen!=null){$('#fkb').innerHTML=`<div class="box"><b>${esc(pe.msg)}</b>${pe.newq?'<br>✨ 魔球「'+esc(g.uq)+'」を習得!':''}<br><span class="mu">総合 ${pe.bt} → ${tot()}</span></div><div class="box" style="padding:10px">${stsHtml()}</div><button class="big" id="nx">次へ</button>`;$('#nx').onclick=()=>{g.pendingEvent=null;next()};return}
@@ -531,7 +554,7 @@ if(kind=='hs1'){g.hs1Champion=!!win;recordCareerEval(l,win)}else if(kind=='hs2')
 g.addAllNote='';if(win)addAll(2);else addSt(skS(),1);rc();g.log.push(`${YN[g.i-1]}：${l} ${r}→${win?'勝利!':'惜敗…'}`);g.pendingJuniorResult={win:!!win,kind,round:r,label:l,note:g.addAllNote||''};sv('juniorResult')}
 say(`<b>${win?'優勝!':'惜敗…'}</b> ${sc.me}-${sc.opp}`);await s2(1500);renderJuniorResult()}
 function renderJuniorResult(){const pj=g.pendingJuniorResult;if(!pj){renderSlot();show('s1');return}g.show=false;show('s2');$('#fkh').textContent=pj.label;$('#fkt').textContent=pj.win?'優勝!':'あと一歩だった…';
-$('#fkb').innerHTML=`<div class="box"><b>${esc(pj.round)} ${sc.me}-${sc.opp}</b><br><span class="mu">${esc(pj.label)}</span><br>${playerMatchLine()}<br>${pj.win?'全能力+2。自信がついた!'+esc(pj.note||''):skS()+'+1。悔しさを力に変えた。'}</div><div class="box" style="padding:10px">${stsHtml()}</div><button class="big" id="nx">次へ</button>`;
+$('#fkb').innerHTML=`<div class="box"><b>${esc(pj.round)} ${sc.me}-${sc.opp}</b><br><span class="mu">${esc(pj.label)}</span><br>${playerMatchLine()}<br>${pj.win?'全能力'+gv(2)+'。自信がついた!'+esc(pj.note||''):skS()+gv(1)+'。悔しさを力に変えた。'}</div><div class="box" style="padding:10px">${stsHtml()}</div><button class="big" id="nx">次へ</button>`;
 $('#nx').onclick=()=>{const kind=pj.kind;g.pendingJuniorResult=null;M=null;JC[kind]()}}
 function fork(w,resuming){show('s2');g.show=false;const hs=w=='hs';let pf=resuming&&g.pendingFork&&g.pendingFork.w==w?g.pendingFork:null;
 if(!pf){const p=hs?cl((g.pw-30)/40,.03,.95):cl((g.pw-18)/30,.05,.95);pf={w,ok:Math.random()<p,pr:Math.round(cl(p*.8,.02,.8)*100),chosen:null,pass:null};g.pendingFork=pf;sv('fork',w)}
@@ -546,7 +569,7 @@ document.querySelectorAll('#fkb .fk').forEach(b=>b.onclick=()=>{const v=o[b.data
 if(v.f==2){const pass=Math.random()<pr/100;pf.chosen=2;pf.pass=pass;sv('forkResult',w);tone(pass?880:220,.3);fork(w,true);return}
 fin(!!v.f,ok&&v.f?sn+'からスカウト→入学':ok?sn+'のスカウトを断り'+ln+'へ':ln+'へ進学')})}
 function updMh(){const el=$('#mh');const on=['s1','s2','s3','s5','s6','s7','s8'].some(id=>$('#'+id).classList.contains('on'));if(!on){el.className='';return}
-if($('#s8').classList.contains('on')){if(!proState){el.className='';return}const c=proState,ab=proAbilities(c),names=c.type=='投手'?PIT:BAT;const h=`<div class="mhTop"><span class="mhName">${esc(c.name)}（${esc(c.pos||c.type)}）　<span style="color:var(--mu)">${proYearLabel(c)}</span></span><span>総合 <b style="color:#ffd24a;font-size:17px">${Math.round(proAvg(c))}</b></span></div><div class="mhSub">${esc(c.draft||'プロ入り')}／${esc(c.pitchForm||c.battingForm||'通常フォーム')}${c.partner?'／交際相手：'+esc(c.partner):''}</div><div class="chs">`+names.map(n=>{const v=Math.round(Number(ab[n])||0),q=gr(v);return `<span class="ch">${n} <b style="color:${q=='S'||q=='A'?'#ffd24a':q=='B'||q=='C'?'#8ac4ff':'#8a96c8'}">${n=='球速'?kmh(v)+'km/h':v}</b></span>`}).join('')+'</div>';if(el.dataset.h!=h){el.innerHTML=h;el.dataset.h=h}el.className='on';return}
+if($('#s8').classList.contains('on')){if(!proState){el.className='';return}const c=proState,info=cardAbilityInfo(c),ab=info.abilities||{},names=info.expect||(c.type=='投手'?PIT:BAT);const h=`<div class="mhTop"><span class="mhName">${esc(c.name)}（${esc(c.pos||c.type)}）　<span style="color:var(--mu)">${proYearLabel(c)}</span></span><span>総合 <b style="color:#ffd24a;font-size:17px">${info.overallValid?info.overall:'—'}</b> <span style="color:var(--mu);font-size:11px">${esc(info.abilityLabel)}</span></span></div><div class="mhSub">${esc(c.draft||'プロ入り')}／${esc(c.pitchForm||c.battingForm||'通常フォーム')}${c.partner?'／交際相手：'+esc(c.partner):''}</div><div class="chs">`+names.map(n=>{const raw=Number(ab[n]),v=Number.isFinite(raw)?Math.round(raw):null,q=v==null?'':gr(v);return `<span class="ch">${n} <b style="color:${q=='S'||q=='A'?'#ffd24a':q=='B'||q=='C'?'#8ac4ff':'#8a96c8'}">${v==null?'—':n=='球速'?kmh(v)+'km/h':v}</b></span>`}).join('')+'</div>';if(el.dataset.h!=h){el.innerHTML=h;el.dataset.h=h}el.className='on';return}
 if(!g||!g.sts){el.className='';return}
 const lb=$('#s8').classList.contains('on')?(proState?proYearLabel(proState):'プロキャリア'):$('#s3').classList.contains('on')?((M?M.lbl:'高校最後の夏')+' ／ '+(g.stat||'')):$('#s7').classList.contains('on')?`${g.league||'リーグ'} ${g.leagueYear||1}年目`:YN[Math.min(g.i,11)];
 	const partnerLine=g.partner?`交際相手：${esc(g.partner)}／`:'';
@@ -604,13 +627,13 @@ function enterLeague(kind){
 function renderLeagueSlotHead(){const kind=g.league.replace('リーグ','');$('#leagueHead').textContent=`${g.league} ／ ${g.name}`;$('#leagueYear').textContent=g.league=='大学リーグ'?`${g.leagueYear+1}年目 ／ 全4年・${g.age||18}歳`:`${g.leagueYear+1}年目 ／ 引退まで・${g.age||18}歳`;$('#leagueStory').textContent=kind=='大学'?'大学野球で全国の舞台を目指す。':kind=='社会人'?'企業チームで即戦力として勝負する。':'地域密着のプロリーグでNPBを目指す。'}
 function setLeagueYearHead(year,age){$('#leagueHead').textContent=`${g.league} ／ ${g.name}`;$('#leagueYear').textContent=`${g.league} ${year}年目 ／ ${age}歳`}
 function renderLeagueSlot(){g.leagueBusy=false;g.leagueStage='slot';renderLeagueSlotHead();const panel=$('#leagueGrowthPanel');panel.style.display='';panel.className='growthPanel';panel.innerHTML='<div class="growthTitle">今年の成長</div><div class="growthHint">「成長を決める」を押すと、今年の能力成長が決まります。</div>';$('#leagueStatus').innerHTML='シーズンを始めよう。';$('#leagueGain').textContent='';$('#leagueSpin').style.display='';$('#leagueSpin').disabled=false;$('#leagueSpin').textContent='成長を決める';sv('leagueSlot')}
-function renderLeagueGrowth(before,after,gain,k){g.leagueStage='event';const rows=g.names.map((n,i)=>{const raw=after[i]-before[i];if(Math.abs(raw)<0.05)return'';const cls=raw>0?'up':'down';const fmt=v=>n=='球速'?kmh(v)+'km/h':(Math.round(v*10)/10).toFixed(1);const dv=n=='球速'?Math.round(raw*126/92*10)/10:Math.round(raw*10)/10;return `<div class="growthRow ${cls}"><span>${n}</span><span class="growthValue ${cls}">${fmt(before[i])} → ${fmt(after[i])} <b class="growthDelta">${dv>0?'+':''}${dv.toFixed(1)}${n=='球速'?'km/h':''}</b></span></div>`}).join('');const actual=after.reduce((a,b)=>a+b,0)-before.reduce((a,b)=>a+b,0),panel=$('#leagueGrowthPanel');panel.className='growthPanel rank'+k;panel.innerHTML=`<div class="growthTitle">成長結果</div><div class="growthRank">${COL[k].n}　成長合計 +${Math.max(0,Math.round(actual))}</div>${rows||'<div class="growthHint">能力値に変化はありませんでした。</div>'}<div class="growthHint">総合能力値 ${Math.round(before.reduce((a,b)=>a+b,0)/before.length)} → ${Math.round(after.reduce((a,b)=>a+b,0)/after.length)} ／ 成長基準 +${Math.round(gain)}</div>`}async function spinLeague(resumeK){if(g.leagueBusy||g.leagueYear>=g.leagueYears)return;g.leagueBusy=true;$('#leagueSpin').disabled=true;try{
+function renderLeagueGrowth(before,after,gain,k){g.leagueStage='event';const rows=g.names.map((n,i)=>{const raw=after[i]-before[i];if(Math.abs(raw)<0.05)return'';const cls=raw>0?'up':'down';const fmt=v=>n=='球速'?kmh(v)+'km/h':(Math.round(v*10)/10).toFixed(1);const dv=n=='球速'?Math.round(raw*126/92*10)/10:Math.round(raw*10)/10;return `<div class="growthRow ${cls}"><span>${n}</span><span class="growthValue ${cls}">${fmt(before[i])} → ${fmt(after[i])} <b class="growthDelta">${dv>0?'+':''}${dv.toFixed(1)}${n=='球速'?'km/h':''}</b></span></div>`}).join('');const actual=after.reduce((a,b)=>a+b,0)-before.reduce((a,b)=>a+b,0),panel=$('#leagueGrowthPanel');panel.className='growthPanel rank'+k;panel.innerHTML=`<div class="growthTitle">成長結果</div><div class="growthRank">${COL[k].n}　成長合計 +${Math.max(0,Math.round(actual))}</div>${rows||'<div class="growthHint">能力値に変化はありませんでした。</div>'}<div class="growthHint">総合能力値 ${Math.round(before.reduce((a,b)=>a+b,0)/before.length)} → ${Math.round(after.reduce((a,b)=>a+b,0)/after.length)} ／ 成長基準 +${Math.round(gain*100)/100}</div>`}async function spinLeague(resumeK){if(g.leagueBusy||g.leagueYear>=g.leagueYears)return;g.leagueBusy=true;$('#leagueSpin').disabled=true;try{
 let k=resumeK;if(k==null){if(g.luck){g.luck=0;const r=Math.random();k=r<.18?0:r<.42?1:r<.68?2:r<.92?3:4}else{const r=Math.random();k=r<.04?4:r<.18?3:r<.45?2:r<.75?1:0}}
 if(resumeK==null){g.pendingLeagueSpin=k;sv('leagueSpin')}
 const panel=$('#leagueGrowthPanel');panel.style.display='';panel.className='growthPanel';panel.innerHTML='<div class="growthTitle">成長判定中…</div><div class="growthHint">今年の能力の伸びを計算しています。</div>';await s2(900);
-const gain=Math.max(1,Math.round(COL[k].g*(g.league=='大学リーグ'?1.05:1)));const before=[...g.sts];g.leagueYear++;addLeagueGrowth(gain);const after=[...g.sts];
+const gain=Math.round(Math.max(1,Math.round(COL[k].g*(g.league=='大学リーグ'?1.05:1)))*.25*100)/100;const before=[...g.sts];g.leagueYear++;addLeagueGrowth(gain/.25);const after=[...g.sts];
 g.pendingLeagueSpin=null;g.lastLeagueGrowth={before,after,gain,k};renderLeagueGrowth(before,after,gain,k);$('#leagueGain').textContent=`能力成長 +${gain}`;let annual='';
-if(g.league!='大学リーグ'){const strict=cl((g.pw-72)*.01+((g.leagueWins||0)/Math.max(1,g.leagueYear))*.012,.005,.16);
+if(g.league!='大学リーグ'){const strict=cl(((g.pw-72)*.01+((g.leagueWins||0)/Math.max(1,g.leagueYear))*.012)*.04,.00002,.16);
 if(Math.random()<strict){g.annualDecisionYear=g.leagueYear;g.annualDecisionBeforeMatch=true;g.leagueDraft=true;g.leagueDraftEligible=true;g.leagueDraftReason='年次ドラフトでプロ入り';g.leagueRetired=false;rank=cl(Math.min(Number.isFinite(rank)?rank:9999,rankOf(g.pw)-120),24,124);g.leagueDraftRank=rank;annual='<br><b style="color:var(--gd)">年次ドラフト抽選に当選！プロ入りが決まった。</b>';g.log.push(`${g.league}${g.leagueYear}年目：年次ドラフトでプロ入り`)}
 else if(g.leagueYear>=3){const retire=cl(.06+(g.leagueYear-3)*.07,.06,.5);if(Math.random()<retire){g.annualDecisionYear=g.leagueYear;g.annualDecisionBeforeMatch=true;rank=cl(Math.round(260-(g.pw-50)*3-(g.leagueWins||0)*8-g.leagueYear*4),125,5000);g.leagueRetired=true;g.retiredReason=`${g.league}${g.leagueYear}年目で現役引退抽選に当選した。`;annual=`<br><b>現役引退抽選に当選。${g.leagueYear}年目で野球人生を終えます。</b>`;g.log.push(`${g.league}${g.leagueYear}年目：引退抽選に当選`)}}}
 tone(500+k*130,.16);
@@ -648,7 +671,7 @@ $('#leagueStatus').innerHTML=`<div class="box"><b>${r.year||g.leagueYear}年目�
 $('#leagueNext').onclick=()=>{g.pendingLeagueMatchResult=null;if(r.last)finishLeagueSeason();else renderLeagueSlot()}}
 function uniDraftNeverGiveUpChance(){return cl(.5+(g.pw-60)*.01,.3,.7)}
 function showUniversityDraftResult(){g.log=g.log||[];T=T||{w:[]};ST2=ST2||{};sc=sc||{me:0,opp:0};OPP=OPP||{v:'大学リーグ'};if(g.uniDraftPro==null){let draftRank=g.leagueDraftEligible?cl(Number.isFinite(rank)?rank:124,1,124):Math.max(125,Number.isFinite(rank)?rank:125);const champion=!!g.summerChampion;if(g.awakened&&g.pw>=95&&champion&&g.leagueDraftEligible)draftRank=1;else if(!g.leagueDraftEligible)draftRank=Math.max(125,draftRank);rank=draftRank;g.uniDraftRank=draftRank;g.uniDraftPro=!g.baseballEnded&&!g.leagueRetired&&draftRank<=124&&(!g.leagueDraft||g.leagueDraftEligible);g.uniDraftLabel=draftRank<=12?'ドラフト1位指名':draftRank<=24?'ドラフト2位指名':draftRank<=40?'ドラフト3位指名':draftRank<=60?'ドラフト4位指名':draftRank<=90?'ドラフト5位指名':'ドラフト6位指名';if(g.uniDraftPro){g.log.push(`大学リーグ終了後ドラフト：${g.uniDraftLabel}`)}else{g.uniDraftChance=uniDraftNeverGiveUpChance();g.uniDraftNeverGiveUp=Math.random()<g.uniDraftChance;g.log.push('大学リーグ終了後ドラフト：落選');g.log.push(g.uniDraftNeverGiveUp?'ドラフト落選後も、まだ諦めない道が残った':'ドラフトに落選し、社会人・独立リーグへ進む道も閉じた')}}else if(Number.isFinite(g.uniDraftRank)){rank=g.uniDraftRank}show('s7');sv('uniDraftResult');$('#leagueHead').textContent=`大学リーグ ／ ${g.name}`;$('#leagueYear').textContent=`大学リーグ終了 ／ ${g.age||22}歳`;$('#leagueStory').textContent='ドラフト結果';$('#leagueGrowthPanel').style.display='none';$('#leagueGain').textContent='';$('#leagueSpin').style.display='none';const box=g.uniDraftPro?`<div class="box"><b style="color:var(--gd)">${g.uniDraftLabel}！</b><br>大学リーグでの実績が認められ、プロ入りが決まった。<br><span class="mu">${esc(g.leagueDraftReason||'')}</span></div><button class="big" id="uniDraftCard">最終カードを見る</button>`:g.uniDraftNeverGiveUp?`<div class="box"><b>ドラフト落選…</b><br><span class="mu">${esc(g.leagueDraftReason||'')}<br>名前は呼ばれなかった。けれど、まだ諦めきれない。社会人・独立リーグからプロを目指す道が残っている。</span></div><button class="big" id="uniDraftContinue">まだ諦めない</button><button class="fk" id="uniDraftGiveUp"><b>諦める</b>ここで野球人生を終える</button>`:`<div class="box"><b>ドラフト落選…</b><br><span class="mu">${esc(g.leagueDraftReason||'')}<br>名前は呼ばれなかった。社会人・独立リーグへ進む道も閉じ、ここで野球人生は終わる。</span></div><button class="big" id="uniDraftCard">最終カードを見る</button>`;$('#leagueStatus').innerHTML=box;const cardBtn=$('#uniDraftCard');if(cardBtn)cardBtn.onclick=()=>{cardBtn.disabled=true;card(g.leagueWin||false,false)};const contBtn=$('#uniDraftContinue');if(contBtn)contBtn.onclick=()=>{contBtn.disabled=true;if(!g.uniDraftNeverGiveUpChosen){g.uniDraftNeverGiveUpChosen=true;g.log.push('まだ諦めない：社会人・独立リーグへの道を選んだ')}showLeagueChoice(g.leagueWin||false,true)};const giveUpBtn=$('#uniDraftGiveUp');if(giveUpBtn)giveUpBtn.onclick=()=>{giveUpBtn.disabled=true;if(!g.uniDraftGaveUp){g.uniDraftGaveUp=true;g.log.push('ドラフト落選後、ここで野球人生を終えることを選んだ')}card(g.leagueWin||false,false)}}
-function finishLeagueSeason(){const isUni=g.league=='大学リーグ',isInd=g.league=='独立リーグ',needGrowth=isUni?38:isInd?30:32,needWins=isUni?3:2;
+function finishLeagueSeason(){const isUni=g.league=='大学リーグ',isInd=g.league=='独立リーグ',needGrowth=isUni?61:isInd?30:32,needWins=isUni?3:2;
 if(!g.pendingLeagueSeasonEnd){g.leagueScore=g.leagueGrowth;g.leagueDraftEligible=g.leagueGrowth>=needGrowth&&g.leagueWins>=needWins;
 g.leagueDraftReason=g.leagueDraftEligible?`リーグ実績（評価${g.leagueGrowth}・${g.leagueWins}勝）が指名基準に到達`:`累積評価${g.leagueGrowth}（基準${needGrowth}）または勝利数${g.leagueWins}勝（基準${needWins}勝）が指名基準に届かなかった`;
 if(g.leagueDraftEligible)rank=cl(Math.round(130-(g.leagueGrowth-needGrowth)*1.5-(g.pw-60)*2),12,124);
@@ -738,7 +761,7 @@ else if(d.ph=='leagueSpin'){show('s7');g.leagueBusy=false;renderLeagueSlotHead()
 else if(d.ph=='afterHS')afterHighSchool(!!g.summerWin);
 else if(d.ph=='leagueSlot'||d.ph=='leagueResult'){show('s7');renderLeagueSlot()}else{renderSlot();show('s1')}}
 function contLabel(d){const ph=d.ph,gg=d.g;if(ph=='selection'||ph=='strikeResult'||ph=='fielderResult')return '大学セレクション';if(ph=='leagueChoice')return '進路選択';if(ph=='uniDraftResult')return '大学ドラフト結果';if(ph=='afterHS')return '高校卒業後の進路';if(gg.league){if(ph=='leagueSlot'||ph=='leagueResult')return gg.league+' '+((gg.leagueYear||0)+1)+'年目';return gg.league+' '+Math.max(1,gg.leagueYear||1)+'年目'}if(ph=='match'||ph=='matchEnd'||ph=='matchResult')return gg.i>=12?'最後の夏':YN[Math.min(gg.i,11)]+'の試合';return YN[Math.min(gg.i,11)]}
-function refCont(){const d=ld();if(d&&d.life>life){life=d.life;persistLife()}const b=$('#cont'),cb=$('#cardsBtn');if(!d)b.style.display='none';else{b.style.display='block';b.textContent='続きから　'+d.g.name+'（'+d.g.pos+'）／ '+contLabel(d);b.onclick=resume}const allCards=loadFinalCards(),proN=allCards.filter(proEligibleCard).length,ab=$('#albumBtn'),row=$('#cardBtnRow');let corrupt=false,invalid=0;try{const st=cardsRawState();corrupt=st.corrupt;invalid=st.invalid}catch(e){}if(row)row.style.display='flex';if(ab){ab.textContent=corrupt?'選手アルバム（要確認）':'選手アルバム'+(allCards.length?'（'+allCards.length+'枚'+(invalid?'＋要確認'+invalid+'件':'')+'）':invalid?'（要確認'+invalid+'件）':'');ab.onclick=()=>{const p=$('#albumPanel'),q=$('#cardsPanel');if(q)q.style.display='none';['teamPanel','rankPanel'].forEach(x=>{const e=$('#'+x);if(e)e.style.display='none'});const opening=p.style.display=='none';p.style.display=opening?'block':'none';syncPanelBtns();if(opening){albumShown=ALBUM_PAGE;albumPosFilter='all';albumReset=true;albumHighlightId='';renderAlbum();p.scrollTop=0;p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}}if(cb){cb.style.display=proN?'block':'none';cb.textContent='プロ入り選手'+(proN?'（'+proN+'人）':'');cb.onclick=()=>{const p=$('#cardsPanel'),q=$('#albumPanel');if(q)q.style.display='none';['teamPanel','rankPanel'].forEach(x=>{const e=$('#'+x);if(e)e.style.display='none'});const opening=p.style.display=='none';p.style.display=opening?'block':'none';syncPanelBtns();if(opening){proShown=ALBUM_PAGE;proReset=true;renderFinalCards();p.scrollTop=0;p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}}syncPanelBtns()}
+function refCont(){const d=ld();if(d&&d.life>life){life=d.life;persistLife()}const b=$('#cont'),cb=$('#cardsBtn');if(!d)b.style.display='none';else{b.style.display='block';b.textContent='続きから　'+d.g.name+'（'+d.g.pos+'）／ '+contLabel(d);b.onclick=resume}const allCards=loadFinalCards(),proN=allCards.filter(proListCard).length,ab=$('#albumBtn'),row=$('#cardBtnRow');let corrupt=false,invalid=0;try{const st=cardsRawState();corrupt=st.corrupt;invalid=st.invalid}catch(e){}if(row)row.style.display='flex';if(ab){ab.textContent=corrupt?'選手アルバム（要確認）':'選手アルバム'+(allCards.length?'（'+allCards.length+'枚'+(invalid?'＋要確認'+invalid+'件':'')+'）':invalid?'（要確認'+invalid+'件）':'');ab.onclick=()=>{const p=$('#albumPanel'),q=$('#cardsPanel');if(q)q.style.display='none';['teamPanel','rankPanel'].forEach(x=>{const e=$('#'+x);if(e)e.style.display='none'});const opening=p.style.display=='none';p.style.display=opening?'block':'none';syncPanelBtns();if(opening){if(preservePanelOnce.album){preservePanelOnce.album=false;albumReset=false;renderAlbum()}else{albumShown=ALBUM_PAGE;albumPosFilter='all';albumReset=true;albumHighlightId='';renderAlbum();p.scrollTop=0}p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}}if(cb){cb.style.display=proN?'block':'none';cb.textContent='プロ入り選手'+(proN?'（'+proN+'人）':'');cb.onclick=()=>{const p=$('#cardsPanel'),q=$('#albumPanel');if(q)q.style.display='none';['teamPanel','rankPanel'].forEach(x=>{const e=$('#'+x);if(e)e.style.display='none'});const opening=p.style.display=='none';p.style.display=opening?'block':'none';syncPanelBtns();if(opening){if(preservePanelOnce.cards){preservePanelOnce.cards=false;proReset=false;renderFinalCards()}else{proShown=ALBUM_PAGE;proReset=true;renderFinalCards();p.scrollTop=0}p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}}syncPanelBtns()}
 function askC(msg,ok,cancel){$('#mdlm').textContent=msg;$('#mdl').style.display='flex';if(!modalOpen){modalOpen=true;modalOpenedAt=performance.now()}document.body.classList.add('modalOpen');const appEl=$('#app'),muteEl=$('#mute');if(appEl)appEl.inert=true;if(muteEl)muteEl.inert=true;const prevFocus=document.activeElement;const close=fn=>{$('#mdl').style.display='none';modalOpen=false;document.body.classList.remove('modalOpen');if(appEl)appEl.inert=false;if(muteEl)muteEl.inert=false;if(modalOpenedAt){modalPausedMs+=performance.now()-modalOpenedAt;modalOpenedAt=0}document.removeEventListener('keydown',onKey,true);if(prevFocus&&prevFocus.focus)try{prevFocus.focus()}catch(e){}if(fn)fn()};const onKey=e=>{if(e.key=='Escape'){e.preventDefault();close(cancel)}else if(e.key=='Tab'){e.preventDefault();const cur=document.activeElement==$('#mdy')?$('#mdn'):$('#mdy');cur.focus()}};document.addEventListener('keydown',onKey,true);$('#mdy').onclick=()=>close(ok);$('#mdn').onclick=()=>close(cancel);$('#mdn').focus()}
 ['s1','s2','s3','s5','s6','s7','s8'].forEach(id=>{const b=document.createElement('button');b.className='home';b.textContent='タイトルに戻る';b.onclick=()=>{if(selOnly){exitTitleSelection();return}askC('タイトルに戻りますか？\n進行状況は自動で保存されています。試合の途中の場合は、その試合の最初からやり直しになります。',()=>{cancelAsync();window.strikeOnly=false;window.battingOnly=false;if(g){g.battingOnly=false;g.fielderSelection=false;g.leagueMatch=false}proState=null;show('s0');refCont();renderPositionBoard();scrollTo(0,0)})};$('#'+id).appendChild(b)});
 refCont();
@@ -746,14 +769,17 @@ refCont();
 /* ---------- 最終カードの端末間保存 ---------- */
 const FINAL_CARDS_KEY='yk_final_cards',CODE_PREFIX='YK1';
 function validCardEntry(c){return !!(c&&typeof c=='object'&&!Array.isArray(c)&&typeof c.id=='string'&&c.id&&typeof c.name=='string'&&c.name)}
-function proEligibleCard(c){if(!validCardEntry(c))return false;const expect=c.type=='投手'?PIT:c.type=='野手'?BAT:null;if(!expect)return false;if(c.type=='投手'&&c.pos!='投手')return false;if(c.type=='野手'&&(!c.pos||c.pos=='投手'))return false;if(!c.abilities||typeof c.abilities!='object'||Array.isArray(c.abilities)||!expect.every(k=>Number.isFinite(c.abilities[k])))return false;if(!Number.isInteger(c.rank)||c.rank<1||c.rank>124)return false;return c.proEligible===true||c.proEligible==null}
+function looksProCard(c){return !!(validCardEntry(c)&&((Number.isInteger(c.rank)&&c.rank>=1&&c.rank<=124&&c.proEligible!==false)||c.proStarted||c.proRetired))}
+function proListCard(c){return looksProCard(c)}
+function proEligibleCard(c){if(!validCardEntry(c)||c.proEligible===false)return false;if(!Number.isInteger(c.rank)||c.rank<1||c.rank>124)return false;return cardValidity(c).valid}
 function refreshCardPanels(){try{if($('#albumPanel')&&$('#albumPanel').style.display=='block')renderAlbum();if($('#cardsPanel')&&$('#cardsPanel').style.display=='block')renderFinalCards();renderPositionBoard();refCont()}catch(e){}}
 function cardGoneWarn(id){showSaveWarn('この選手カードは既に削除されています。再読み込みすると最新の状態が表示されます。',true,'cardGone:'+id);refreshCardPanels()}
 function cardsRawState(){let raw=null;try{raw=localStorage.getItem(FINAL_CARDS_KEY)}catch(e){return {raw:null,arr:[],invalid:0,corrupt:false}}if(!raw)return {raw:null,arr:[],invalid:0,corrupt:false};try{const a=JSON.parse(raw);if(!Array.isArray(a))return {raw,arr:[],invalid:0,corrupt:true};const arr=a.filter(validCardEntry);return {raw,arr,invalid:a.length-arr.length,corrupt:false}}catch(e){return {raw,arr:[],invalid:0,corrupt:true}}}
 function loadFinalCards(){const st=cardsRawState();if(st.corrupt)showSaveWarn('保存カードデータを読み込めませんでした。元のデータは消さずに残しています。新しく保存するときは、元のデータをバックアップしてから保存します。',false,'cardsCorrupt:'+(st.raw||'').length+':'+codeHash(st.raw||''),true);else if(st.invalid)showSaveWarn(`保存カードに読み込めない項目が${st.invalid}件あります。元のデータは保持し、新しく保存するときにバックアップします。`,false,'cardsInvalid:'+(st.raw||'').length+':'+codeHash(st.raw||''),true);return st.arr}
 function saveFinalCards(a){const arr=[...a].filter(validCardEntry);const st=cardsRawState();if((st.corrupt||st.invalid)&&st.raw&&st.raw!==lastCardsRaw){try{let key='yk_final_cards_backup';const existing=localStorage.getItem(key);if(existing&&existing!==st.raw)key=key+'_'+Date.now();localStorage.setItem(key,st.raw);showSaveWarn(`読み込めない保存カードデータをバックアップ（${key}）に保持してから保存しました。`,false,'cardsBackup:'+key)}catch(e){showSaveWarn('保存カードの保存に失敗しました。元のデータは消さずに残しています。ブラウザの空き容量を確認してください。',false,'cardsSaveFail');return false}}
 try{const raw=JSON.stringify(arr);localStorage.setItem(FINAL_CARDS_KEY,raw);lastCardsRaw=raw;return true}catch(e){showSaveWarn('保存カードの保存に失敗しました。ブラウザの空き容量を確認してください。',false,'cardsSaveFail');return false}}
-function deleteFinalCard(id){const c=loadFinalCards().find(x=>x.id===id);if(!c){cardGoneWarn(id);return false}askC(`選手カード「${c.name}」を削除しますか？${c.proStarted?'プロキャリアの記録も消えます。':''}保存コードを控えていないと復元できません。`,()=>{const ys=loadFinalCards(),idx=ys.findIndex(x=>x.id===id);if(idx<0){cardGoneWarn(id);return}ys.splice(idx,1);const ok=saveFinalCards(ys);if(ok){if(proState&&proState.id===id)proState=null;showSaveWarn(`選手カード「${c.name}」を削除しました。`,false,'cardDeleted:'+id,false,true);if($('#albumPanel').style.display=='block')renderAlbum();if($('#cardsPanel').style.display=='block')renderFinalCards();if(typeof notifyTeamChanged=='function')notifyTeamChanged();renderPositionBoard();refCont()}else{showSaveWarn(`選手カード「${c.name}」を削除できませんでした。保存に失敗しています。`,false,'cardDeleteFail:'+id)}});return true}
+function deleteFinalCard(id){const c=loadFinalCards().find(x=>x.id===id);if(!c){cardGoneWarn(id);return false}askC(`選手カード「${c.name}」を削除しますか？${c.proStarted?'プロキャリアの記録も消えます。':''}保存コードを控えていないと復元できません。`,()=>{const ys=loadFinalCards(),idx=ys.findIndex(x=>x.id===id);if(idx<0){cardGoneWarn(id);return}ys.splice(idx,1);const ok=saveFinalCards(ys);if(ok){if(proState&&proState.id===id)proState=null;showSaveWarn(`選手カード「${c.name}」を削除しました。`,false,'cardDeleted:'+id,false,true);if($('#albumPanel').style.display=='block')renderAlbum();if($('#cardsPanel').style.display=='block')renderFinalCards();if(typeof notifyTeamChanged=='function')notifyTeamChanged('');
+renderPositionBoard();refCont()}else{showSaveWarn(`選手カード「${c.name}」を削除できませんでした。保存に失敗しています。`,false,'cardDeleteFail:'+id)}});return true}
 function b64u(s){const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i+=0x8000)x+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(x).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new TextDecoder().decode(a)}
 function codeHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36).toUpperCase()}
@@ -761,18 +787,21 @@ function makeSaveCode(card){const clean=proClone(card);delete clean.code;delete 
 function validateCardData(card){const bad=msg=>{throw Error(msg)};if(!card||typeof card!='object'||Array.isArray(card))bad('選手カードの内容を確認できません。');const allowed=new Set(['version','id','createdAt','name','type','pos','age','ageAtProStart','currentAge','rank','title','draft','result','role','jerseyNo','batHand','throwHand','pitchForm','battingForm','formOrigin','abilities','pitchTypes','careerStats','perfectGames','partner','league','leagueYears','leagueWins','leagueGames','proEligible','proStarted','proRetired','proYear','proAbilities','proHistory','proStats','proTitles','proBestLevel','retiredReason','proUpdatedAt']);Object.keys(card).forEach(k=>{if(!allowed.has(k))delete card[k]});if(card.version!==1)bad('対応していない保存コードの形式です。');if(typeof card.id!='string'||!card.id||card.id.length>80)bad('選手カードの識別子が正しくありません。');if(typeof card.name!='string'||!card.name.trim()||card.name.length>30)bad('選手名が正しくありません。');if(card.type!='投手'&&card.type!='野手')bad('選手タイプが正しくありません。');const allPos=['投手','捕手','一塁手','二塁手','三塁手','遊撃手','左翼手','中堅手','右翼手'];if(!allPos.includes(card.pos))bad('ポジションが正しくありません。');if(card.type=='投手'&&card.pos!='投手')bad('選手タイプとポジションが一致しません。');if(card.type=='野手'&&card.pos=='投手')bad('選手タイプとポジションが一致しません。');const expect=card.type=='投手'?PIT:BAT;const checkAbilities=(ab,label)=>{if(!ab||typeof ab!='object'||Array.isArray(ab))bad(label+'が正しくありません。');const keys=Object.keys(ab);if(keys.length!==expect.length||!expect.every(k=>keys.includes(k)))bad(label+'の項目が不足しているか、余分な項目があります。');expect.forEach(k=>{if(!Number.isFinite(ab[k])||ab[k]<0||ab[k]>100)bad(label+'「'+k+'」の値が範囲外です。')})};checkAbilities(card.abilities,'能力値');if(card.proAbilities!=null)checkAbilities(card.proAbilities,'プロ能力値');const num=(v,label,min,max,int)=>{if(v==null)return;if(!Number.isFinite(v)||v<min||v>max||(int&&!Number.isInteger(v)))bad(label+'が正しくありません。')};const str=(v,label,max)=>{if(v==null)return;if(typeof v!='string'||v.length>max)bad(label+'が正しくありません。')};num(card.rank,'順位',1,41000,true);num(card.age,'年齢',6,200);num(card.ageAtProStart,'プロ入り時年齢',15,200);num(card.currentAge,'現在年齢',15,220);if(card.ageAtProStart!=null&&card.currentAge!=null&&card.currentAge<card.ageAtProStart)bad('プロ入り時年齢と現在年齢が一致しません。');num(card.jerseyNo,'背番号',0,99,true);num(card.perfectGames,'完全試合数',0,100,true);num(card.leagueYears,'リーグ年数',0,120,true);num(card.leagueWins,'リーグ勝利数',0,10000,true);num(card.leagueGames,'リーグ試合数',0,10000,true);num(card.proYear,'プロ年数',0,60,true);num(card.proUpdatedAt,'更新日時',0,Date.now()+7*86400000);if(card.leagueWins!=null&&card.leagueGames!=null&&card.leagueWins>card.leagueGames)bad('リーグ勝利数と試合数が一致しません。');['title','draft','result','role','batHand','throwHand','pitchForm','battingForm','formOrigin','partner','proBestLevel'].forEach(k=>str(card[k],'カード情報',100));str(card.retiredReason,'引退理由',200);if(card.league!=null&&!['','大学リーグ','社会人リーグ','独立リーグ'].includes(card.league))bad('リーグ情報が正しくありません。');if(card.batHand!=null&&!['','右打ち','左打ち'].includes(card.batHand))bad('打席情報が正しくありません。');if(card.throwHand!=null&&!['','右投げ','左投げ'].includes(card.throwHand))bad('投げ手情報が正しくありません。');if(card.createdAt!=null&&(typeof card.createdAt!='string'||isNaN(Date.parse(card.createdAt))||Date.parse(card.createdAt)>Date.now()+7*86400000))bad('作成日時が正しくありません。');['proEligible','proStarted','proRetired'].forEach(k=>{if(card[k]!=null&&typeof card[k]!='boolean')bad('プロ情報が正しくありません。')});if(card.proEligible===true&&(!Number.isInteger(card.rank)||card.rank<1||card.rank>124))bad('プロ入り情報と順位が一致しません。');if((card.proStarted||card.proRetired||(card.proYear||0)>0)&&card.proEligible===false)bad('プロ情報が一致しません。');if(card.proRetired&&!card.proStarted)bad('プロ情報が一致しません。');if((card.proYear||0)>0&&!card.proStarted)bad('プロ情報が一致しません。');if(card.pitchTypes!=null&&(!Array.isArray(card.pitchTypes)||card.pitchTypes.length>20||!card.pitchTypes.every(v=>typeof v=='string'&&v.length<=30)||new Set(card.pitchTypes).size!==card.pitchTypes.length))bad('持ち球情報が正しくありません。');if(card.proTitles!=null&&(!Array.isArray(card.proTitles)||card.proTitles.length>50||!card.proTitles.every(v=>typeof v=='string'&&v.length<=100)))bad('タイトル情報が正しくありません。');const checkStats=(o,label)=>{if(o==null)return;if(typeof o!='object'||Array.isArray(o))bad(label+'が正しくありません。');const statKeys=new Set(['ip','bf','k','bb','ra','pa','ab','h','hr','rbi']);Object.keys(o).forEach(k=>{if(!statKeys.has(k))delete o[k]});Object.values(o).forEach(v=>{if(!Number.isFinite(v)||v<0||v>1000000)bad(label+'の値が範囲外です。')})};checkStats(card.careerStats,'通算成績');checkStats(card.proStats,'プロ成績');if(card.proHistory!=null){if(!Array.isArray(card.proHistory)||card.proHistory.length>80)bad('プロ履歴が正しくありません。');let prevYear=0;card.proHistory.forEach(row=>{if(!row||typeof row!='object'||Array.isArray(row))bad('プロ履歴の内容が正しくありません。');const rowKeys=new Set(['year','level','games','wins','k','ip','ra','saves','era','pa','ab','h','hr','rbi','average','age']);Object.keys(row).forEach(k=>{if(!rowKeys.has(k))delete row[k]});if(!Number.isInteger(row.year)||row.year<1||row.year>60||row.year<=prevYear||(card.proYear!=null&&row.year>card.proYear))bad('プロ履歴の年数が正しくありません。');prevYear=row.year;if(typeof row.level!='string'||!row.level||row.level.length>20)bad('プロ履歴のレベルが正しくありません。');['games','wins','k','ip','ra','saves','era','pa','ab','h','hr','rbi','average','age'].forEach(k=>{if(row[k]!=null&&(!Number.isFinite(row[k])||row[k]<0||row[k]>100000))bad('プロ履歴の数値が範囲外です。')});if(row.games==null)bad('プロ履歴の試合数が不足しています。')})}return card}
 function parseSaveCode(raw){try{const text=String(raw||'').trim();if(text.length>30000)throw Error('保存コードが長すぎます。コード全体をそのまま貼り付け直してください。');const a=text.replace(/\s/g,'').split('.');if(a.length!==3||a[0]!==CODE_PREFIX)throw Error('保存コードの形式が正しくありません。「YK1.」から始まるコードをそのまま貼り付けてください。');if(codeHash(a[1])!==a[2])throw Error('保存コードが壊れているか、途中で切れています。全体をコピーし直してください。');let card;try{card=JSON.parse(unb64u(a[1]))}catch(e){throw Error('保存コードの中身を読み取れませんでした。コード全体を貼り付け直してください。')}validateCardData(card);card.code=CODE_PREFIX+'.'+a[1]+'.'+a[2];return card}catch(e){if(e&&typeof e.message=='string'&&/[ぁ-んァ-ヶ一-龠]/.test(e.message))throw e;throw Error('保存コードを読み取れませんでした。コード全体を貼り付け直してください。')}}
 function finalCardSnapshot(meta){const abilities={};(g.names||[]).forEach((n,i)=>{abilities[n]=g.sts[i]||0});return {version:1,id:g.finalCardId||('card-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)),createdAt:new Date().toISOString(),name:g.name||'名無し',type:g.type,pos:g.pos,age:g.age||18,ageAtProStart:null,rank:meta.rank,title:meta.title,draft:meta.draft,result:meta.result,role:g.type=='投手'?roleLabel():'',jerseyNo:g.jerseyNo||null,batHand:g.batHand||'右打ち',throwHand:g.throwHand||'右投げ',pitchForm:g.pitchForm||'',battingForm:g.battingForm||'スタンダード',formOrigin:g.formOrigin||'通常フォーム',abilities,pitchTypes:g.type=='投手'?[g.fastballName||'ストレート',...pset().filter(k=>k!=g.uq&&k!='ストレート'),...(g.uq?[g.uq]:[])]:[],careerStats:JSON.parse(JSON.stringify(g.careerStats||{})),perfectGames:g.perfectGames||0,partner:g.partner||'',league:g.league||'',leagueYears:g.leagueYears||0,leagueWins:g.leagueWins||0,leagueGames:g.leagueGames||0,proEligible:!!meta.pro,proStarted:false,proRetired:false,proYear:0,proAbilities:null,proHistory:[],proStats:{},proTitles:[],code:''}}
-function storeFinalCard(card){const a=loadFinalCards(),i=a.findIndex(x=>x.id===card.id);if(i>=0){const old=a[i];if(old.proStarted||old.proRetired||(old.proYear||0)>0||(Array.isArray(old.proHistory)&&old.proHistory.length)){['proStarted','proRetired','proYear','proAbilities','proHistory','proStats','proTitles','proBestLevel','ageAtProStart','currentAge','retiredReason','proUpdatedAt'].forEach(k=>{if(old[k]!==undefined)card[k]=old[k]});card.proEligible=true;card.createdAt=old.createdAt||card.createdAt;card._preservedPro=true;showSaveWarn('同じ選手の最終カードが既に保存されていたため、プロキャリアの記録を保持したまま保存しました。古いタブの結果でプロ進行は上書きされていません。',true,'finalCardProPreserved:'+card.id)}}card.code=makeSaveCode(card);if(i>=0)a[i]=card;else a.unshift(card);card._stored=saveFinalCards(a);if(typeof renderPositionBoard=='function')renderPositionBoard();if(card._stored&&typeof notifyTeamChanged=='function')notifyTeamChanged();return card}
+function storeFinalCard(card){const a=loadFinalCards(),i=a.findIndex(x=>x.id===card.id);if(i>=0){const old=a[i];if(old.proStarted||old.proRetired||(old.proYear||0)>0||(Array.isArray(old.proHistory)&&old.proHistory.length)){['proStarted','proRetired','proYear','proAbilities','proHistory','proStats','proTitles','proBestLevel','ageAtProStart','currentAge','retiredReason','proUpdatedAt'].forEach(k=>{if(old[k]!==undefined)card[k]=old[k]});card.proEligible=true;card.createdAt=old.createdAt||card.createdAt;card._preservedPro=true;showSaveWarn('同じ選手の最終カードが既に保存されていたため、プロキャリアの記録を保持したまま保存しました。古いタブの結果でプロ進行は上書きされていません。',true,'finalCardProPreserved:'+card.id)}}card.code=makeSaveCode(card);if(i>=0)a[i]=card;else a.unshift(card);const _wasStored=i>=0,_manualIds=(typeof loadTeamSlots=='function')?[...Object.values(loadTeamSlots().slots.starters),...loadTeamSlots().slots.bench].filter(x=>x.mode=='manual').map(x=>x.id):[];card._stored=saveFinalCards(a);if(typeof renderPositionBoard=='function')renderPositionBoard();if(card._stored&&typeof notifyTeamChanged=='function')notifyTeamChanged(!_wasStored&&_manualIds.includes(card.id)?'保持されていたマイチームの手動配置が復活しました：「'+card.name+'」。':'');return card}
 async function copyText(text,btn,okLabel){const origLabel=btn.textContent;const done=()=>{btn.textContent=okLabel;setTimeout(()=>{if(btn.textContent==okLabel)btn.textContent=origLabel},2000)};try{await navigator.clipboard.writeText(text);done();return true}catch(e){try{const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(ok)done();else btn.textContent='コピーできませんでした';return ok}catch(e2){btn.textContent='コピーできませんでした';return false}}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function validCardCode(c){try{const clean=proClone(c);delete clean.code;delete clean._base;delete clean._stored;validateCardData(clean);return makeSaveCode(clean)}catch(e){return null}}
-function cardSummary(c){const code=validCardCode(c),canPro=proEligibleCard(c),action=c.proStarted?'プロキャリアを続ける':'プロキャリアを開始';const date=c.createdAt&&!isNaN(Date.parse(c.createdAt))?new Date(c.createdAt).toLocaleDateString('ja-JP'):'日付不明';return `<div class="savedCardItem${c.id===albumHighlightId?' highlightCard':''}" data-card-id="${esc(c.id)}"><b class="savedCardName">${esc(c.name)}（${esc(c.pos||c.type||'選手')}） ${proBadge(c)}</b><span class="mu savedCardMeta">${esc(c.title||'最終カード')}${c.draft?'・'+esc(c.draft):''}／${esc(date)}</span><div class="cardActions">${canPro&&!c.proRetired?`<button class="tg" data-pro-card="${esc(c.id)}">${action}</button>`:''}<button class="delCardBtn" data-delete-card="${esc(c.id)}" aria-label="${esc(c.name)}のカードを削除">削除</button></div>${code?`<details data-code-for="${esc(c.id)}"><summary>保存コードを表示</summary><textarea readonly aria-label="${esc(c.name)}の保存コード">${esc(code)}</textarea><button class="tg" data-copy-card="${esc(c.id)}">コードをコピー</button></details>`:'<div class="mu" style="margin-top:4px;font-size:11.5px">このカードはデータ不足のため保存コードを生成できません。</div>'}</div>`}
+function cardSummary(c){const code=validCardCode(c),v=cardValidity(c);
+const date=c.createdAt&&!isNaN(Date.parse(c.createdAt))?new Date(c.createdAt).toLocaleDateString('ja-JP'):'日付不明';
+return `<div class="savedCardItem${c.id===albumHighlightId?' highlightCard':''}${v.valid?'':' invalidCard'}" data-card-id="${esc(c.id)}"><b class="savedCardName">${esc(c.name)}（${esc(c.pos||c.type||'選手')}） ${overallText(c,v)} ${proBadge(c)}${v.valid?'':' <span class="invalidBadge">要確認</span>'}</b><span class="mu savedCardMeta">${esc(c.title||'最終カード')}${c.draft?'・'+esc(c.draft):''}／${esc(date)}／${esc(v.abilityLabel)}</span>${v.valid?'':`<div class="rankReason">データ要確認：${esc(v.reason)}</div>`}<div class="cardActions">${proButtonHtml(c,v)}<button class="delCardBtn" data-delete-card="${esc(c.id)}" aria-label="${esc(c.name)}のカードを削除">削除</button></div>${rankButtonHtml(c,v)}${code?`<details data-code-for="${esc(c.id)}"><summary>保存コードを表示</summary><textarea readonly aria-label="${esc(c.name)}の保存コード">${esc(code)}</textarea><button class="tg" data-copy-card="${esc(c.id)}">コードをコピー</button></details>`:'<div class="mu" style="margin-top:4px;font-size:11.5px">このカードはデータ不足のため保存コードを生成できません。</div>'}</div>`}
 const ALBUM_PAGE=30,ALBUM_POS=['投手','捕手','一塁手','二塁手','三塁手','遊撃手','左翼手','中堅手','右翼手'];
 let albumMode='pos',albumShown=ALBUM_PAGE,proShown=ALBUM_PAGE,albumPosFilter='all',albumReset=false,proReset=false,albumImportDraft='',albumHighlightId='';
+let preservePanelOnce={},rankReturnOrigin=null,rankWasOpenOnBtn=false;
 let lastFinalCardId='',lastFinalCardStored=false;
 function proYearLabel(c){if(c.proRetired)return 'プロキャリア完了';const py=Number.isInteger(c.proYear)?c.proYear:0;return c.proStarted&&py===0?'プロ1年目開始前':'プロ'+py+'年目'}
 function cardKmh(c,v){const cap=c&&c.league=='大学リーグ'?159:c&&c.league=='社会人リーグ'?166:c&&c.league=='独立リーグ'?160:156;return Math.min(cap,Math.round(40+(v-8)*126/92))}
 function syncPanelBtns(){[['albumBtn','albumPanel'],['cardsBtn','cardsPanel'],['teamBtn','teamPanel'],['rankBtn','rankPanel']].forEach(([b,pn])=>{const be=$('#'+b),pe=$('#'+pn);if(be&&pe)be.setAttribute('aria-expanded',pe.style.display=='block'?'true':'false')})}
-function closePanel(id){const p=$('#'+id);if(p)p.style.display='none';syncPanelBtns();const btn=$({albumPanel:'albumBtn',cardsPanel:'cardsBtn',teamPanel:'teamBtn',rankPanel:'rankBtn'}[id]||'albumBtn');const target=btn&&btn.style.display!='none'?btn:$('#albumBtn');if(target)target.focus()}
+function closePanel(id){const p=$('#'+id);if(p)p.style.display='none';if(id=='teamPanel'&&typeof teamNotice!='undefined')teamNotice='';delete preservePanelOnce[{albumPanel:'album',cardsPanel:'cards',teamPanel:'team'}[id]];syncPanelBtns();const btn=$({albumPanel:'albumBtn',cardsPanel:'cardsBtn',teamPanel:'teamBtn',rankPanel:'rankBtn'}[id]||'albumBtn');const target=btn&&btn.style.display!='none'?btn:$('#albumBtn');if(target)target.focus()}
 function capturePanel(p){return {scroll:p.scrollTop,open:[...p.querySelectorAll('.albumItem[data-card-id]')].filter(it=>{const d=it.querySelector('.albumDetail');return d&&!d.hidden}).map(it=>it.dataset.cardId),codes:[...p.querySelectorAll('details[data-code-for][open]')].map(d=>d.dataset.codeFor)}}
 function restorePanel(p,st){if(!st)return;st.open.forEach(id=>{const it=p.querySelector(`.albumItem[data-card-id="${CSS.escape(id)}"]`);if(it){const d=it.querySelector('.albumDetail'),b=it.querySelector('[data-album-toggle]');if(d)d.hidden=false;if(b)b.setAttribute('aria-expanded','true')}});st.codes.forEach(id=>{const d=p.querySelector(`details[data-code-for="${CSS.escape(id)}"]`);if(d)d.open=true});p.scrollTop=st.scroll}
 
@@ -783,29 +812,65 @@ function returnToFinalCard(){if(!hasFinalCard())return false;show('s4');syncPane
 function corruptNoteHtml(){let st;try{st=cardsRawState()}catch(e){return ''}if(st.corrupt)return '<div class="corruptNote" role="alert">保存カードデータを読み込めませんでした（破損の可能性があります）。元のデータは消さずに残しています。保存コードをお持ちの場合は、下の欄から復元できます。新しく保存するときは、元のデータをバックアップしてから保存します。</div>';if(st.invalid)return `<div class="corruptNote" role="alert">保存カードに読み込めない項目が${st.invalid}件あります。元のデータは保持しています。保存コードをお持ちの場合は、下の欄から復元できます。</div>`;return ''}
 function panelHead(title,panelId){return `<div class="panelHead"><b>${title}</b><button class="panelClose" data-close-panel="${panelId}">閉じる</button></div>`}
 function bindPanelClose(p){p.querySelectorAll('[data-close-panel]').forEach(b=>b.onclick=()=>closePanel(b.dataset.closePanel))}
-function abilityCheck(ab,expect,label){if(!ab||typeof ab!='object'||Array.isArray(ab))return label+'データがありません';const keys=Object.keys(ab);if(keys.length!==expect.length||!expect.every(k=>keys.includes(k)))return label+'の項目が不足しているか、余分な項目があります';for(const k of expect){if(!Number.isFinite(ab[k])||ab[k]<0||ab[k]>100)return label+'「'+k+'」の値が範囲外です'}return ''}
-function cardAbilityInfo(c){const expect=c&&c.type=='投手'?PIT:c&&c.type=='野手'?BAT:null;if(!c||typeof c!='object'||Array.isArray(c))return {expect:null,abilities:null,isPro:false,proInvalid:false,overall:0,reasons:['選手カードの内容を確認できません']};if(!expect)return {expect:null,abilities:null,isPro:false,proInvalid:false,overall:0,reasons:['選手タイプが正しくありません']};const baseReason=abilityCheck(c.abilities,expect,'能力値');const proPresent=c.proAbilities!=null;const proReason=proPresent?abilityCheck(c.proAbilities,expect,'プロ能力値'):'';const usePro=proPresent&&!proReason;const abilities=usePro?c.proAbilities:!baseReason?c.abilities:(proPresent&&c.proAbilities&&typeof c.proAbilities=='object'&&!Array.isArray(c.proAbilities)?c.proAbilities:(c.abilities&&typeof c.abilities=='object'&&!Array.isArray(c.abilities)?c.abilities:{}));const vals=expect.map(k=>abilities?abilities[k]:undefined).filter(v=>Number.isFinite(v)).map(v=>cl(v,0,100));const overall=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):0;const reasons=[];if(baseReason)reasons.push(baseReason);if(proReason)reasons.push(proReason);return {expect,abilities,isPro:usePro,proInvalid:!!proReason,overall,reasons}}
-function cardValidity(c){const info=cardAbilityInfo(c);const reasons=[...info.reasons];if(!c||typeof c!='object'||Array.isArray(c))return {valid:false,reason:reasons.join('／'),overall:0,isPro:false,abilities:null,expect:null};if(typeof c.id!='string'||!c.id||c.id.length>80)reasons.unshift('選手カードの識別子が正しくありません');if(typeof c.name!='string'||!c.name.trim())reasons.unshift('選手名が空白です');else if(c.name.length>30)reasons.unshift('選手名が長すぎます（30文字まで）');else if(/[\u0000-\u001f\u007f]/.test(c.name))reasons.unshift('選手名に使えない文字が含まれています');if(!ALBUM_POS.includes(c.pos))reasons.push('ポジションが正しくありません');else if(c.type=='投手'&&c.pos!='投手')reasons.push('選手タイプとポジションが一致しません');else if(c.type=='野手'&&c.pos=='投手')reasons.push('選手タイプとポジションが一致しません');return {valid:reasons.length===0,reason:reasons.join('／'),overall:info.overall,isPro:info.isPro,proInvalid:info.proInvalid,abilities:info.abilities,expect:info.expect}}
+function openTitlePanel(origin,preserve){const panelId={album:'albumPanel',cards:'cardsPanel',team:'teamPanel'}[origin];if(!panelId)return false;['albumPanel','cardsPanel','teamPanel','rankPanel'].forEach(x=>{const e=$('#'+x);if(e)e.style.display='none'});const p=$('#'+panelId);if(!p)return false;p.style.display='block';if(origin=='album'){albumReset=!preserve;renderAlbum()}else if(origin=='cards'){proReset=!preserve;renderFinalCards()}else if(typeof renderTeam=='function')renderTeam();syncPanelBtns();try{p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}catch(e){}return true}
+function abilityCheck(ab,expect,label){if(!ab||typeof ab!='object'||Array.isArray(ab))return label+'データがありません';if(Object.keys(ab).length!==expect.length)return label+'の項目が不足しているか、余分な項目があります';for(const k of expect){if(!(k in ab))return label+'の項目が不足しているか、余分な項目があります';const v=ab[k];if(!Number.isFinite(v)||v<0||v>100)return label+'「'+k+'」の値が範囲外です'}return ''}
+function cardAbilityInfo(c){const expect=c&&c.type=='投手'?PIT:c&&c.type=='野手'?BAT:null;
+if(!c||typeof c!='object'||Array.isArray(c))return {expect:null,abilities:null,isPro:false,proInvalid:false,proApplicable:false,overall:0,overallValid:false,abilityLabel:'能力',reasons:['選手カードの内容を確認できません']};
+if(!expect)return {expect:null,abilities:null,isPro:false,proInvalid:false,proApplicable:false,overall:0,overallValid:false,abilityLabel:'能力',reasons:['選手タイプが正しくありません']};
+const baseReason=abilityCheck(c.abilities,expect,'能力値');
+const proPresent=c.proAbilities!=null;
+const proReason=proPresent?abilityCheck(c.proAbilities,expect,'プロ能力値'):'';
+const rankOk=Number.isInteger(c.rank)&&c.rank>=1&&c.rank<=124;
+const proApplicable=!!c.proStarted&&c.proEligible!==false&&rankOk;
+const usePro=proApplicable&&proPresent&&!proReason;
+const abilities=usePro?c.proAbilities:(!baseReason?c.abilities:(c.abilities&&typeof c.abilities=='object'&&!Array.isArray(c.abilities)?c.abilities:{}));
+const overallValid=usePro||!baseReason;
+const overall=overallValid?Math.round(expect.reduce((a,k)=>a+abilities[k],0)/expect.length):0;
+const reasons=[];if(baseReason)reasons.push(baseReason);if(proReason)reasons.push(proReason);
+const abilityLabel=usePro?(c.proRetired?'プロ能力（引退時点）':'プロ能力（現在）'):proApplicable&&proReason?'能力（最終カード／プロ能力データを確認できないため）':proApplicable&&!proPresent?'能力（最終カード／プロ能力データがないため）':'能力（最終カード）';
+return {expect,abilities,isPro:usePro,proInvalid:!!proReason,proApplicable,overall,overallValid,abilityLabel,reasons}}
+function cardValidity(c){const info=cardAbilityInfo(c);const reasons=[...info.reasons];
+if(!c||typeof c!='object'||Array.isArray(c))return {valid:false,reason:reasons.join('／'),overall:0,overallValid:false,isPro:false,proInvalid:false,abilityLabel:info.abilityLabel,abilities:null,expect:null};
+if(typeof c.id!='string'||!c.id||c.id.length>80)reasons.unshift('選手カードの識別子が正しくありません');
+if(typeof c.name!='string'||!c.name.trim())reasons.unshift('選手名が空白です');
+else if(c.name.length>30)reasons.unshift('選手名が長すぎます（30文字まで）');
+else if(/[\u0000-\u001f\u007f]/.test(c.name))reasons.unshift('選手名に使えない文字が含まれています');
+const allPos=['投手','捕手','一塁手','二塁手','三塁手','遊撃手','左翼手','中堅手','右翼手'];
+if(!allPos.includes(c.pos))reasons.push('ポジションが正しくありません');
+else if(c.type=='投手'&&c.pos!='投手')reasons.push('選手タイプとポジションが一致しません');
+else if(c.type=='野手'&&c.pos=='投手')reasons.push('選手タイプとポジションが一致しません');
+if(c.proRetired&&!c.proStarted)reasons.push('プロ引退情報が一致しません');
+if(Number.isInteger(c.proYear)&&c.proYear>0&&!c.proStarted)reasons.push('プロ年数とプロ開始情報が一致しません');
+if((c.proStarted||c.proRetired)&&(c.proEligible===false||!(Number.isInteger(c.rank)&&c.rank>=1&&c.rank<=124)))reasons.push('プロ情報と順位が一致しません');
+return {valid:reasons.length===0,reason:reasons.join('／'),overall:info.overall,overallValid:info.overallValid,isPro:info.isPro,proInvalid:info.proInvalid,abilityLabel:info.abilityLabel,abilities:info.abilities,expect:info.expect}}
 function cardOverall(c){return cardAbilityInfo(c).overall}
-function cardRankInfo(c){const v=cardValidity(c);return {id:c&&typeof c.id=='string'?c.id:'',name:c&&typeof c.name=='string'?c.name.trim():'',pos:c&&typeof c.pos=='string'?c.pos:'',overall:v.overall,valid:v.valid,reason:v.reason,isPro:v.isPro}}
+function overallText(c,v){v=v||cardValidity(c);return v.overallValid?'総合'+v.overall:'総合—（データ要確認）'}
+function rankUnavailableReason(){return '全国ランキングはこの版では利用できません（ランキング機能が有効な版で登録できます）'}
+function rankButtonHtml(c,v){v=v||cardValidity(c);if(window.__YK_RANKING__)return `<button class="tg" data-rank-card="${esc(c.id)}"${v.valid?'':' disabled aria-disabled="true"'}>この選手を選手ランキングに登録</button>${v.valid?'':`<div class="rankReason">選手ランキングに登録できません：${esc(v.reason)}</div>`}`;return `<button class="tg" data-rank-unavailable disabled aria-disabled="true">この選手を選手ランキングに登録</button><div class="rankReason">選手ランキングに登録できません：${rankUnavailableReason()}${v.valid?'':'／'+esc(v.reason)}</div>`}
+function proButtonHtml(c,v){v=v||cardValidity(c);if(c.proRetired)return '';if(proEligibleCard(c))return `<button class="tg" data-pro-card="${esc(c.id)}">${c.proStarted?'プロキャリアを続ける':'プロキャリアを開始'}</button>`;if(c.proStarted&&looksProCard(c))return `<button class="tg" data-pro-card="${esc(c.id)}">プロキャリアを見る（データ要確認）</button><div class="rankReason">プロキャリアを進められません：${esc(v.reason||'プロ入り情報が一致しません')}</div>`;if(looksProCard(c))return `<button class="tg" disabled aria-disabled="true">プロキャリアを開始</button><div class="rankReason">プロキャリアを開始できません：${esc(v.reason||'プロ入り情報が一致しません')}</div>`;return ''}
+function cardRankInfo(c){const v=cardValidity(c);return {id:c&&typeof c.id=='string'?c.id:'',name:c&&typeof c.name=='string'?c.name.trim():'',pos:c&&typeof c.pos=='string'?c.pos:'',overall:v.overall,overallValid:v.overallValid,valid:v.valid,reason:v.reason,isPro:v.isPro,abilityLabel:v.abilityLabel}}
 function cardDate(c){return c.createdAt&&!isNaN(Date.parse(c.createdAt))?new Date(c.createdAt).toLocaleDateString('ja-JP'):'日付不明'}
-function proBadge(c){if(!proEligibleCard(c))return '<span class="mu">プロ入り対象外</span>';const py=Number.isInteger(c.proYear)?c.proYear:0;return `<span class="proBadge">★プロ入り${c.proRetired?'・引退済み':c.proStarted?(py===0?'・1年目開始前':'・'+py+'年目'):'・未開始'}</span>`}
-function albumDetail(c){const code=validCardCode(c),canPro=proEligibleCard(c),v=cardValidity(c);const fmtAb=(k,val)=>{if(!Number.isFinite(val))return esc(k)+' 不明';if(val<0||val>100)return esc(k)+' '+esc(val)+'（値域外）';return k=='球速'?esc(k)+' '+cardKmh(c,val)+'km/h':esc(k)+' '+Math.round(val)};const ab=v.expect?v.expect.map(k=>fmtAb(k,v.abilities?v.abilities[k]:undefined)).join('／'):'能力データを確認できません';const abLabel=v.isPro?'プロ能力（現在）':v.proInvalid?'能力（プロ能力データを確認できないため通常能力で表示）':'能力';const meta=[c.title||'最終カード',c.draft,c.result,c.league,c.role,Number.isInteger(c.jerseyNo)&&c.jerseyNo>=0&&c.jerseyNo<=99?'背番号'+c.jerseyNo:'',c.batHand,c.throwHand,c.pitchForm,c.battingForm].filter(Boolean).map(esc).join('・');const rank=Number.isInteger(c.rank)&&c.rank>=1&&c.rank<=41000?`同学年 ${c.rank.toLocaleString()}位`:'同学年順位 記録なし';const rankBtn=window.__YK_RANKING__?`<button class="tg" data-rank-card="${esc(c.id)}"${v.valid?'':' disabled aria-disabled="true"'}>この選手を選手ランキングに登録</button>${v.valid?'':`<div class="rankReason">選手ランキングに登録できません：${esc(v.reason)}</div>`}`:'';return `<div class="albumDetail" hidden><div>${meta}</div><div class="mu">${rank}／${esc(cardDate(c))}作成</div><div>${abLabel}（総合${v.overall}）：${ab}</div>${canPro&&!c.proRetired?`<button class="tg" data-pro-card="${esc(c.id)}">${c.proStarted?'プロキャリアを続ける':'プロキャリアを開始'}</button>`:''}${rankBtn}${code?`<details data-code-for="${esc(c.id)}"><summary>保存コードを表示</summary><textarea readonly aria-label="${esc(c.name)}の保存コード">${esc(code)}</textarea><button class="tg" data-copy-card="${esc(c.id)}">コードをコピー</button></details>`:'<div class="mu" style="margin-top:4px">このカードはデータ不足のため保存コードを生成できません。</div>'}<button class="delCardBtn" data-delete-card="${esc(c.id)}" aria-label="${esc(c.name)}のカードを削除">このカードを削除</button></div>`}
-function albumItem(c){return `<div class="albumItem${c.id===albumHighlightId?' highlightCard':''}" data-card-id="${esc(c.id)}"><button class="albumHead" data-album-toggle aria-expanded="false"><b>${esc(c.name)}</b>（${esc(c.pos||c.type||'選手')}）総合${cardOverall(c)} ${proBadge(c)}<br><span class="mu">${esc(c.title||'最終カード')}／${esc(cardDate(c))}</span></button>${albumDetail(c)}</div>`}
+function proBadge(c){if(!looksProCard(c))return '<span class="mu">プロ入り対象外</span>';const py=Number.isInteger(c.proYear)?c.proYear:0;const v=cardValidity(c);return `<span class="proBadge">★プロ入り${c.proRetired?'・引退済み':c.proStarted?(py===0?'・1年目開始前':'・'+py+'年目'):'・未開始'}${v.valid?'':'・データ要確認'}</span>`}
+function albumDetail(c){const code=validCardCode(c),canPro=proEligibleCard(c),v=cardValidity(c);const fmtAb=(k,val)=>{if(!Number.isFinite(val))return esc(k)+' 不明';if(val<0||val>100)return esc(k)+' '+esc(val)+'（値域外）';return k=='球速'?esc(k)+' '+cardKmh(c,val)+'km/h':esc(k)+' '+Math.round(val)};const ab=v.expect?v.expect.map(k=>fmtAb(k,v.abilities?v.abilities[k]:undefined)).join('／'):'能力データを確認できません';const abLabel=v.abilityLabel;const meta=[c.title||'最終カード',c.draft,c.result,c.league,c.role,Number.isInteger(c.jerseyNo)&&c.jerseyNo>=0&&c.jerseyNo<=99?'背番号'+c.jerseyNo:'',c.batHand,c.throwHand,c.pitchForm,c.battingForm].filter(Boolean).map(esc).join('・');const rank=Number.isInteger(c.rank)&&c.rank>=1&&c.rank<=41000?`同学年 ${c.rank.toLocaleString()}位`:'同学年順位 記録なし';const rankBtn=rankButtonHtml(c,v);
+return `<div class="albumDetail" hidden><div>${meta}</div><div class="mu">${rank}／${esc(cardDate(c))}作成</div><div>${abLabel}（${overallText(c,v)}）：${ab}</div>${v.valid?'':`<div class="rankReason">データ要確認：${esc(v.reason)}</div>`}${proButtonHtml(c,v)}${rankBtn}${code?`<details data-code-for="${esc(c.id)}"><summary>保存コードを表示</summary><textarea readonly aria-label="${esc(c.name)}の保存コード">${esc(code)}</textarea><button class="tg" data-copy-card="${esc(c.id)}">コードをコピー</button></details>`:'<div class="mu" style="margin-top:4px">このカードはデータ不足のため保存コードを生成できません。</div>'}<button class="delCardBtn" data-delete-card="${esc(c.id)}" aria-label="${esc(c.name)}のカードを削除">このカードを削除</button></div>`}
+function albumItem(c){const v=cardValidity(c);return `<div class="albumItem${c.id===albumHighlightId?' highlightCard':''}${v.valid?'':' invalidCard'}" data-card-id="${esc(c.id)}"><button class="albumHead" data-album-toggle aria-expanded="false"><b>${esc(c.name)}</b>（${esc(c.pos||c.type||'選手')}）${overallText(c,v)} ${proBadge(c)}${v.valid?'':' <span class="invalidBadge">要確認</span>'}<br><span class="mu">${esc(c.title||'最終カード')}／${esc(cardDate(c))}／${esc(v.abilityLabel)}</span></button>${albumDetail(c)}</div>`}
 function bindCardActions(p){const origin=p.id=='albumPanel'?'album':'pro';p.querySelectorAll('[data-copy-card]').forEach(b=>b.onclick=()=>{const c=loadFinalCards().find(x=>x.id===b.dataset.copyCard);if(!c){cardGoneWarn(b.dataset.copyCard);return}const code=validCardCode(c);if(code)copyText(code,b,'コピーしました');else showSaveWarn('このカードはデータ不足のため保存コードを生成できません。',false,'cardCodeInvalid:'+c.id)});p.querySelectorAll('[data-pro-card]').forEach(b=>b.onclick=()=>startProCareer(b.dataset.proCard,origin));p.querySelectorAll('[data-delete-card]').forEach(b=>b.onclick=()=>deleteFinalCard(b.dataset.deleteCard))}
-function renderAlbum(){const p=$('#albumPanel');if(!p)return;const st=albumReset?null:capturePanel(p);albumReset=false;const draftEl=$('#albumImportCode');if(draftEl)albumImportDraft=draftEl.value;const a=loadFinalCards();let raw={corrupt:false,invalid:0};try{raw=cardsRawState()}catch(e){}let items;if(albumMode=='new'){items=a.map((c,i)=>[c,i]).sort((x,y)=>((Date.parse(y[0].createdAt)||0)-(Date.parse(x[0].createdAt)||0))||x[1]-y[1]).map(x=>x[0])}else{const order=c=>{const i=ALBUM_POS.indexOf(c.pos);return i<0?ALBUM_POS.length:i};items=[...a].sort((x,y)=>order(x)-order(y)||cardOverall(y)-cardOverall(x)||(Date.parse(y.createdAt)||0)-(Date.parse(x.createdAt)||0));if(albumPosFilter!='all')items=items.filter(c=>(ALBUM_POS.includes(c.pos)?c.pos:'その他')===albumPosFilter)}const keepIds=[...((st&&st.open)||[]),...((st&&st.codes)||[]),...(albumHighlightId?[albumHighlightId]:[])];keepIds.forEach(id=>{const idx=items.findIndex(c=>c.id===id);if(idx>=albumShown)albumShown=idx+1});const shown=items.slice(0,albumShown);let list='',lastPos=null;shown.forEach(c=>{if(albumMode=='pos'){const pos=ALBUM_POS.includes(c.pos)?c.pos:'その他';if(pos!==lastPos){lastPos=pos;list+=`<div class="albumGroup" data-album-group="${esc(pos)}">${esc(pos)}（${a.filter(x=>(ALBUM_POS.includes(x.pos)?x.pos:'その他')===pos).length}枚）</div>`}}list+=albumItem(c)});const chips=albumMode=='pos'?`<div class="albumPosChips" role="group" aria-label="ポジションで絞り込み"><button data-album-pos="all" class="${albumPosFilter=='all'?'on':''}" aria-pressed="${albumPosFilter=='all'}">すべて（${a.length}）</button>`+[...ALBUM_POS,'その他'].map(pos=>{const n=a.filter(x=>(ALBUM_POS.includes(x.pos)?x.pos:'その他')===pos).length;return n?`<button data-album-pos="${esc(pos)}" class="${albumPosFilter===pos?'on':''}" aria-pressed="${albumPosFilter===pos}">${esc(pos)}（${n}）</button>`:''}).join('')+'</div>':'';const title=raw.corrupt?'選手アルバム（読み込み不可）':`選手アルバム（${a.length}枚${raw.invalid?'＋要確認'+raw.invalid+'件':''}）`;p.innerHTML=panelHead(title,'albumPanel')+corruptNoteHtml()+`<div class="mu" style="margin:6px 0">これまでの全選手カードを集めたアルバムです。タップで詳細が見られます。保存コードは別端末への移行にも使えます。</div><div class="albumTools"><button class="tg${albumMode=='pos'?' on':''}" id="albumModePos" aria-pressed="${albumMode=='pos'}">ポジション別</button><button class="tg${albumMode=='new'?' on':''}" id="albumModeNew" aria-pressed="${albumMode=='new'}">新しい順</button></div>${chips}<textarea id="albumImportCode" placeholder="YK1.から始まる保存コードを貼り付け" aria-label="保存コード入力"></textarea><button class="tg" id="albumImportCard" style="margin-top:6px;width:100%">保存コードから復元</button><div id="albumImportMsg" class="mu" style="margin-top:6px" aria-live="polite"></div><div id="albumList">`+(a.length?(list||'<div class="mu" style="margin-top:10px">このポジションのカードはありません。</div>'):raw.corrupt?'<div class="mu" style="margin-top:10px">破損のためカードを表示できません。上の保存コード欄から復元するか、新しい人生を終えると元のデータをバックアップしてから保存されます。</div>':'<div class="mu" style="margin-top:10px">まだカードがありません。人生を終えると最終カードがアルバムに集まります。</div>')+'</div>'+(items.length>albumShown?`<button class="moreBtn" id="albumMore">もっと見る（${albumMode=='pos'&&albumPosFilter!='all'?esc(albumPosFilter)+' ':''}残り${items.length-albumShown}枚）</button>`:'');$('#albumImportCode').value=albumImportDraft;$('#albumImportCode').oninput=e=>{albumImportDraft=e.target.value};$('#albumModePos').onclick=()=>{albumMode='pos';albumShown=ALBUM_PAGE;renderAlbum()};$('#albumModeNew').onclick=()=>{albumMode='new';albumPosFilter='all';albumShown=ALBUM_PAGE;renderAlbum()};p.querySelectorAll('[data-album-pos]').forEach(b=>b.onclick=()=>{albumPosFilter=b.dataset.albumPos;albumShown=ALBUM_PAGE;renderAlbum();const listEl=$('#albumList');if(listEl)p.scrollTop=Math.max(0,listEl.offsetTop-52)});const more=$('#albumMore');if(more)more.onclick=()=>{albumShown+=ALBUM_PAGE;renderAlbum()};p.querySelectorAll('[data-album-toggle]').forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,open=d.hidden;d.hidden=!open;b.setAttribute('aria-expanded',String(open))});$('#albumImportCard').onclick=()=>{try{const c=parseSaveCode($('#albumImportCode').value),xs=loadFinalCards(),i=xs.findIndex(x=>x.id===c.id);const apply=()=>{const ys=loadFinalCards(),j=ys.findIndex(x=>x.id===c.id);if(j>=0)ys[j]=c;else ys.unshift(c);const ok=saveFinalCards(ys);if(ok){albumImportDraft='';albumHighlightId=c.id;if(albumMode=='pos')albumPosFilter=ALBUM_POS.includes(c.pos)?c.pos:'all'}renderAlbum();if(ok){const it=p.querySelector(`.albumItem[data-card-id="${CSS.escape(c.id)}"]`);if(it){const d=it.querySelector('.albumDetail'),hd=it.querySelector('[data-album-toggle]');if(d)d.hidden=false;if(hd)hd.setAttribute('aria-expanded','true');p.scrollTop=Math.max(0,it.offsetTop-52)}}renderPositionBoard();refCont();if(ok&&typeof notifyTeamChanged=='function')notifyTeamChanged();const msg=$('#albumImportMsg');if(msg)msg.textContent=ok?'選手カードを復元しました（下に表示しています）。':'保存に失敗したため、選手カードを復元できませんでした。貼り付けたコードは残しています。ブラウザの空き容量を確認してください。'};if(i>=0)askC(`同じ選手のカードが既にあります（${xs[i].name}）。保存コードの内容で上書きしますか？プロ進行もコード時点に戻ります。`,apply);else apply()}catch(e){$('#albumImportMsg').textContent=e.message}};bindCardActions(p);bindPanelClose(p);restorePanel(p,st)}
-function renderFinalCards(){const p=$('#cardsPanel');if(!p)return;const st=proReset?null:capturePanel(p);proReset=false;const a=loadFinalCards().filter(proEligibleCard);((st&&st.codes)||[]).forEach(id=>{const idx=a.findIndex(c=>c.id===id);if(idx>=proShown)proShown=idx+1});const shown=a.slice(0,proShown);p.innerHTML=panelHead(`プロ入り選手（${a.length}人）`,'cardsPanel')+corruptNoteHtml()+`<div class="mu" style="margin:6px 0">プロ入りが決まった選手だけの一覧です。選んでプロキャリアを開始・継続できます。プロ入りできなかった選手は選手アルバムで見られます。</div>`+(a.length?shown.map(cardSummary).join(''):'<div class="mu" style="margin-top:10px">プロ入りが決まった選手はまだいません。「閉じる」でタイトルに戻れます。</div>')+(a.length>proShown?`<button class="moreBtn" id="proMore">もっと見る（残り${a.length-proShown}人）</button>`:'');const more=$('#proMore');if(more)more.onclick=()=>{proShown+=ALBUM_PAGE;renderFinalCards()};bindCardActions(p);bindPanelClose(p);restorePanel(p,st)}
-function renderPositionBoard(){const b=$('#positionBoard');if(!b)return;const cards=loadFinalCards(),latest={};cards.forEach(c=>{if(!c.pos)return;const rawT=c.createdAt?Date.parse(c.createdAt):NaN,t=Number.isFinite(rawT)&&rawT>Date.now()+86400000?NaN:rawT,cur=latest[c.pos],curRawT=cur&&cur.createdAt?Date.parse(cur.createdAt):NaN,curT=Number.isFinite(curRawT)&&curRawT>Date.now()+86400000?NaN:curRawT;if(!cur||(Number.isFinite(t)&&(!Number.isFinite(curT)||t>curT)))latest[c.pos]=c});b.querySelectorAll('.positionSlot').forEach(e=>{const c=latest[e.dataset.pos];e.classList.toggle('filled',!!c);const rankText=c&&(Number.isInteger(c.rank)&&c.rank>=1&&c.rank<=41000)?`同学年 ${c.rank.toLocaleString()}位`:'同学年順位 記録なし';e.innerHTML=c?`<span class="positionSlotLabel">${esc(e.dataset.pos)}</span><b class="positionCardName">${esc(c.name)}</b><small>${esc(c.title||'最終カード')}・${rankText}</small>`:`<span class="positionSlotLabel">${esc(e.dataset.pos)}</span><small>新しい選手を始める</small>`});syncFieldPosition()}
+function renderAlbum(){const p=$('#albumPanel');if(!p)return;const st=albumReset?null:capturePanel(p);albumReset=false;const draftEl=$('#albumImportCode');if(draftEl)albumImportDraft=draftEl.value;const a=loadFinalCards();let raw={corrupt:false,invalid:0};try{raw=cardsRawState()}catch(e){}let items;if(albumMode=='new'){items=a.map((c,i)=>[c,i]).sort((x,y)=>((Date.parse(y[0].createdAt)||0)-(Date.parse(x[0].createdAt)||0))||x[1]-y[1]).map(x=>x[0])}else{const order=c=>{const i=ALBUM_POS.indexOf(c.pos);return i<0?ALBUM_POS.length:i};const vmap=new Map(a.map(c=>[c.id,cardValidity(c)]));items=[...a].sort((x,y)=>{const vx=vmap.get(x.id),vy=vmap.get(y.id);return order(x)-order(y)||(vy.valid-vx.valid)||(vy.overallValid-vx.overallValid)||vy.overall-vx.overall||(Date.parse(y.createdAt)||0)-(Date.parse(x.createdAt)||0)});if(albumPosFilter!='all')items=items.filter(c=>(ALBUM_POS.includes(c.pos)?c.pos:'その他')===albumPosFilter)}const keepIds=[...((st&&st.open)||[]),...((st&&st.codes)||[]),...(albumHighlightId?[albumHighlightId]:[])];keepIds.forEach(id=>{const idx=items.findIndex(c=>c.id===id);if(idx>=albumShown)albumShown=idx+1});const shown=items.slice(0,albumShown);let list='',lastPos=null;shown.forEach(c=>{if(albumMode=='pos'){const pos=ALBUM_POS.includes(c.pos)?c.pos:'その他';if(pos!==lastPos){lastPos=pos;list+=`<div class="albumGroup" data-album-group="${esc(pos)}">${esc(pos)}（${a.filter(x=>(ALBUM_POS.includes(x.pos)?x.pos:'その他')===pos).length}枚）</div>`}}list+=albumItem(c)});const chips=albumMode=='pos'?`<div class="albumPosChips" role="group" aria-label="ポジションで絞り込み"><button data-album-pos="all" class="${albumPosFilter=='all'?'on':''}" aria-pressed="${albumPosFilter=='all'}">すべて（${a.length}）</button>`+[...ALBUM_POS,'その他'].map(pos=>{const n=a.filter(x=>(ALBUM_POS.includes(x.pos)?x.pos:'その他')===pos).length;return n?`<button data-album-pos="${esc(pos)}" class="${albumPosFilter===pos?'on':''}" aria-pressed="${albumPosFilter===pos}">${esc(pos)}（${n}）</button>`:''}).join('')+'</div>':'';const title=raw.corrupt?'選手アルバム（読み込み不可）':`選手アルバム（${a.length}枚${raw.invalid?'＋要確認'+raw.invalid+'件':''}）`;p.innerHTML=panelHead(title,'albumPanel')+corruptNoteHtml()+`<div class="mu" style="margin:6px 0">これまでの全選手カードを集めたアルバムです。タップで詳細が見られます。保存コードは別端末への移行にも使えます。</div><div class="albumTools"><button class="tg${albumMode=='pos'?' on':''}" id="albumModePos" aria-pressed="${albumMode=='pos'}">ポジション別</button><button class="tg${albumMode=='new'?' on':''}" id="albumModeNew" aria-pressed="${albumMode=='new'}">新しい順</button></div>${chips}<textarea id="albumImportCode" placeholder="YK1.から始まる保存コードを貼り付け" aria-label="保存コード入力"></textarea><button class="tg" id="albumImportCard" style="margin-top:6px;width:100%">保存コードから復元</button><div id="albumImportMsg" class="mu" style="margin-top:6px" aria-live="polite"></div><div id="albumList">`+(a.length?(list||'<div class="mu" style="margin-top:10px">このポジションのカードはありません。</div>'):raw.corrupt?'<div class="mu" style="margin-top:10px">破損のためカードを表示できません。上の保存コード欄から復元するか、新しい人生を終えると元のデータをバックアップしてから保存されます。</div>':'<div class="mu" style="margin-top:10px">まだカードがありません。人生を終えると最終カードがアルバムに集まります。</div>')+'</div>'+(items.length>albumShown?`<button class="moreBtn" id="albumMore">もっと見る（${albumMode=='pos'&&albumPosFilter!='all'?esc(albumPosFilter)+' ':''}残り${items.length-albumShown}枚）</button>`:'');$('#albumImportCode').value=albumImportDraft;$('#albumImportCode').oninput=e=>{albumImportDraft=e.target.value};$('#albumModePos').onclick=()=>{albumMode='pos';albumShown=ALBUM_PAGE;renderAlbum()};$('#albumModeNew').onclick=()=>{albumMode='new';albumPosFilter='all';albumShown=ALBUM_PAGE;renderAlbum()};p.querySelectorAll('[data-album-pos]').forEach(b=>b.onclick=()=>{albumPosFilter=b.dataset.albumPos;albumShown=ALBUM_PAGE;renderAlbum();const listEl=$('#albumList');if(listEl)p.scrollTop=Math.max(0,listEl.offsetTop-52)});const more=$('#albumMore');if(more)more.onclick=()=>{albumShown+=ALBUM_PAGE;renderAlbum()};p.querySelectorAll('[data-album-toggle]').forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,open=d.hidden;d.hidden=!open;b.setAttribute('aria-expanded',String(open))});$('#albumImportCard').onclick=()=>{try{const c=parseSaveCode($('#albumImportCode').value),xs=loadFinalCards(),i=xs.findIndex(x=>x.id===c.id);const apply=()=>{const ys=loadFinalCards(),j=ys.findIndex(x=>x.id===c.id);const _wasValid=j>=0&&cardValidity(ys[j]).valid;const _manualIds=(typeof loadTeamSlots=='function')?[...Object.values(loadTeamSlots().slots.starters),...loadTeamSlots().slots.bench].filter(x=>x.mode=='manual').map(x=>x.id):[];const _revived=_manualIds.includes(c.id)&&!_wasValid;if(j>=0)ys[j]=c;else ys.unshift(c);const ok=saveFinalCards(ys);if(ok){albumImportDraft='';albumHighlightId=c.id;if(albumMode=='pos')albumPosFilter=ALBUM_POS.includes(c.pos)?c.pos:'all'}renderAlbum();if(ok){const it=p.querySelector(`.albumItem[data-card-id="${CSS.escape(c.id)}"]`);if(it){const d=it.querySelector('.albumDetail'),hd=it.querySelector('[data-album-toggle]');if(d)d.hidden=false;if(hd)hd.setAttribute('aria-expanded','true');p.scrollTop=Math.max(0,it.offsetTop-52)}}renderPositionBoard();refCont();if(ok&&typeof notifyTeamChanged=='function')notifyTeamChanged(_revived?'保持されていたマイチームの手動配置が復活しました：「'+c.name+'」。':'');const msg=$('#albumImportMsg');if(msg)msg.textContent=ok?('選手カードを復元しました（下に表示しています）。'+(_revived?'保持されていたマイチームの手動配置も復活しました。':'')):'保存に失敗したため、選手カードを復元できませんでした。貼り付けたコードは残しています。ブラウザの空き容量を確認してください。'};if(i>=0)askC(`同じ選手のカードが既にあります（${xs[i].name}）。保存コードの内容で上書きしますか？プロ進行もコード時点に戻ります。`,apply);else apply()}catch(e){$('#albumImportMsg').textContent=e.message}};bindCardActions(p);bindPanelClose(p);restorePanel(p,st)}
+function renderFinalCards(){const p=$('#cardsPanel');if(!p)return;const st=proReset?null:capturePanel(p);proReset=false;const a=loadFinalCards().filter(proListCard);((st&&st.codes)||[]).forEach(id=>{const idx=a.findIndex(c=>c.id===id);if(idx>=proShown)proShown=idx+1});const shown=a.slice(0,proShown);p.innerHTML=panelHead(`プロ入り選手（${a.length}人）`,'cardsPanel')+corruptNoteHtml()+`<div class="mu" style="margin:6px 0">プロ入りが決まった選手だけの一覧です。選んでプロキャリアを開始・継続できます。総合はプロ開始前は最終カード能力、開始後はプロ能力で表示します。プロ入りできなかった選手は選手アルバムで見られます。</div>`+(a.length?shown.map(cardSummary).join(''):'<div class="mu" style="margin-top:10px">プロ入りが決まった選手はまだいません。「閉じる」でタイトルに戻れます。</div>')+(a.length>proShown?`<button class="moreBtn" id="proMore">もっと見る（残り${a.length-proShown}人）</button>`:'');const more=$('#proMore');if(more)more.onclick=()=>{proShown+=ALBUM_PAGE;renderFinalCards()};bindCardActions(p);bindPanelClose(p);restorePanel(p,st)}
+function renderPositionBoard(){const b=$('#positionBoard');if(!b)return;const cards=loadFinalCards(),latest={};cards.forEach(c=>{if(!c.pos||!cardValidity(c).valid)return;const rawT=c.createdAt?Date.parse(c.createdAt):NaN,t=Number.isFinite(rawT)&&rawT>Date.now()+86400000?NaN:rawT,cur=latest[c.pos],curRawT=cur&&cur.createdAt?Date.parse(cur.createdAt):NaN,curT=Number.isFinite(curRawT)&&curRawT>Date.now()+86400000?NaN:curRawT;if(!cur||(Number.isFinite(t)&&(!Number.isFinite(curT)||t>curT)))latest[c.pos]=c});b.querySelectorAll('.positionSlot').forEach(e=>{const c=latest[e.dataset.pos];e.classList.toggle('filled',!!c);const rankText=c&&(Number.isInteger(c.rank)&&c.rank>=1&&c.rank<=41000)?`同学年 ${c.rank.toLocaleString()}位`:'同学年順位 記録なし';e.innerHTML=c?`<span class="positionSlotLabel">${esc(e.dataset.pos)}</span><b class="positionCardName">${esc(c.name)}</b><small>${esc(c.title||'最終カード')}・${rankText}</small>`:`<span class="positionSlotLabel">${esc(e.dataset.pos)}</span><small>新しい選手を始める</small>`});syncFieldPosition()}
 refCont();renderPositionBoard();
 
 /* ---------- プロキャリア ---------- */
 let proState=null,proOrigin='pro';
 const proClone=x=>JSON.parse(JSON.stringify(x));
-function proAbilities(c){if(!c.proAbilities||typeof c.proAbilities!='object')c.proAbilities=proClone(c.abilities||{});Object.keys(c.proAbilities).forEach(k=>{const v=Number(c.proAbilities[k]);c.proAbilities[k]=Number.isFinite(v)?cl(v,0,100):40});return c.proAbilities}
-function proAvg(c){const a=Object.values(proAbilities(c)).map(Number).filter(Number.isFinite);return a.length?a.reduce((x,y)=>x+y,0)/a.length:40}
+function proAbilities(c){const expect=c&&c.type=='投手'?PIT:BAT;
+if(c&&c.proAbilities!=null&&!abilityCheck(c.proAbilities,expect,'プロ能力値'))return c.proAbilities;
+if(c&&c.proAbilities==null&&!abilityCheck(c.abilities,expect,'能力値')){c.proAbilities=proClone(c.abilities);return c.proAbilities}
+const info=cardAbilityInfo(c);return proClone(info.abilities||{})}
+function proAvg(c){const info=cardAbilityInfo(c);if(!info.overallValid||!info.expect)return 0;return info.expect.reduce((a,k)=>a+info.abilities[k],0)/info.expect.length}
 function proLevel(score){return score>=84?'一軍・主力':score>=72?'一軍':score>=58?'二軍':'育成'}
 function normalizeProHistory(c){if(!Array.isArray(c.proHistory))c.proHistory=[];c.proHistory=c.proHistory.filter(row=>row&&typeof row=='object'&&!Array.isArray(row));c.proHistory.forEach(row=>{if(row&&row.ip&&row.ra!=null&&row.era!=null&&Math.abs(row.era-row.ra/row.ip)<0.02&&row.ra/row.ip<6){row.ra=Math.round(row.ra/9*10)/10;row.era=Math.round(row.ra*9/row.ip*100)/100}});return c}
-function proUpdateCard(){if(!proState)return false;normalizeProHistory(proState);const a=loadFinalCards(),i=a.findIndex(x=>x.id===proState.id);if(i>=0&&proState._base!=null&&(a[i].proUpdatedAt||0)!==proState._base){showSaveWarn('別のタブでこの選手のプロキャリアが更新されています。古い状態で上書きしないため、保存を止めました。再読み込みして最新の状態を確認してください。',true,'proStale:'+proState.id);return false}if(i<0&&proState._stored){showSaveWarn('この選手カードは別のタブで削除されています。削除されたカードを復活させないため、プロキャリアの保存を止めました。再読み込みして確認してください。',true,'proDeleted:'+proState.id);return false}proState.proUpdatedAt=Date.now();proState.code=makeSaveCode(proState);const clean=proClone(proState);delete clean._base;delete clean._stored;if(i>=0)a[i]=clean;else a.unshift(clean);const ok=saveFinalCards(a);if(ok){proState._base=proState.proUpdatedAt;if(typeof notifyTeamChanged=='function')notifyTeamChanged()}refCont();return ok}
+function proUpdateCard(){if(!proState)return false;normalizeProHistory(proState);const a=loadFinalCards(),i=a.findIndex(x=>x.id===proState.id);if(i>=0&&proState._base!=null&&(a[i].proUpdatedAt||0)!==proState._base){showSaveWarn('別のタブでこの選手のプロキャリアが更新されています。古い状態で上書きしないため、保存を止めました。再読み込みして最新の状態を確認してください。',true,'proStale:'+proState.id);return false}if(i<0&&proState._stored){showSaveWarn('この選手カードは別のタブで削除されています。削除されたカードを復活させないため、プロキャリアの保存を止めました。再読み込みして確認してください。',true,'proDeleted:'+proState.id);return false}proState.proUpdatedAt=Date.now();proState.code=makeSaveCode(proState);const clean=proClone(proState);delete clean._base;delete clean._stored;if(i>=0)a[i]=clean;else a.unshift(clean);const ok=saveFinalCards(a);if(ok){proState._base=proState.proUpdatedAt;if(typeof notifyTeamChanged=='function')notifyTeamChanged('')}refCont();return ok}
 function proTotals(c){const h=(Array.isArray(c.proHistory)?c.proHistory:[]).filter(x=>x&&typeof x=='object');const n=(x,k)=>Number.isFinite(x[k])?x[k]:0;if(c.type=='投手')return {games:h.reduce((a,x)=>a+n(x,'games'),0),wins:h.reduce((a,x)=>a+n(x,'wins'),0),k:h.reduce((a,x)=>a+n(x,'k'),0),ip:h.reduce((a,x)=>a+n(x,'ip'),0),ra:h.reduce((a,x)=>a+n(x,'ra'),0),saves:h.reduce((a,x)=>a+n(x,'saves'),0)};return {games:h.reduce((a,x)=>a+n(x,'games'),0),pa:h.reduce((a,x)=>a+n(x,'pa'),0),ab:h.reduce((a,x)=>a+n(x,'ab'),0),h:h.reduce((a,x)=>a+n(x,'h'),0),hr:h.reduce((a,x)=>a+n(x,'hr'),0),rbi:h.reduce((a,x)=>a+n(x,'rbi'),0)}}
 function proSeason(c){const y=c.proYear||0,a=proAbilities(c),avg=proAvg(c),form=(c.pitchForm||c.battingForm||'').includes('極')?2:0,age=c.currentAge||((c.ageAtProStart||18)+y),score=avg+form-(age>29?(age-29)*1.8:0)+rnd(-7,7),level=proLevel(score),top=level=='一軍・主力',regular=level=='一軍'||top;
  if(c.type=='投手'){const control=Number(a['制球']||40),change=Number(a['変化球']||40),mental=Number(a['メンタル']||40),games=Math.max(0,Math.round((regular?34:level=='二軍'?42:28)+rnd(-7,8))),ip=Math.round((games*(regular?1.25:level=='二軍'?.95:.55))*10)/10,ra=Math.max(0,Math.round(ip*cl(5.2-control*.02-change*.015-mental*.01,1.8,5.5)/9*10)/10),k=Math.max(0,Math.round(ip*(.65+change*.018+mental*.006))),wins=Math.max(0,Math.round((regular?games*.09:games*.035)+rnd(-2,3))),saves=top?Math.max(0,Math.round(games*.18+rnd(-4,5))):0;return {year:y,level,games,ip,ra,k,wins,saves,era:ip?Math.round(ra*9/ip*100)/100:0}}
@@ -813,10 +878,22 @@ function proSeason(c){const y=c.proYear||0,a=proAbilities(c),avg=proAvg(c),form=
 function proGrow(c,level){const a=proAbilities(c),age=c.currentAge||((c.ageAtProStart||18)+(c.proYear||0)),young=age<=25,delta=young?(level.includes('一軍')?.45:.2):age>=32?-.45:0;Object.keys(a).forEach(k=>{a[k]=cl(Math.round((Number(a[k])+delta+rnd(-.35,.35))*10)/10,1,100)})}
 function proRetirementCheck(c,level){const age=c.currentAge||((c.ageAtProStart||18)+(c.proYear||0)),avg=proAvg(c);let chance=age<30?0:age<33?.025:age<36?.08+(age-33)*.04:age<40?.22+(age-36)*.08:.58;chance*=avg>=80?.45:avg>=65?.72:1;if(level.includes('一軍・主力'))chance*=.5;return age>=42||Math.random()<cl(chance,0,.9)}
 const fmtAvg=v=>v>=1?v.toFixed(3):v.toFixed(3).slice(1);
-function renderPro(){if(!proState)return;const c=proState,h=c.proHistory||[],last=h[h.length-1],t=proTotals(c);$('#proYear').textContent=proYearLabel(c);$('#proBack').textContent=proOrigin=='album'?'選手アルバムへ戻る':'プロ入り選手一覧へ戻る';$('#proStory').textContent=c.proRetired?'現役生活を終えた。高校・リーグ時代の記録とともに、プロ通算成績を保存した。':last?`${c.proYear}年目：${esc(last.level||'')}としてシーズンを終えた。`:'ドラフトを経てプロ入り。最初のシーズンを始めよう。';$('#proStatus').innerHTML=`<b>${esc(c.name)}（${esc(c.pos||c.type)}）</b><br>${esc(c.draft||'プロ入り')} ／ ${esc(c.pitchForm||c.battingForm||'通常フォーム')}<br>現在年齢：${esc(c.currentAge||c.ageAtProStart||18)}歳（プロ入り時${esc(c.ageAtProStart||18)}歳）<br>高校・リーグ時代：${esc(c.title||'記録なし')}${c.result?'・'+esc(c.result):''}<br>最高到達：${esc(c.proBestLevel||'未定')}<br>プロ能力平均：${proAvg(c).toFixed(1)}${c.proTitles&&c.proTitles.length?`<br>獲得タイトル：${esc(c.proTitles.join('・'))}`:''}${c.proRetired&&c.retiredReason?`<br>引退：${esc(c.retiredReason)}`:''}`;if(c.type=='投手'){$('#proStats').innerHTML=`<b>プロ通算</b><br>${t.games}登板 / ${t.wins}勝 / ${t.saves}セーブ / ${t.k}奪三振 / ${t.ip.toFixed(1)}イニング / 防御率 ${t.ip?(t.ra*9/t.ip).toFixed(2):'0.00'}${last?`<br>今季：${esc(last.level||'')}・${esc(last.games||0)}登板 / 防御率 ${(Number.isFinite(last.era)?last.era:0).toFixed(2)}`:''}`}else{$('#proStats').innerHTML=`<b>プロ通算</b><br>${t.games}試合 / ${t.h}安打 / ${t.hr}本塁打 / ${t.rbi}打点 / 打率 ${t.ab?fmtAvg(t.h/t.ab):'.000'}${last?`<br>今季：${esc(last.level||'')}・${esc(last.games||0)}試合 / 打率 ${fmtAvg(Number.isFinite(last.average)?last.average:0)}`:''}`};$('#proAdvance').style.display=c.proRetired?'none':'block';$('#proAdvance').textContent=c.proYear?'次のシーズンへ進む':'プロ1年目を始める'}
-function startProCareer(id,origin){proOrigin=origin||'pro';const c=loadFinalCards().find(x=>x.id===id);if(!c){cardGoneWarn(id);return}if(!proEligibleCard(c)){showSaveWarn('この選手はプロキャリアの対象ではありません（プロ入り情報または選手データを確認できません）。',false,'proIneligible:'+id);refreshCardPanels();return}if(!c.proStarted){c.proStarted=true;c.proRetired=false;c.proYear=0;c.ageAtProStart=c.age||18;c.currentAge=c.ageAtProStart;c.proAbilities=proClone(c.abilities||{});c.proHistory=[];c.proStats={};c.proTitles=[];c.proBestLevel=''}c.ageAtProStart=c.ageAtProStart||c.age||18;c.currentAge=c.currentAge||c.ageAtProStart+(c.proYear||0);proState=normalizeProHistory(proClone(c));proState._base=c.proUpdatedAt||0;proState._stored=true;if(!Array.isArray(proState.proTitles))proState.proTitles=[];if(!proState.proStats||typeof proState.proStats!='object')proState.proStats={};proUpdateCard();show('s8');renderPro()}
-function advanceProSeason(){if(!proState||proState.proRetired)return;const backup=proClone(proState);proState.proYear=(proState.proYear||0)+1;proState.currentAge=proState.currentAge||proState.ageAtProStart||18;const row=proSeason(proState);row.age=proState.currentAge;proState.proHistory.push(row);if(!proState.proBestLevel||['育成','二軍','一軍','一軍・主力'].indexOf(row.level)>['育成','二軍','一軍','一軍・主力'].indexOf(proState.proBestLevel))proState.proBestLevel=row.level;proGrow(proState,row.level);if(row.level=='一軍・主力'&&proState.proYear==1)proState.proTitles.push('新人王候補');if(proRetirementCheck(proState,row.level)){proState.proRetired=true;proState.retiredReason=proState.proYear>=22?'長年の現役生活を終えた。':'成績と年齢を考慮し、現役を引退した。'}proState.currentAge++;if(!proUpdateCard()){proState=backup;renderPro();return}renderPro()}
-$('#proAdvance').onclick=advanceProSeason;$('#proBack').onclick=()=>{show('s0');refCont();const album=proOrigin=='album',p=album?$('#albumPanel'):$('#cardsPanel'),q=album?$('#cardsPanel'):$('#albumPanel');if(q)q.style.display='none';p.style.display='block';syncPanelBtns();if(album)renderAlbum();else renderFinalCards();p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
+function renderPro(){if(!proState)return;const c=proState,h=c.proHistory||[],last=h[h.length-1],t=proTotals(c);$('#proYear').textContent=proYearLabel(c);$('#proBack').textContent=proOrigin=='album'?'選手アルバムへ戻る':'プロ入り選手一覧へ戻る';$('#proStory').textContent=c.proRetired?'現役生活を終えた。高校・リーグ時代の記録とともに、プロ通算成績を保存した。':last?`${c.proYear}年目：${esc(last.level||'')}としてシーズンを終えた。`:'ドラフトを経てプロ入り。最初のシーズンを始めよう。';const pv=cardValidity(c);$('#proStatus').innerHTML=`<b>${esc(c.name)}（${esc(c.pos||c.type)}）</b> ${overallText(c,pv)}（${esc(pv.abilityLabel)}）<br>${pv.valid?'':`<span style="color:#ffb71a;font-weight:800">データ要確認：${esc(pv.reason)}。プロキャリアは進められません。</span><br>`}${esc(c.draft||'プロ入り')} ／ ${esc(c.pitchForm||c.battingForm||'通常フォーム')}<br>現在年齢：${esc(c.currentAge||c.ageAtProStart||18)}歳（プロ入り時${esc(c.ageAtProStart||18)}歳）<br>高校・リーグ時代：${esc(c.title||'記録なし')}${c.result?'・'+esc(c.result):''}<br>最高到達：${esc(c.proBestLevel||'未定')}<br>${esc(pv.abilityLabel)}平均：${pv.overallValid?proAvg(c).toFixed(1):'—'}${c.proTitles&&c.proTitles.length?`<br>獲得タイトル：${esc(c.proTitles.join('・'))}`:''}${c.proRetired&&c.retiredReason?`<br>引退：${esc(c.retiredReason)}`:''}`;if(c.type=='投手'){$('#proStats').innerHTML=`<b>プロ通算</b><br>${t.games}登板 / ${t.wins}勝 / ${t.saves}セーブ / ${t.k}奪三振 / ${t.ip.toFixed(1)}イニング / 防御率 ${t.ip?(t.ra*9/t.ip).toFixed(2):'0.00'}${last?`<br>今季：${esc(last.level||'')}・${esc(last.games||0)}登板 / 防御率 ${(Number.isFinite(last.era)?last.era:0).toFixed(2)}`:''}`}else{$('#proStats').innerHTML=`<b>プロ通算</b><br>${t.games}試合 / ${t.h}安打 / ${t.hr}本塁打 / ${t.rbi}打点 / 打率 ${t.ab?fmtAvg(t.h/t.ab):'.000'}${last?`<br>今季：${esc(last.level||'')}・${esc(last.games||0)}試合 / 打率 ${fmtAvg(Number.isFinite(last.average)?last.average:0)}`:''}`};$('#proAdvance').style.display=c.proRetired?'none':'block';$('#proAdvance').disabled=!pv.valid;$('#proAdvance').setAttribute('aria-disabled',String(!pv.valid));$('#proAdvance').textContent=c.proYear?'次のシーズンへ進む':'プロ1年目を始める'}
+function startProCareer(id,origin){proOrigin=origin||'pro';preservePanelOnce[proOrigin=='album'?'album':'cards']=true;
+const c=loadFinalCards().find(x=>x.id===id);
+if(!c){cardGoneWarn(id);return}
+if(!c.proStarted&&!proEligibleCard(c)){const v=cardValidity(c);showSaveWarn('この選手はプロキャリアを開始できません（'+(v.reason||'プロ入り情報が一致しません')+'）。',false,'proIneligible:'+id);refreshCardPanels();return}
+if(c.proStarted&&!looksProCard(c)){showSaveWarn('この選手はプロキャリアの対象ではありません（プロ入り情報が一致しません）。',false,'proIneligible:'+id);refreshCardPanels();return}
+const broken=!cardValidity(c).valid;
+if(!c.proStarted){c.proStarted=true;c.proRetired=false;c.proYear=0;c.ageAtProStart=c.age||18;c.currentAge=c.ageAtProStart;c.proAbilities=proClone(c.abilities||{});c.proHistory=[];c.proStats={};c.proTitles=[];c.proBestLevel=''}
+c.ageAtProStart=c.ageAtProStart||c.age||18;c.currentAge=c.currentAge||c.ageAtProStart+(c.proYear||0);
+proState=normalizeProHistory(proClone(c));proState._base=c.proUpdatedAt||0;proState._stored=true;
+if(!Array.isArray(proState.proTitles))proState.proTitles=[];
+if(!proState.proStats||typeof proState.proStats!='object')proState.proStats={};
+if(!broken)proUpdateCard();
+show('s8');renderPro()}
+function advanceProSeason(){if(!proState||proState.proRetired)return;const pv=cardValidity(proState);if(!pv.valid){showSaveWarn('データ要確認のためプロキャリアを進められません（'+pv.reason+'）。元のデータは変更していません。',false,'proBroken:'+proState.id);renderPro();return}const backup=proClone(proState);proState.proYear=(proState.proYear||0)+1;proState.currentAge=proState.currentAge||proState.ageAtProStart||18;const row=proSeason(proState);row.age=proState.currentAge;proState.proHistory.push(row);if(!proState.proBestLevel||['育成','二軍','一軍','一軍・主力'].indexOf(row.level)>['育成','二軍','一軍','一軍・主力'].indexOf(proState.proBestLevel))proState.proBestLevel=row.level;proGrow(proState,row.level);if(row.level=='一軍・主力'&&proState.proYear==1)proState.proTitles.push('新人王候補');if(proRetirementCheck(proState,row.level)){proState.proRetired=true;proState.retiredReason=proState.proYear>=22?'長年の現役生活を終えた。':'成績と年齢を考慮し、現役を引退した。'}proState.currentAge++;if(!proUpdateCard()){proState=backup;renderPro();return}renderPro()}
+$('#proAdvance').onclick=advanceProSeason;$('#proBack').onclick=()=>{show('s0');refCont();const album=proOrigin=='album',p=album?$('#albumPanel'):$('#cardsPanel'),q=album?$('#cardsPanel'):$('#albumPanel');if(q)q.style.display='none';p.style.display='block';syncPanelBtns();preservePanelOnce[album?'album':'cards']=false;if(album){albumReset=false;renderAlbum()}else{proReset=false;renderFinalCards()}p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
 
 
 /* ---------- 結果カード ---------- */
@@ -832,7 +909,7 @@ g.finalCardId=g.finalCardId||(g.saveId?'card-'+g.saveId:('card-'+Date.now()+'-'+
 const savedCard=storeFinalCard(finalCardSnapshot(finalMeta));lastFinalCardId=savedCard.id;lastFinalCardStored=!!savedCard._stored;const savedRankInfo=cardRankInfo(savedCard);
 if(savedCard._stored){try{const _raw=localStorage.getItem('yk_save'),_sv=_raw?JSON.parse(_raw):null;if(_sv&&_sv.saveId&&g.saveId&&_sv.saveId==g.saveId){localStorage.removeItem('yk_save');lastSaveRaw=null}else if(_raw)showSaveWarn('保存データの識別子が一致しないため、セーブは削除せず残しました。別のタブの進行の可能性があります。',true,'saveIdMismatch')}catch(e){}}else showSaveWarn('最終カードを端末に保存できませんでした。進行セーブは削除せず残しています。最終カード画面の保存コードを必ず控えてください。',false,'finalCardSaveFail');
 $('#cardw').innerHTML=`<div class="mu" style="text-align:center">野球人生🎰　${esc(life)}回目の人生</div>${savedCard._stored?'':'<div style="margin:10px 0;padding:12px;border-radius:12px;border:2px solid #ff4d5e;background:#ff4d5e22;color:#ffd7dc;font-weight:800">⚠ 最終カードを端末に保存できませんでした。進行セーブは削除せず残しています。下の保存コードを必ず控えてください（保存コードから復元できます）。</div>'}<div class="card fr${fr}"><div><div class="em">${em}</div><div class="tt">${backToBack?'🏆春夏連覇 ':champion?'👑全国制覇 ':''}${title}</div><div style="font-size:20px">${esc(g.name)}（${esc(g.pos)}）</div><div class="rk">同学年 41,000人中 ${draftRank.toLocaleString()}位</div><div class="mu">上位${pct}</div>${pro?`<div style="margin-top:10px;color:var(--gd);font-weight:800">${draft}！</div>`:''}${g.partner?`<div style="margin-top:8px">交際相手<br><b>${esc(g.partner)}</b></div>`:''}${g.uq?`<div style="margin-top:8px;color:#ffd24a;font-weight:800">魔球「${esc(g.uq)}」<br><span style="font-size:13px">習得時期：${esc(g.magicYear||'記録なし')}</span></div>`:''}${g.league?`<div style="margin-top:8px;color:var(--gd);font-weight:800">${esc(g.league)} ${g.league=='大学リーグ'?esc(g.leagueYears)+'年間':'引退まで'}・${esc(g.leagueWins||0)}勝${g.leagueGames?` / ${esc(g.leagueGames)}試合`:''}</div>`:''}${g.leagueDraftReason?`<div class="mu" style="margin-top:6px">${esc(g.leagueDraftReason)}</div>`:''}${g.retiredReason?`<div class="mu" style="margin-top:6px">引退：${esc(g.retiredReason)}</div>`:''}${g.endReason?`<div class="mu" style="margin-top:6px">${esc(g.endReason)}</div>`:''}
-<div style="margin-top:14px;text-align:left"><b>能力値一覧</b><br><span class="mu">総合能力値 ${tot()} ／ 能力ランク ${gr(g.pw)}</span><div style="margin-top:8px">${(g.show=false,stsHtml())}</div></div><div class="st"><div>${annualBefore?'到達':'最終戦'}<br><b>${esc(LM.v)}</b></div><div>${annualBefore?'結果':'最終戦の結果'}<br><b>${LM.me} - ${LM.opp} ${res}</b></div><div style="grid-column:1/3">${esc(lineDisp)}</div>${g.type=='投手'?`<div style="grid-column:1/3">持ち球（最終時点）　<b>${esc([g.fastballName||'ストレート',...pset().filter(k=>k!=g.uq&&k!='ストレート')].join('・'))}</b>${g.uq?`<div style="margin:8px 0;padding:10px;border-radius:12px;background:linear-gradient(90deg,#ffd24a33,#ff8a3d33);border:2px solid #ffd24a;color:#ffd24a;font-weight:900;font-size:18px;text-align:center">✨ 魔球「${esc(g.uq)}」 ✨</div>`:'<div class="mu" style="margin:4px 0">魔球：未習得</div>'}${ST2.pt?'最終戦の球種別投球：'+Object.entries(ST2.pt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>(k==g.uq?'<span style="color:#ffd24a;font-weight:800">✨'+esc(k)+'</span>':esc(k))+' '+v+'球').join(' / ')+'<br>最速 <b>'+ST2.mx+'km/h</b>':'投球なし'}</div>`:`<div style="grid-column:1/3">最終戦で安打を放った球種<br><b>${ST2.bk?Object.entries(ST2.bk).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+' '+v+'本').join(' / '):'なし'}</b></div>`}<div>進学先<br><b>${esc(g.school||'')}</b></div><div>最終戦の立場<br><b>${esc(g.stat||'')}${esc(g.type=='投手'&&g.pk!=g.stat?'・'+roleLabel():g.slot>=0?'・'+LB[g.slot]:'')}・背番号${g.jerseyNo||'—'}</b><br><span class="mu">${esc(styleLabel())}</span></div><div style="grid-column:1/3"><b>${esc(careerLine)}</b></div>${g.perfectGames?`<div style="grid-column:1/3">完全試合：${g.perfectGames}回</div>`:''}<div style="grid-column:1/3">${annualBefore?'直近の試合記録（前年まで）：<br>':''}${T.w.map(x=>esc(x.r+' '+x.v+' '+x.s)).join('<br>')}</div><div style="grid-column:1/3">宿命のライバル ${esc(g.rival.n)}${g.duels.length?g.duels.map(d=>`<br>${esc(d.v)} ${esc(d.at)}：<b>${esc(d.r)}</b>（${esc(d.h)}）`).join(''):'<br>対決なし'}</div></div><div style="text-align:left;font-size:12px;margin-top:12px;color:#8a96c8">${g.log.map(x=>'・'+esc(x)).join('<br>')}</div>${window.__YK_RANKING__?`<button class="tg" data-rank-card="${esc(savedCard.id)}"${savedCard._stored&&savedRankInfo.valid?'':' disabled aria-disabled="true"'} style="display:block;width:100%;margin-top:14px">この選手を選手ランキングに登録</button>${savedCard._stored?(savedRankInfo.valid?'':`<div class="rankReason">選手ランキングに登録できません：${esc(savedRankInfo.reason)}</div>`):'<div class="rankReason">選手ランキングに登録できません：最終カードを端末に保存できていないためです。保存コードを控えて復元してから登録してください。</div>'}`:''}<details style="text-align:left;margin-top:14px"><summary>この最終カードを保存・別端末へ移行</summary><div class="mu" style="margin:8px 0">保存コードをコピーして、別端末のタイトル画面「選手アルバム」から復元してください。</div><textarea id="finalSaveCode" readonly>${esc(savedCard.code)}</textarea><button class="tg" id="copyFinalCode" style="margin-top:6px">保存コードをコピー</button></details></div></div>`;
+<div style="margin-top:14px;text-align:left"><b>能力値一覧（最終カード）</b><br><span class="mu">総合能力値 ${tot()}${savedCard.proStarted?'／プロ能力の総合は選手アルバム・プロ入り選手で表示します（現在 '+overallText(savedCard,savedRankInfo)+'）':''} ／ 能力ランク ${gr(g.pw)}</span><div style="margin-top:8px">${(g.show=false,stsHtml())}</div></div><div class="st"><div>${annualBefore?'到達':'最終戦'}<br><b>${esc(LM.v)}</b></div><div>${annualBefore?'結果':'最終戦の結果'}<br><b>${LM.me} - ${LM.opp} ${res}</b></div><div style="grid-column:1/3">${esc(lineDisp)}</div>${g.type=='投手'?`<div style="grid-column:1/3">持ち球（最終時点）　<b>${esc([g.fastballName||'ストレート',...pset().filter(k=>k!=g.uq&&k!='ストレート')].join('・'))}</b>${g.uq?`<div style="margin:8px 0;padding:10px;border-radius:12px;background:linear-gradient(90deg,#ffd24a33,#ff8a3d33);border:2px solid #ffd24a;color:#ffd24a;font-weight:900;font-size:18px;text-align:center">✨ 魔球「${esc(g.uq)}」 ✨</div>`:'<div class="mu" style="margin:4px 0">魔球：未習得</div>'}${ST2.pt?'最終戦の球種別投球：'+Object.entries(ST2.pt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>(k==g.uq?'<span style="color:#ffd24a;font-weight:800">✨'+esc(k)+'</span>':esc(k))+' '+v+'球').join(' / ')+'<br>最速 <b>'+ST2.mx+'km/h</b>':'投球なし'}</div>`:`<div style="grid-column:1/3">最終戦で安打を放った球種<br><b>${ST2.bk?Object.entries(ST2.bk).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+' '+v+'本').join(' / '):'なし'}</b></div>`}<div>進学先<br><b>${esc(g.school||'')}</b></div><div>最終戦の立場<br><b>${esc(g.stat||'')}${esc(g.type=='投手'&&g.pk!=g.stat?'・'+roleLabel():g.slot>=0?'・'+LB[g.slot]:'')}・背番号${g.jerseyNo||'—'}</b><br><span class="mu">${esc(styleLabel())}</span></div><div style="grid-column:1/3"><b>${esc(careerLine)}</b></div>${g.perfectGames?`<div style="grid-column:1/3">完全試合：${g.perfectGames}回</div>`:''}<div style="grid-column:1/3">${annualBefore?'直近の試合記録（前年まで）：<br>':''}${T.w.map(x=>esc(x.r+' '+x.v+' '+x.s)).join('<br>')}</div><div style="grid-column:1/3">宿命のライバル ${esc(g.rival.n)}${g.duels.length?g.duels.map(d=>`<br>${esc(d.v)} ${esc(d.at)}：<b>${esc(d.r)}</b>（${esc(d.h)}）`).join(''):'<br>対決なし'}</div></div><div style="text-align:left;font-size:12px;margin-top:12px;color:#8a96c8">${g.log.map(x=>'・'+esc(x)).join('<br>')}</div>${window.__YK_RANKING__?`<button class="tg" data-rank-card="${esc(savedCard.id)}"${savedCard._stored&&savedRankInfo.valid?'':' disabled aria-disabled="true"'} style="display:block;width:100%;margin-top:14px">この選手を選手ランキングに登録</button>${savedCard._stored?(savedRankInfo.valid?'':`<div class="rankReason">選手ランキングに登録できません：${esc(savedRankInfo.reason)}</div>`):'<div class="rankReason">選手ランキングに登録できません：最終カードを端末に保存できていないためです。保存コードを控えて復元してから登録してください。</div>'}`:`<button class="tg" data-rank-unavailable disabled aria-disabled="true" style="display:block;width:100%;margin-top:14px">この選手を選手ランキングに登録</button><div class="rankReason">選手ランキングに登録できません：${rankUnavailableReason()}${savedCard._stored?(savedRankInfo.valid?'':'／'+esc(savedRankInfo.reason)):'／最終カードを端末に保存できていないためです'}</div>`}<details style="text-align:left;margin-top:14px"><summary>この最終カードを保存・別端末へ移行</summary><div class="mu" style="margin:8px 0">保存コードをコピーして、別端末のタイトル画面「選手アルバム」から復元してください。</div><textarea id="finalSaveCode" readonly>${esc(savedCard.code)}</textarea><button class="tg" id="copyFinalCode" style="margin-top:6px">保存コードをコピー</button></details></div></div>`;
 	$('#copyFinalCode').onclick=()=>copyText(savedCard.code,$('#copyFinalCode'),'保存コードをコピーしました');
 share=annualBefore?`野球人生🎰：${g.name}（${g.pos}）は同学年41,000人中${draftRank}位「${title}」。${LM.v}の結果は${res}。\nhttps://yakyu-jinsei-slot.github.io/`:`野球人生🎰：${g.name}（${g.pos}）は同学年41,000人中${draftRank}位「${title}」。${LM.v}は${LM.me}-${LM.opp}で${res}。\nhttps://yakyu-jinsei-slot.github.io/`;$('#cp').textContent='結果をコピー';const cpTop=$('#cpTop');if(cpTop)cpTop.textContent='結果をコピー';chord(pro?[523,659,784,1047]:[392,494,587])}
 const againFn=()=>{$('#nm').value='';show('s0');refCont();renderPositionBoard()};$('#again').onclick=againFn;$('#againTop').onclick=againFn;$('#cp').onclick=()=>copyText(share,$('#cp'),'コピーしました!');$('#cpTop').onclick=()=>copyText(share,$('#cpTop'),'コピーしました!');
@@ -848,7 +925,7 @@ const againFn=()=>{$('#nm').value='';show('s0');refCont();renderPositionBoard()}
    （画面を開くだけでは書き換えない）。破損時は元データをバックアップキーに保持する。
    全国ランキングへの登録は公開版の追加モジュールが行う（window.YK_TEAM 経由）。 */
 const TEAM_KEY='yk_team_v1',TEAM_BACKUP_KEY='yk_team_v1_backup',BENCH_N=11;
-let teamNotice='',teamCorruptRaw=null,teamCorruptBackupKey='';
+let teamNotice='',teamCorruptRaw=null,teamCorruptBackupKey='',teamPrevMissingManual=null;
 const autoSlot=()=>({mode:'auto'}),emptySlot=()=>({mode:'empty'}),manualSlot=id=>({mode:'manual',id});
 function defaultTeamSlots(){const starters={};ALBUM_POS.forEach(p=>starters[p]=autoSlot());return {version:2,starters,bench:Array.from({length:BENCH_N},autoSlot)}}
 function validSlotShape(v){return !!(v&&typeof v=='object'&&!Array.isArray(v)&&((v.mode=='auto'||v.mode=='empty')||(v.mode=='manual'&&typeof v.id=='string'&&v.id&&v.id.length<=200)))}
@@ -922,18 +999,18 @@ function saveTeamSlots(slots,beforeRawText){
 function computeTeam(slots,cards){
   const byId=new Map();
   cards.forEach(c=>{if(c&&typeof c.id=='string'&&!byId.has(c.id))byId.set(c.id,c)});
-  const validCards=cards.filter(c=>cardValidity(c).valid);
-  const sorted=validCards.map((c,i)=>[c,i]).sort((x,y)=>cardOverall(y[0])-cardOverall(x[0])||((Date.parse(y[0].createdAt)||0)-(Date.parse(x[0].createdAt)||0))||x[1]-y[1]).map(x=>x[0]);
+  const validityById=new Map(cards.filter(c=>c&&typeof c.id=='string').map(c=>[c.id,cardValidity(c)]));const validCards=cards.filter(c=>validityById.get(c.id)&&validityById.get(c.id).valid);const overallById=new Map(validCards.map(c=>[c.id,validityById.get(c.id).overall]));
+  const sorted=validCards.map((c,i)=>[c,i]).sort((x,y)=>overallById.get(y[0].id)-overallById.get(x[0].id)||((Date.parse(y[0].createdAt)||0)-(Date.parse(x[0].createdAt)||0))||x[1]-y[1]).map(x=>x[0]);
   const eff=JSON.parse(JSON.stringify(slots));
   const invalidSlots=[],used=new Set();
   const checkManual=(slot,label,needPos)=>{
     if(slot.mode!='manual')return slot;
     const c=byId.get(slot.id);
-    if(!c){invalidSlots.push(label+'に保存されていた選手が見つからないため、自動補充に切り替えました');return autoSlot()}
+    if(!c){invalidSlots.push(label+'に保存されていた選手が見つからないため、自動補充で表示しています（元の手動配置は保持され、カードが戻ると復活します）');return autoSlot()}
     const v=cardValidity(c);
-    if(!v.valid){invalidSlots.push(label+'の「'+(c.name||'選手')+'」はデータ不足（'+v.reason+'）のため編成対象外とし、自動補充に切り替えました');return autoSlot()}
-    if(needPos&&c.pos!==needPos){invalidSlots.push(label+'の「'+c.name+'」は'+c.pos+'のため'+needPos+'には入れられず、自動補充に切り替えました');return autoSlot()}
-    if(used.has(c.id)){invalidSlots.push(label+'の「'+c.name+'」は他の枠と重複していたため、自動補充に切り替えました');return autoSlot()}
+    if(!v.valid){invalidSlots.push(label+'の「'+(c.name||'選手')+'」はデータ不足（'+v.reason+'）のため編成対象外とし、自動補充で表示しています（元の手動配置は保持され、カードが戻ると復活します）');return autoSlot()}
+    if(needPos&&c.pos!==needPos){invalidSlots.push(label+'の「'+c.name+'」は'+c.pos+'のため'+needPos+'には入れられず、自動補充で表示しています（元の手動配置は保持され、カードが戻ると復活します）');return autoSlot()}
+    if(used.has(c.id)){invalidSlots.push(label+'の「'+c.name+'」は他の枠と重複していたため、自動補充で表示しています（元の手動配置は保持され、カードが戻ると復活します）');return autoSlot()}
     used.add(c.id);return slot;
   };
   ALBUM_POS.forEach(p=>{eff.starters[p]=checkManual(eff.starters[p],p,p)});
@@ -946,8 +1023,8 @@ function computeTeam(slots,cards){
   benchEntries.forEach(x=>{if(x.mode=='auto'){const c=sorted.find(c=>!used.has(c.id));if(c){x.card=c;used.add(c.id)}}});
   const bench=benchEntries.map(x=>x.card);
   const filled=starters.filter(x=>x.card).length,benchFilled=bench.filter(Boolean).length;
-  const starterSum=starters.reduce((a,x)=>a+(x.card?cardOverall(x.card):0),0);
-  const benchRanked=benchEntries.filter(x=>x.card).map(x=>({index:x.index,overall:cardOverall(x.card)})).sort((a,b)=>b.overall-a.overall||a.index-b.index);
+  const starterSum=starters.reduce((a,x)=>a+(x.card?overallById.get(x.card.id)||0:0),0);
+  const benchRanked=benchEntries.filter(x=>x.card).map(x=>({index:x.index,overall:overallById.get(x.card.id)||0})).sort((a,b)=>b.overall-a.overall||a.index-b.index);
   const benchTop=benchRanked.slice(0,5);
   const benchTopIndexes=new Set(benchTop.map(x=>x.index));
   const benchSum=benchTop.reduce((a,x)=>a+x.overall,0);
@@ -957,12 +1034,15 @@ function computeTeam(slots,cards){
     starterIds:starters.map(x=>x.card?x.card.id:null),benchIds:bench.map(c=>c?c.id:null),
     filled,benchFilled,starterSum,benchSum,benchTopIndexes,power,teamPower:power,
     canRegister,registerReason:canRegister?'':'スタメンが'+filled+'/9のため登録できません（あと'+(9-filled)+'人必要です。控えは0人でも登録できます）',
-    invalidSlots,invalidCardCount:cards.length-validCards.length};
+    invalidSlots,invalidCardCount:cards.length-validCards.length,overallById,validityById};
 }
 function teamState(){
   const loaded=loadTeamSlots();
   const st=computeTeam(loaded.slots,loadFinalCards());
-  st.source=loaded.source;st.backupKey=loaded.backupKey||'';st.rawText=loaded.rawText;
+  st.source=loaded.source;st.backupKey=loaded.backupKey||'';st.rawText=loaded.rawText;st.rawSlots=loaded.slots;
+  let raw={corrupt:false,invalid:0};try{raw=cardsRawState()}catch(e){}
+  st.cardsCorrupt=!!raw.corrupt;st.cardsInvalid=raw.invalid||0;
+  if(st.cardsCorrupt){st.canRegister=false;st.registerReason='保存カードデータを読み込めないため登録できません（選手アルバムで状態を確認してください）'}
   return st;
 }
 function dispatchTeamChange(st){
@@ -970,8 +1050,9 @@ function dispatchTeamChange(st){
 }
 function notifyTeamChanged(notice){
   try{
+    if(notice!==undefined)teamNotice=notice;
     const p=$('#teamPanel');
-    if(p&&p.style.display=='block'){if(notice)teamNotice=notice;renderTeam()}
+    if(p&&p.style.display=='block')renderTeam();
     else dispatchTeamChange(teamState());
   }catch(e){}
 }
@@ -985,71 +1066,95 @@ function teamEntryAt(st,kind,key){
   return kind=='starter'?st.starters.find(x=>x.pos===key):st.benchEntries[key];
 }
 function teamAssign(kind,key,value){
+  let raw={corrupt:false,invalid:0};try{raw=cardsRawState()}catch(e){}
+  if(raw.corrupt||raw.invalid){
+    teamNotice='保存カードデータを読み込めない項目があるため、編成変更を止めています。手動配置は保持されています。選手アルバムで状態を確認してください。';
+    renderTeam();return false;
+  }
   const loaded=loadTeamSlots(),cards=loadFinalCards(),before=computeTeam(loaded.slots,cards);
-  const slots=JSON.parse(JSON.stringify(before.slots));
+  const slots=JSON.parse(JSON.stringify(loaded.slots));
   const target=teamEntryAt(before,kind,key);
   if(!target)return false;
-  let notice='',displaced=null;
+  const targetRaw=teamSlotRef(loaded.slots,kind,key);
+  const targetLabel=kind=='starter'?key:'控え'+(key+1);
+  let notice='',displaced=null,source=null,sourceSetAuto=false;
+  const preservedCleared=targetRaw&&targetRaw.mode=='manual'&&(!target.card||targetRaw.id!==target.card.id);
   if(value==='__auto__'){
+    if(target.mode=='auto'&&!preservedCleared){teamNotice='この枠は既に自動（最強）です。編成は変更していません。';renderTeam();return true}
     displaced=target.card;setTeamSlot(slots,kind,key,autoSlot());
     notice=target.mode=='manual'&&displaced?'「'+displaced.name+'」の手動配置を解除し、自動（最強）に戻しました。':'自動（最強）に戻しました。';
   }else if(value==='__empty__'){
+    if(target.mode=='empty'&&!preservedCleared){teamNotice='この枠は既に手動で空きです。編成は変更していません。';renderTeam();return true}
     displaced=target.card;setTeamSlot(slots,kind,key,emptySlot());
     notice='この枠を手動で空きにしました（自動補充されません）。';
   }else if(typeof value=='string'&&value.startsWith('m:')){
     const id=value.slice(2),card=before.byId.get(id);
     const v=card?cardValidity(card):null;
     if(!card||!v.valid||(kind=='starter'&&card.pos!==key)){
-      teamNotice='選択した選手はこの枠に編成できません'+(v&&!v.valid?'（'+v.reason+'）':'')+'。編成は変更していません。';
+      teamNotice='選択した選手はこの枠に編成できません'+(v&&!v.valid?'（'+v.reason+'）':card&&kind=='starter'?'（'+card.pos+'のため'+key+'には入れられません）':'（選手が見つかりません）')+'。編成は変更していません。';
       renderTeam();return false;
+    }
+    if(target.card&&target.card.id===id&&target.mode=='manual'&&!preservedCleared){
+      teamNotice='「'+card.name+'」は既にこの枠に手動配置されています。編成は変更していません。';renderTeam();return true;
     }
     if(target.card&&target.card.id===id){
       setTeamSlot(slots,kind,key,manualSlot(id));
       notice='「'+card.name+'」を手動配置として固定しました。';
     }else{
       displaced=target.card;
-      let source=null;
       before.starters.forEach(x=>{if(x.card&&x.card.id===id)source={kind:'starter',key:x.pos,entry:x}});
       before.benchEntries.forEach(x=>{if(x.card&&x.card.id===id)source={kind:'bench',key:x.index,entry:x}});
       setTeamSlot(slots,kind,key,manualSlot(id));
       if(source){
-        if(displaced){
+        const sourceRaw=teamSlotRef(loaded.slots,source.kind,source.key);
+        const sourcePreserved=sourceRaw&&sourceRaw.mode=='manual'&&sourceRaw.id!==id;
+        if(sourcePreserved){
+          notice='「'+card.name+'」を手動配置しました。元の枠に保持されていた手動配置は消さず、自動補充で表示します。';
+        }else if(displaced){
           if(source.kind=='starter'&&displaced.pos!==source.key){
-            setTeamSlot(slots,source.kind,source.key,autoSlot());
-            notice='「'+displaced.name+'」は'+source.key+'に入れないため自動候補に戻し、'+source.key+'は自動補充します。';
-          }else if(source.entry.mode=='manual'){
-            /* 移動元が手動枠なら、押し出された選手を手動で入れて真の入れ替えにする */
+            setTeamSlot(slots,source.kind,source.key,autoSlot());sourceSetAuto=true;
+            notice='「'+displaced.name+'」は'+source.key+'に入れないため自動候補に戻し、'+source.key+'は自動で再計算します。';
+          }else if(target.mode=='manual'){
+            /* 押し出された選手が手動だった場合だけ、手動のまま入れ替える */
             setTeamSlot(slots,source.kind,source.key,manualSlot(displaced.id));
-            notice='「'+card.name+'」と「'+displaced.name+'」を入れ替えました。';
+            notice='「'+card.name+'」と「'+displaced.name+'」を入れ替えました（どちらも手動配置）。';
           }else{
-            /* 移動元が自動枠なら自動のまま再計算する（押し出された選手を手動固定しない）。
-               自動スタメン優先のため、押し出された選手は自動枠の最強として入り直すか、
-               より強い選手が入って控え等へ回る。行き先は下で通知する。 */
-            setTeamSlot(slots,source.kind,source.key,autoSlot());
-            notice='「'+card.name+'」を手動配置し、元の枠は自動（最強）で再計算します。';
+            /* 押し出された選手が自動だった場合は手動固定せず、自動候補に戻す */
+            setTeamSlot(slots,source.kind,source.key,autoSlot());sourceSetAuto=true;
+            notice='「'+card.name+'」を手動配置し、「'+displaced.name+'」は自動候補に戻しました。元の枠は自動（最強）で再計算します。';
           }
         }else if(target.mode=='empty'&&source.entry.mode=='manual'){
           setTeamSlot(slots,source.kind,source.key,emptySlot());
           notice='「'+card.name+'」を移動し、元の枠は手動で空きにしました。';
         }else{
-          setTeamSlot(slots,source.kind,source.key,autoSlot());
-          notice='「'+card.name+'」を移動し、元の枠は自動補充します。';
+          setTeamSlot(slots,source.kind,source.key,autoSlot());sourceSetAuto=true;
+          notice='「'+card.name+'」を移動し、元の枠は自動で再計算します。';
         }
       }else if(displaced){
-        notice='「'+displaced.name+'」は自動候補に戻りました。';
+        notice=target.mode=='manual'
+          ?'「'+card.name+'」を手動配置し、「'+displaced.name+'」の手動配置を解除して自動候補に戻しました。'
+          :'「'+card.name+'」を手動配置し、「'+displaced.name+'」は自動候補に戻しました。';
+      }else{
+        notice='「'+card.name+'」を手動配置しました。';
       }
     }
   }else{
     return false;
   }
+  if(preservedCleared)notice+=(notice?' ':'')+'この枠に保持されていた手動配置は解除しました。';
   const after=computeTeam(slots,cards);
   if(displaced){
     let dest='';
     after.starters.forEach(x=>{if(x.card&&x.card.id===displaced.id)dest=x.pos});
     after.benchEntries.forEach(x=>{if(x.card&&x.card.id===displaced.id)dest='控え'+(x.index+1)});
-    const targetLabel=kind=='starter'?key:'控え'+(key+1);
     if(!dest)notice+=(notice?' ':'')+'「'+displaced.name+'」は自動で入れる枠がないため、編成外になりました。';
-    else if(dest!==targetLabel&&value!=='__auto__')notice+=(notice?' ':'')+'「'+displaced.name+'」は'+dest+'に入りました。';
+    else if(dest!==targetLabel)notice+=(notice?' ':'')+'「'+displaced.name+'」は'+dest+'に入りました。';
+  }
+  if(source&&sourceSetAuto){
+    const srcAfter=teamEntryAt(after,source.kind,source.key);
+    const srcLabel=source.kind=='starter'?source.key:'控え'+(source.key+1);
+    if(srcAfter&&srcAfter.card&&(!displaced||srcAfter.card.id!==displaced.id))notice+=(notice?' ':'')+'元の枠（'+srcLabel+'）には「'+srcAfter.card.name+'」が自動で入りました。';
+    else if(srcAfter&&!srcAfter.card)notice+=(notice?' ':'')+'元の枠（'+srcLabel+'）は選手なしになりました。';
   }
   if(!saveTeamSlots(slots,loaded.rawText)){
     teamNotice='編成の変更は保存されていません。表示は保存済みの編成に戻しています。';
@@ -1061,51 +1166,97 @@ function teamAssign(kind,key,value){
 }
 function renderTeam(){
   const p=$('#teamPanel');if(!p)return;
+  const prevScroll=p.scrollTop;
   const st=teamState();
-  const ovs=st.starters.filter(x=>x.card).map(x=>cardOverall(x.card));
+  const ov=id=>st.overallById.get(id)||0;
+  const ovs=st.starters.filter(x=>x.card).map(x=>ov(x.card.id));
   const minOv=ovs.length?Math.min(...ovs):null;
-  const weakPos=st.filled===9?st.starters.filter(x=>x.card&&cardOverall(x.card)===minOv).map(x=>x.pos):[];
-  const sorted=[...st.validCards].sort((a,b)=>cardOverall(b)-cardOverall(a)||((Date.parse(b.createdAt)||0)-(Date.parse(a.createdAt)||0)));
-  const opts=(list,entry)=>{
-    const autoLabel=entry.mode=='auto'?(entry.card?'自動（最強）：'+entry.card.name+'（総合'+cardOverall(entry.card)+'）':'自動（最強）：選手なし'):'自動（最強）';
+  const weakPos=st.filled===9?st.starters.filter(x=>x.card&&ov(x.card.id)===minOv).map(x=>x.pos):[];
+  const sorted=[...st.validCards].sort((a,b)=>ov(b.id)-ov(a.id)||((Date.parse(b.createdAt)||0)-(Date.parse(a.createdAt)||0)));
+  const cardsBroken=st.cardsCorrupt||st.cardsInvalid>0;
+  /* 手動枠復活の検知（前回表示で欠けていた手動選手が戻った場合） */
+  const manualIds=[...Object.values(st.rawSlots.starters),...st.rawSlots.bench].filter(x=>x.mode=='manual').map(x=>x.id);
+  const missingManual=manualIds.filter(id=>{const c=st.byId.get(id);return !c||!(st.validityById.get(id)&&st.validityById.get(id).valid)});
+  if(teamPrevMissingManual&&!teamNotice){
+    const revived=manualIds.filter(id=>teamPrevMissingManual.includes(id)&&!missingManual.includes(id));
+    if(revived.length)teamNotice='保持されていた手動配置が復活しました：'+revived.map(id=>{const c=st.byId.get(id);return c?'「'+c.name+'」':''}).filter(Boolean).join('・')+'。';
+  }
+  teamPrevMissingManual=missingManual;
+  const initialOpts=entry=>{
+    const autoLabel=entry.mode=='auto'?(entry.card?'自動（最強）：'+entry.card.name+'（総合'+ov(entry.card.id)+'）':'自動（最強）：選手なし'):'自動（最強）';
+    let h=`<option value="__auto__"${entry.mode=='auto'?' selected':''}>${esc(autoLabel)}</option>`
+      +`<option value="__empty__"${entry.mode=='empty'?' selected':''}>手動で空き</option>`;
+    if(entry.mode=='manual'&&entry.card)h+=`<option value="m:${esc(entry.card.id)}" selected>${esc(entry.card.name)}（${esc(entry.card.pos||'')}・総合${ov(entry.card.id)}・手動）</option>`;
+    return h;
+  };
+  const fullOpts=(list,entry)=>{
+    const autoLabel=entry.mode=='auto'?(entry.card?'自動（最強）：'+entry.card.name+'（総合'+ov(entry.card.id)+'）':'自動（最強）：選手なし'):'自動（最強）';
     return `<option value="__auto__"${entry.mode=='auto'?' selected':''}>${esc(autoLabel)}</option>`
       +`<option value="__empty__"${entry.mode=='empty'?' selected':''}>手動で空き</option>`
-      +list.map(c=>`<option value="m:${esc(c.id)}"${entry.mode=='manual'&&entry.card&&c.id===entry.card.id?' selected':''}>${esc(c.name)}（${esc(c.pos||'')}・総合${cardOverall(c)}・手動）</option>`).join('');
+      +list.map(c=>`<option value="m:${esc(c.id)}"${entry.mode=='manual'&&entry.card&&c.id===entry.card.id?' selected':''}>${esc(c.name)}（${esc(c.pos||'')}・総合${ov(c.id)}・手動）</option>`).join('');
   };
-  const tov=entry=>entry.card?'総合'+cardOverall(entry.card)+'<br><small>'+(entry.mode=='manual'?'手動':'自動')+'</small>'
+  const tov=entry=>entry.card?'総合'+ov(entry.card.id)+'<br><small>'+(entry.mode=='manual'?'手動':'自動')+'</small>'
     :(entry.mode=='empty'?'手動で空き':'自動<br><small>選手なし</small>');
-  const rowClass=entry=>entry.mode=='manual'?' manual':entry.mode=='empty'?' manualEmpty':' autoEmpty';
+  const rowClass=entry=>entry.mode=='manual'?' manual':entry.mode=='empty'?' manualEmpty':entry.card?' auto':' autoEmpty';
+  const dis=cardsBroken?' disabled aria-disabled="true"':'';
   let h=panelHead('マイチーム編成','teamPanel');
-  h+=`<div class="mu" style="margin:6px 0">選手アルバムのカードでスタメン9人＋控え11人（ベンチ入り20人）を編成します。「自動（最強）」の枠は開くたびに最強の選手で再計算され、固定されません。新しい強いカードを入手すると自動枠に反映されます。選手名を選ぶと手動配置として固定され、「手動で空き」の枠は自動補充されません。手動で控えに置いた選手が自動でスタメンに引き抜かれることはなく、自動枠同士ではスタメンを優先して配分します。他の枠の選手を選ぶと、押し出された選手と入れ替わります。</div>`;
+  h+=`<div class="mu" style="margin:6px 0">選手アルバムのカードでスタメン9人＋控え11人（ベンチ入り20人）を編成します。「自動（最強）」の枠は開くたびに最強の選手で再計算され、固定されません。新しい強いカードを入手すると自動枠に反映されます。選手名を選ぶと手動配置として固定され、「手動で空き」の枠は自動補充されません。手動で控えに置いた選手が自動でスタメンに引き抜かれることはなく、自動枠同士ではスタメンを優先して配分します。他の枠の選手を選ぶと入れ替わりますが、自動だった選手が手動固定されることはありません。枠の色は、青＝自動（選手入り）、緑＝手動、黄色＝最弱、赤＝自動で選手なし、灰色の破線＝手動で空き、です。総合はプロ開始前は最終カード能力、開始後はプロ能力です。</div>`;
+  if(cardsBroken)h+=`<div class="corruptNote" role="alert">保存カードデータを読み込めない項目があるため、編成変更を止めています。手動配置は保持されています。選手アルバムで状態を確認してください。</div>`;
   if(st.source=='corrupt')h+=`<div class="corruptNote" role="alert">編成データを読み込めなかったため、自動編成で表示しています。${st.backupKey?'元のデータはバックアップ（'+esc(st.backupKey)+'）に保持しています。編成を変更すると新しい形式で保存されます。':'元のデータのバックアップもできなかったため、元のデータは消さずに残しており、この状態では編成の変更を保存できません。ブラウザの空き容量を確認してください。'}</div>`;
   if(st.source=='legacy')h+=`<div class="mu" style="margin:6px 0">旧形式の編成を読み込みました。選手が入っていた枠は「自動（最強）」として扱い、手動で空けた枠は保持しています。次に編成を変更したときに新しい形式で保存されます。</div>`;
   if(st.invalidSlots.length)h+=`<div class="corruptNote" role="alert">${st.invalidSlots.map(esc).join('<br>')}</div>`;
   if(st.invalidCardCount)h+=`<div class="mu" style="margin:6px 0">データ不足のため編成・ランキング登録の対象外のカードが${st.invalidCardCount}枚あります（選手アルバムの詳細で理由が見られます）。</div>`;
-  if(teamNotice)h+=`<div class="teamNotice" aria-live="polite">${esc(teamNotice)}</div>`;
-  h+=`<div class="teamSum">チーム力 <b>${st.power}</b><br><span class="mu">スタメン合計${st.starterSum}＋控え上位5人合計${st.benchSum}×0.5（四捨五入）</span><br>完成度：スタメン${st.filled}/9・控え${st.benchFilled}/11${st.canRegister?'<br><span style="color:#8fe6b0">スタメン9/9のため全国ランキング（チーム力部門）に登録できます（控えは0人でも登録できます）。</span>':'<br><span style="color:#ff9c9c">'+esc(st.registerReason)+'。全国ランキング（チーム力部門）への登録はスタメン9/9で可能になります。</span>'}</div>`;
-  h+=`<div id="teamRankSlot"></div>`;
+  if(teamNotice)h+=`<div class="teamNotice" aria-live="polite"><span>${esc(teamNotice)}</span><button type="button" id="teamNoticeClose" aria-label="編成のお知らせを閉じる">閉じる</button></div>`;
+  const rankReady=!!window.__YK_RANKING__;
+  h+=`<div class="teamSum">チーム力 <b>${st.power}</b><br><span class="mu">スタメン合計${st.starterSum}＋控え上位5人合計${st.benchSum}×0.5（四捨五入）</span><br>完成度：スタメン${st.filled}/9・控え${st.benchFilled}/11${st.canRegister
+    ?(rankReady?'<br><span style="color:#8fe6b0">スタメン9/9のため全国ランキング（チーム力部門）に登録できます（控えは0人でも登録できます）。</span>'
+               :'<br><span style="color:#ffb71a">スタメン9/9が揃っていますが、全国ランキングはこの版では利用できないため、ここからは登録できません。</span>')
+    :'<br><span style="color:#ff9c9c">'+esc(st.registerReason)+'。'+(rankReady?'全国ランキング（チーム力部門）への登録はスタメン9/9で可能になります。':'全国ランキングはこの版では利用できません。')+'</span>'}</div>`;
+  h+=`<div id="teamRankSlot">${rankReady?'':'<div class="mu">全国ランキング（チーム力部門）はこの版では利用できません。</div>'}</div>`;
   h+=`<div class="albumGroup">スタメン</div>`;
   st.starters.forEach(x=>{
     const weak=weakPos.includes(x.pos);
-    h+=`<div class="teamRow${rowClass(x)}${weak?' weak':''}" data-mode="${x.mode}"><span class="tp">${esc(x.pos)}</span><select data-team-starter="${esc(x.pos)}" aria-label="${esc(x.pos)}の選手（自動・手動で空き・手動配置）">${opts(sorted.filter(c=>c.pos===x.pos),x)}</select><span class="tov">${tov(x)}</span></div>`;
+    h+=`<div class="teamRow${rowClass(x)}${weak?' weak':''}" data-mode="${x.mode}"><span class="tp">${esc(x.pos)}</span><select data-team-starter="${esc(x.pos)}" aria-label="${esc(x.pos)}の選手（自動・手動で空き・手動配置）"${dis}>${initialOpts(x)}</select><span class="tov">${tov(x)}</span></div>`;
   });
   if(st.filled===9)h+=`<div class="mu">枠が黄色いポジション（${weakPos.map(esc).join('・')}）が今の最弱（総合${minOv}）です。次の人生の目標にどうぞ。</div>`;
   h+=`<div class="albumGroup">控え（上位5人がチーム力に半分加算。「加算対象」バッジの行が対象です。同率の場合は控え枠の順で決まります）</div>`;
   st.benchEntries.forEach(x=>{
     const badge=st.benchTopIndexes.has(x.index)?'<span class="teamBadge">加算対象</span>':'';
-    h+=`<div class="teamRow${rowClass(x)}" data-mode="${x.mode}"><span class="tp">控え${x.index+1}</span><select data-team-bench="${x.index}" aria-label="控え${x.index+1}の選手（自動・手動で空き・手動配置）">${opts(sorted,x)}</select><span class="tov">${tov(x)}</span>${badge}</div>`;
+    h+=`<div class="teamRow${rowClass(x)}" data-mode="${x.mode}"><span class="tp">控え${x.index+1}</span><select data-team-bench="${x.index}" aria-label="控え${x.index+1}の選手（自動・手動で空き・手動配置）"${dis}>${initialOpts(x)}</select><span class="tov">${tov(x)}</span>${badge}</div>`;
   });
-  h+=`<button class="tg" id="teamAuto" style="display:block;width:100%;margin-top:10px">最強編成に戻す（全枠を自動配置）</button>`;
+  h+=`<button class="tg" id="teamAuto" style="display:block;width:100%;margin-top:10px"${dis}>最強編成に戻す（全枠を自動配置）</button>`;
   p.innerHTML=h;
-  p.querySelectorAll('[data-team-starter]').forEach(sel=>sel.onchange=()=>teamAssign('starter',sel.dataset.teamStarter,sel.value));
-  p.querySelectorAll('[data-team-bench]').forEach(sel=>sel.onchange=()=>teamAssign('bench',Number(sel.dataset.teamBench),sel.value));
+  const bindSelect=(sel,entry,list,onchange)=>{
+    let populated=false;
+    const populate=()=>{if(populated||sel.disabled)return;populated=true;const cur=sel.value;sel.innerHTML=fullOpts(list,entry);sel.value=cur};
+    sel.addEventListener('focus',populate);
+    sel.addEventListener('pointerdown',populate);
+    sel.onchange=()=>onchange(sel.value);
+  };
+  p.querySelectorAll('[data-team-starter]').forEach(sel=>{
+    const entry=st.starters.find(x=>x.pos===sel.dataset.teamStarter);
+    bindSelect(sel,entry,sorted.filter(c=>c.pos===sel.dataset.teamStarter),v=>teamAssign('starter',sel.dataset.teamStarter,v));
+  });
+  p.querySelectorAll('[data-team-bench]').forEach(sel=>{
+    const entry=st.benchEntries[Number(sel.dataset.teamBench)];
+    bindSelect(sel,entry,sorted,v=>teamAssign('bench',Number(sel.dataset.teamBench),v));
+  });
+  const noticeClose=$('#teamNoticeClose');
+  if(noticeClose)noticeClose.onclick=()=>{teamNotice='';renderTeam()};
   $('#teamAuto').onclick=()=>{
+    let raw={corrupt:false,invalid:0};try{raw=cardsRawState()}catch(e){}
+    if(raw.corrupt||raw.invalid){teamNotice='保存カードデータを読み込めない項目があるため、編成変更を止めています。手動配置は保持されています。';renderTeam();return}
     const loaded=loadTeamSlots();
+    const allSlots=[...Object.values(loaded.slots.starters),...loaded.slots.bench];
+    if(allSlots.every(x=>x.mode=='auto')){teamNotice='既に全枠が自動（最強）です。編成は変更していません。';renderTeam();return}
+    const manualN=allSlots.filter(x=>x.mode=='manual').length,emptyN=allSlots.filter(x=>x.mode=='empty').length;
     if(!saveTeamSlots(defaultTeamSlots(),loaded.rawText)){teamNotice='編成の変更は保存されていません。表示は保存済みの編成に戻しています。';renderTeam();return}
-    teamNotice='全枠を自動（最強）に戻しました。';renderTeam();
+    teamNotice='全枠を自動（最強）に戻しました'+(manualN||emptyN?'（手動配置'+manualN+'枠・手動で空き'+emptyN+'枠を解除）':'')+'。';
+    renderTeam();
   };
   bindPanelClose(p);
   syncPanelBtns();
+  if(prevScroll&&p.scrollTop!==prevScroll)p.scrollTop=prevScroll;
   dispatchTeamChange(st);
 }
 window.YK_TEAM={
@@ -1133,9 +1284,40 @@ window.YK_TEAM={
   restoreAlbumState:restoreAlbumState,
   hasFinalCard:hasFinalCard,
   returnToFinalCard:returnToFinalCard,
-  finalCard:()=>({id:lastFinalCardId,stored:lastFinalCardStored,available:hasFinalCard()})
+  finalCard:()=>({id:lastFinalCardId,stored:lastFinalCardStored,available:hasFinalCard()}),
+  openPanel:origin=>openTitlePanel(origin,true),
+  rankingAvailable:()=>!!window.__YK_RANKING__,
+  rankUnavailableReason:rankUnavailableReason
 };
-(function(){const tb=$('#teamBtn');if(tb)tb.onclick=()=>{const p=$('#teamPanel');['albumPanel','cardsPanel','rankPanel'].forEach(x=>{const e=$('#'+x);if(e)e.style.display='none'});const opening=p.style.display=='none';p.style.display=opening?'block':'none';syncPanelBtns();if(opening){renderTeam();p.scrollTop=0;p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}})();
+(function(){const tb=$('#teamBtn');if(tb)tb.onclick=()=>{const p=$('#teamPanel');['albumPanel','cardsPanel','rankPanel'].forEach(x=>{const e=$('#'+x);if(e)e.style.display='none'});const opening=p.style.display=='none';p.style.display=opening?'block':'none';syncPanelBtns();if(opening){const preserve=!!preservePanelOnce.team;preservePanelOnce.team=false;renderTeam();if(!preserve)p.scrollTop=0;p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}else{teamNotice='';preservePanelOnce.team=false}}})();
+/* ランキング「閉じる」でも元パネルへ戻り、状態・スクロールを保持する（通信側が戻り処理済みの場合は何もしない） */
+document.addEventListener('click',e=>{
+  const t=e.target;if(!t||!t.closest)return;
+  const rankCard=t.closest('[data-rank-card]');
+  if(rankCard){rankReturnOrigin=rankCard.closest('#albumPanel')?'album':rankCard.closest('#cardsPanel')?'cards':rankCard.closest('#teamPanel')?'team':document.querySelector('#s4.on')?'final':null;if(rankReturnOrigin&&rankReturnOrigin!='final')preservePanelOnce[rankReturnOrigin]=true;return}
+  if(t.closest('#ykrTeamGo')){rankReturnOrigin='team';preservePanelOnce.team=true;return}
+  if(t.closest('#rankBtn')){
+    const rp=$('#rankPanel');rankWasOpenOnBtn=!!(rp&&rp.style.display=='block');
+    if(!rankWasOpenOnBtn){const open=['albumPanel','cardsPanel','teamPanel'].find(id=>{const el=$('#'+id);return el&&el.style.display=='block'});rankReturnOrigin=open?{albumPanel:'album',cardsPanel:'cards',teamPanel:'team'}[open]:null;if(rankReturnOrigin)preservePanelOnce[rankReturnOrigin]=true}
+    return;
+  }
+},true);
+document.addEventListener('click',e=>{
+  const t=e.target;if(!t||!t.closest)return;
+  if(t.closest('#ykrBack')){rankReturnOrigin=null;preservePanelOnce={};return}
+  const isRankClose=!!t.closest('[data-close-panel="rankPanel"]');
+  const isRankToggleClose=!!t.closest('#rankBtn')&&rankWasOpenOnBtn;
+  if(isRankToggleClose)rankWasOpenOnBtn=false;
+  if(!isRankClose&&!isRankToggleClose)return;
+  const origin=rankReturnOrigin;rankReturnOrigin=null;
+  if(!origin||origin=='final')return;
+  const panelId={album:'albumPanel',cards:'cardsPanel',team:'teamPanel'}[origin];
+  const panel=$('#'+panelId),rankPanel=$('#rankPanel');
+  if(panel&&panel.style.display!='block'&&rankPanel&&rankPanel.style.display!='block'){
+    preservePanelOnce[origin]=false;
+    openTitlePanel(origin,true);
+  }
+});
 </script><!-- YJS RANKING BEGIN (public edition only: 全国ランキング チーム力部門・選手部門) -->
 <style>
 .ykr-tabs{display:flex;gap:8px;margin:8px 0}
@@ -1147,7 +1329,8 @@ window.YK_TEAM={
 .ykr-btn.sub{background:rgba(255,255,255,.14);color:var(--tx);font-weight:400}
 .ykr-btn.danger{background:rgba(255,120,120,.18);color:#ffb3b3;font-weight:700}
 .ykr-btn:disabled{opacity:.5;cursor:default}
-.ykr-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px;table-layout:fixed}
+.ykr-table{width:100%;max-width:100%;box-sizing:border-box;border-collapse:collapse;margin-top:8px;font-size:12.5px;table-layout:fixed}
+@media (max-width:400px){.ykr-table{font-size:11.5px}.ykr-table th,.ykr-table td{padding:5px 2px}}
 .ykr-table th,.ykr-table td{padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.14);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ykr-table td.r,.ykr-table th.r{text-align:right;font-variant-numeric:tabular-nums}
 .ykr-table tr.me td{background:rgba(255,210,74,.16);font-weight:700}
@@ -1186,8 +1369,85 @@ window.YK_TEAM={
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>\"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function codePointLen(s) { return Array.from(String(s || "")).length; }
   function sliceCodePoints(s, n) { return Array.from(String(s || "")).slice(0, n).join(""); }
+  /* SQL側の禁止カテゴリと揃える: 制御・不可視・双方向制御・異体字セレクタ・結合文字・
+     タグ文字・各種スペース（通常の半角スペース以外）。cleanName は比較・表示用に除去し、
+     送信前は nameProblem() で理由付きで弾く（無言で別名に変えて登録しない）。 */
+  var FORBIDDEN_NAME_RE = /[\u0000-\u001F\u007F-\u009F\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180F\u200B-\u200F\u202A-\u202E\u2060-\u206F\u2800\u3000\u3164\uFEFF\uFFA0\uFFF0-\uFFFF]|[\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F]|[\uFE00-\uFE0F]/;
+  function hasForbiddenNameChar(s) {
+    var str = String(s || "");
+    if (FORBIDDEN_NAME_RE.test(str)) return true;
+    /* 結合文字（Mn/Me/Mc）・異体字セレクタ補遺・タグ文字・肌色修飾子はコードポイントで判定 */
+    var cps = Array.from(str);
+    for (var i = 0; i < cps.length; i++) {
+      var cp = cps[i].codePointAt(0);
+      if (cp >= 0xD800 && cp <= 0xDFFF) return true;
+      if ((cp >= 0x300 && cp <= 0x36F) || (cp >= 0x483 && cp <= 0x489) ||
+          (cp >= 0x591 && cp <= 0x5BD) || cp === 0x5BF || (cp >= 0x5C1 && cp <= 0x5C2) ||
+          (cp >= 0x5C4 && cp <= 0x5C7) || (cp >= 0x610 && cp <= 0x61A) ||
+          (cp >= 0x64B && cp <= 0x65F) || cp === 0x670 || (cp >= 0x6D6 && cp <= 0x6DC) ||
+          (cp >= 0x6DF && cp <= 0x6E4) || (cp >= 0x6E7 && cp <= 0x6E8) ||
+          (cp >= 0x6EA && cp <= 0x6ED) || (cp >= 0x711 && cp <= 0x71A) ||
+          (cp >= 0x74A && cp <= 0x74A) || (cp >= 0x7A6 && cp <= 0x7B0) ||
+          (cp >= 0x7EB && cp <= 0x7F3) || (cp >= 0x816 && cp <= 0x819) ||
+          (cp >= 0x81B && cp <= 0x823) || (cp >= 0x825 && cp <= 0x827) ||
+          (cp >= 0x829 && cp <= 0x82D) || (cp >= 0x859 && cp <= 0x85B) ||
+          (cp >= 0x8D4 && cp <= 0x902) || cp === 0x93A || cp === 0x93C ||
+          (cp >= 0x941 && cp <= 0x948) || (cp >= 0x94D && cp <= 0x94D) ||
+          (cp >= 0x951 && cp <= 0x957) || (cp >= 0x962 && cp <= 0x963) ||
+          (cp >= 0x981 && cp <= 0x983) || cp === 0x9BC || (cp >= 0x9C1 && cp <= 0x9C4) ||
+          cp === 0x9CD || (cp >= 0x9E2 && cp <= 0x9E3) || (cp >= 0xFE00 && cp <= 0xFE0F) ||
+          (cp >= 0xFE20 && cp <= 0xFE2F) || (cp >= 0x101FD && cp <= 0x101FD) ||
+          (cp >= 0x102E0 && cp <= 0x102E0) || (cp >= 0x10376 && cp <= 0x1037A) ||
+          (cp >= 0x10A01 && cp <= 0x10A0F) || (cp >= 0x10AE5 && cp <= 0x10AE6) ||
+          (cp >= 0x1B35 && cp <= 0x1B3B) || cp === 0x1B42 || (cp >= 0x1B6B && cp <= 0x1B73) ||
+          (cp >= 0x1B80 && cp <= 0x1B81) || (cp >= 0x1BA2 && cp <= 0x1BA5) ||
+          (cp >= 0x1BA8 && cp <= 0x1BA9) || cp === 0x1BAB || (cp >= 0x1BE6 && cp <= 0x1BE6) ||
+          (cp >= 0x1BE8 && cp <= 0x1BE9) || (cp >= 0x1BED && cp <= 0x1BED) ||
+          (cp >= 0x1BEF && cp <= 0x1BF1) || (cp >= 0x1C2C && cp <= 0x1C33) ||
+          (cp >= 0x1C36 && cp <= 0x1C37) || (cp >= 0x1CD0 && cp <= 0x1CD2) ||
+          (cp >= 0x1CD4 && cp <= 0x1CE0) || (cp >= 0x1CE2 && cp <= 0x1CE8) ||
+          (cp >= 0x1CED && cp <= 0x1CED) || (cp >= 0x1CF4 && cp <= 0x1CF4) ||
+          (cp >= 0x1CF8 && cp <= 0x1CF9) || (cp >= 0x1DC0 && cp <= 0x1DF5) ||
+          (cp >= 0x1DFC && cp <= 0x1DFF) || (cp >= 0x20D0 && cp <= 0x20F0) ||
+          (cp >= 0x2CEF && cp <= 0x2CF1) || (cp >= 0x2D7F && cp <= 0x2D7F) ||
+          (cp >= 0x2DE0 && cp <= 0x2DFF) || (cp >= 0x302A && cp <= 0x302F) ||
+          (cp >= 0x3099 && cp <= 0x309A) || (cp >= 0xA66F && cp <= 0xA672) ||
+          (cp >= 0xA674 && cp <= 0xA67D) || (cp >= 0xA69E && cp <= 0xA69F) ||
+          (cp >= 0xA6F0 && cp <= 0xA6F1) || (cp >= 0xA802 && cp <= 0xA802) ||
+          cp === 0xA806 || cp === 0xA80B || (cp >= 0xA825 && cp <= 0xA826) ||
+          (cp >= 0xA8C4 && cp <= 0xA8C4) || (cp >= 0xA8E0 && cp <= 0xA8F1) ||
+          (cp >= 0xA926 && cp <= 0xA92D) || cp === 0xA947 || (cp >= 0xA951 && cp <= 0xA953) ||
+          (cp >= 0xA980 && cp <= 0xA982) || (cp >= 0xA9B3 && cp <= 0xA9B3) ||
+          (cp >= 0xA9B6 && cp <= 0xA9B9) || cp === 0xA9BC || cp === 0xA9E5 ||
+          (cp >= 0xAA29 && cp <= 0xAA2E) || (cp >= 0xAA31 && cp <= 0xAA32) ||
+          cp === 0xAA35 || cp === 0xAA36 || cp === 0xAA43 || cp === 0xAA4C ||
+          (cp >= 0xAA7C && cp <= 0xAA7C) || (cp >= 0xAAB0 && cp <= 0xAAB0) ||
+          (cp >= 0xAAB2 && cp <= 0xAAB4) || (cp >= 0xAAB7 && cp <= 0xAAB8) ||
+          (cp >= 0xAABE && cp <= 0xAABF) || cp === 0xAAC1 || (cp >= 0xAAEC && cp <= 0xAAED) ||
+          cp === 0xAAF6 || (cp >= 0xABE5 && cp <= 0xABE5) || (cp >= 0xABE8 && cp <= 0xABE8) ||
+          (cp >= 0xABED && cp <= 0xABED) || (cp >= 0xFB1E && cp <= 0xFB1E) ||
+          (cp >= 0xFE00 && cp <= 0xFE0F) || (cp >= 0xFE20 && cp <= 0xFE2F) ||
+          (cp >= 0x101FD && cp <= 0x101FD) || (cp >= 0x1F3FB && cp <= 0x1F3FF) ||
+          (cp >= 0xE0000 && cp <= 0xE0FFF)) return true;
+      /* Unicode プロパティが使える環境では結合文字全般を網羅する */
+      try { if (/\p{M}/u.test(cps[i])) return true; } catch (e) {}
+    }
+    return false;
+  }
   function cleanName(s) {
-    return String(s || "").replace(/[\u0000-\u001F\u007F\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF]/g, "").trim();
+    return Array.from(String(s || "")).filter(function (ch) { return !hasForbiddenNameChar(ch); })
+      .join("").replace(/ {2,}/g, " ").trim();
+  }
+  /* 送信前の名前検証。問題があれば理由文、無ければ "" を返す。 */
+  function nameProblem(raw, max, label) {
+    var str = String(raw == null ? "" : raw);
+    if (hasForbiddenNameChar(str))
+      return label + "に使えない文字（不可視文字・結合文字・異体字セレクタ・全角スペースなどの特殊な空白）が含まれています。その文字を消して入力し直してください。";
+    var name = cleanName(str);
+    if (!name) return label + "を入力してください（スペースだけでは登録できません）。";
+    if (codePointLen(name) > max)
+      return label + "は" + max + "文字までです（現在" + codePointLen(name) + "文字）。超えた分は切り捨てずに止めているので、" + max + "文字以内に直してください。";
+    return "";
   }
   function isInt(v) { return typeof v === "number" && isFinite(v) && Math.floor(v) === v; }
   function numOrNull(v) { return (typeof v === "number" && isFinite(v)) ? v : null; }
@@ -1245,7 +1505,11 @@ window.YK_TEAM={
       team_power: (typeof x.team_power === "number" && isFinite(x.team_power)) ? Math.round(x.team_power) : null,
       player_overall: (typeof x.player_overall === "number" && isFinite(x.player_overall)) ? Math.round(x.player_overall) : null,
       player_name: typeof x.player_name === "string" ? sliceCodePoints(x.player_name, PLAYER_NAME_MAX) : "",
-      display_name: typeof x.display_name === "string" ? sliceCodePoints(x.display_name, DISPLAY_NAME_MAX) : ""
+      display_name: typeof x.display_name === "string" ? sliceCodePoints(x.display_name, DISPLAY_NAME_MAX) : "",
+      team_display_name: typeof x.team_display_name === "string" ? sliceCodePoints(x.team_display_name, DISPLAY_NAME_MAX)
+        : (typeof x.display_name === "string" ? sliceCodePoints(x.display_name, DISPLAY_NAME_MAX) : ""),
+      player_display_name: typeof x.player_display_name === "string" ? sliceCodePoints(x.player_display_name, DISPLAY_NAME_MAX)
+        : (typeof x.display_name === "string" ? sliceCodePoints(x.display_name, DISPLAY_NAME_MAX) : "")
     };
   }
   function readRawIdentity() {
@@ -1296,7 +1560,9 @@ window.YK_TEAM={
   function identitySignature() {
     var st = identityState;
     return [st.id ? st.id.client_id : "", st.persisted, st.corrupted, st.saveFailed,
-      st.id ? st.id.team_power : "", st.id ? st.id.player_overall : ""].join("|");
+      st.id ? st.id.team_power : "", st.id ? st.id.player_overall : "",
+      st.id ? st.id.player_name : "", st.id ? st.id.display_name : "",
+      st.id ? st.id.team_display_name : "", st.id ? st.id.player_display_name : ""].join("|");
   }
   /* 登録用に identity を用意する。保存できない場合は送信させない（孤児登録防止）。
      他タブが先に作っていた場合はそちらを採用する。 */
@@ -1304,7 +1570,7 @@ window.YK_TEAM={
     var st = refreshIdentity();
     if (st.corrupted && !st.id) return { ok: false, reason: "corrupted" };
     if (st.id && st.persisted) return { ok: true, id: st.id };
-    var id = st.id || { client_id: uuid(), secret: newSecret(), team_power: null, player_overall: null, player_name: "", display_name: "" };
+    var id = st.id || { client_id: uuid(), secret: newSecret(), team_power: null, player_overall: null, player_name: "", display_name: "", team_display_name: "", player_display_name: "" };
     if (!saveIdentity(id)) {
       identityState = { id: id, persisted: false, corrupted: st.corrupted, saveFailed: true, storageError: false };
       return { ok: false, reason: "saveFailed" };
@@ -1315,7 +1581,7 @@ window.YK_TEAM={
     return { ok: true, id: id };
   }
   function resetIdentity() {
-    var id = { client_id: uuid(), secret: newSecret(), team_power: null, player_overall: null, player_name: "", display_name: "" };
+    var id = { client_id: uuid(), secret: newSecret(), team_power: null, player_overall: null, player_name: "", display_name: "", team_display_name: "", player_display_name: "" };
     if (saveIdentity(id)) {
       var back = parseStoredIdentity(readRawIdentity().raw);
       if (back && back.client_id !== id.client_id) id = back;
@@ -1414,6 +1680,10 @@ window.YK_TEAM={
       throw e;
     });
   }
+  function isSecretMismatch(e) {
+    var m = String((e && (e.serverMessage || e.message)) || "");
+    return /secret mismatch|secret_mismatch|invalid secret/i.test(m);
+  }
   function friendlyError(e, context) {
     var status = e && e.status;
     var code = e && e.code;
@@ -1436,8 +1706,8 @@ window.YK_TEAM={
     }
     if (status === 401 || status === 403)
       return "サーバーに接続できませんでした（認証エラー）。時間をおいて再試行してください。";
-    if (/secret mismatch/i.test(m))
-      return "この端末の登録キーがサーバー側と一致しません。別の端末で登録した場合は、その端末から更新・削除してください。";
+    if (isSecretMismatch(e))
+      return "この端末の登録キーがサーバー側と一致しません。別の端末で登録した場合は、その端末から更新・削除してください。この端末で新しく登録し直す場合は、下の「登録データを作り直す」から復帰できます（古い登録はサーバーに残ります）。";
     if (code === "23514" || code === "22003" || code === "22P02" ||
         /check constraint|out of range|invalid input|value too long/i.test(m) ||
         (status === 400 && /invalid/i.test(m)))
@@ -1451,29 +1721,50 @@ window.YK_TEAM={
     return !!(data && typeof data === "object" && !Array.isArray(data) &&
       isInt(data.rank) && data.rank >= 1 && isInt(data.total) && data.total >= data.rank);
   }
+  function validServerName(v, max) {
+    return typeof v === "string" && cleanName(v) !== "" &&
+      codePointLen(v) <= max && !hasForbiddenNameChar(v);
+  }
   function normalizeRegisterTeam(data, submitted) {
     if (!validRankTotal(data)) return null;
+    if (data.kept != null && typeof data.kept !== "boolean") return null;
     var kept = data.kept === true;
     var power = firstNum(data, ["team_power", "power", "existing_team_power", "existing_power", "registered_power"]);
-    if (kept && (power == null || !isInt(Math.round(power)))) return null;
+    if (power != null && (!isInt(power) || power < 0 || power > POWER_MAX)) return null;
+    if (kept && power == null) return null;
+    if (kept && power < submitted.power) return null; /* 弱い登録が残ることはあっても逆はない */
+    if (!kept && power != null && power !== submitted.power) return null;
+    var dn = firstStr(data, ["display_name", "existing_display_name", "name"]);
+    if (dn && !validServerName(dn, DISPLAY_NAME_MAX)) return null;
     return {
       kept: kept, rank: data.rank, total: data.total,
-      team_power: power != null ? Math.round(power) : submitted.power,
-      display_name: firstStr(data, ["display_name", "existing_display_name", "name"])
+      team_power: power != null ? power : submitted.power,
+      display_name: dn
     };
   }
   function normalizeRegisterPlayer(data, submitted) {
     if (!validRankTotal(data)) return null;
+    if (data.kept != null && typeof data.kept !== "boolean") return null;
     var kept = data.kept === true;
     var overall = firstNum(data, ["overall", "existing_overall", "registered_overall"]);
     var playerName = firstStr(data, ["player_name", "existing_player_name", "registered_player_name"]);
+    var position = firstStr(data, ["position", "existing_position", "pos"]);
+    if (overall != null && (!isInt(overall) || overall < OVERALL_MIN || overall > OVERALL_MAX)) return null;
+    if (playerName && !validServerName(playerName, PLAYER_NAME_MAX)) return null;
+    if (position && POSITIONS.indexOf(position) < 0) return null;
     if (kept && (overall == null || !playerName)) return null;
+    if (kept && overall < submitted.overall) return null;
+    if (!kept && overall != null && overall !== submitted.overall) return null;
+    if (!kept && playerName && playerName !== submitted.player_name) return null;
+    if (!kept && position && position !== submitted.position) return null;
+    var dn = firstStr(data, ["display_name", "existing_display_name", "name"]);
+    if (dn && !validServerName(dn, DISPLAY_NAME_MAX)) return null;
     return {
       kept: kept, rank: data.rank, total: data.total,
-      overall: overall != null ? Math.round(overall) : submitted.overall,
+      overall: overall != null ? overall : submitted.overall,
       player_name: playerName || submitted.player_name,
-      position: firstStr(data, ["position", "existing_position", "pos"]) || submitted.position,
-      display_name: firstStr(data, ["display_name", "existing_display_name", "name"])
+      position: position || submitted.position,
+      display_name: dn
     };
   }
   function normalizeDelete(data) {
@@ -1489,38 +1780,83 @@ window.YK_TEAM={
     var rawRows = Array.isArray(data.top20) ? data.top20
       : Array.isArray(data.rows) ? data.rows
       : Array.isArray(data.items) ? data.items : null;
-    if (!rawRows) return null;
+    if (!rawRows || rawRows.length > 20) return null;
     var total = firstNum(data, ["total", "count"]);
-    if (total == null || total < 0 || !isInt(Math.round(total))) return null;
-    var rows = [];
-    rawRows.forEach(function (r) {
-      if (!r || typeof r !== "object") return;
+    if (total == null || !isInt(total) || total < 0) return null;
+    if (rawRows.length > total) return null;
+    if (total === 0 && rawRows.length !== 0) return null;
+    if (total > 0 && rawRows.length === 0) return null;
+    if (total > 20 && rawRows.length !== 20) return null;
+    var maxScore = forTab === "team" ? POWER_MAX : OVERALL_MAX;
+    var rows = [], mineCount = 0;
+    for (var i = 0; i < rawRows.length; i++) {
+      var r = rawRows[i];
+      if (!r || typeof r !== "object" || Array.isArray(r)) return null;
       var score = forTab === "team"
         ? firstNum(r, ["team_power", "power"])
         : firstNum(r, ["overall"]);
       var displayName = firstStr(r, ["display_name", "name"]);
-      if (score == null || !displayName) return;
-      var row = {
-        display_name: displayName,
-        score: Math.round(score),
-        player_name: firstStr(r, ["player_name"]),
-        position: firstStr(r, ["position", "pos"]),
-        date: firstStr(r, ["date", "updated_at", "registered_at", "created_at"]),
-        rank: (isInt(r.rank) && r.rank >= 1) ? r.rank : null,
-        is_mine: (r.is_mine === true || r.mine === true) ? true
-          : (r.is_mine === false || r.mine === false) ? false : null
-      };
-      if (forTab === "player" && !row.player_name) return;
-      rows.push(row);
-    });
-    if (rawRows.length && !rows.length) return null;
+      if (score == null || !isInt(score) || score < 0 || score > maxScore) return null;
+      if (!validServerName(displayName, DISPLAY_NAME_MAX)) return null;
+      if (i > 0 && score > rows[i - 1].score) return null; /* 降順でなければ壊れている */
+      var playerName = firstStr(r, ["player_name"]);
+      var position = firstStr(r, ["position", "pos"]);
+      if (forTab === "player") {
+        if (!validServerName(playerName, PLAYER_NAME_MAX)) return null;
+        if (POSITIONS.indexOf(position) < 0) return null;
+      }
+      var date = firstStr(r, ["date", "updated_at", "registered_at", "created_at"]);
+      if (date && isNaN(new Date(date))) return null;
+      var rank = null;
+      if (r.rank != null) {
+        if (!isInt(r.rank) || r.rank < 1 || r.rank > total) return null;
+        /* 同率は同順位・次は件数分進む、という順位の整合を検証する */
+        var expected = 1;
+        for (var j = 0; j < i; j++) if (rows[j].score > score) expected = j + 2;
+        if (r.rank !== expected) return null;
+        rank = r.rank;
+      }
+      var isMine = null;
+      if (r.is_mine != null || r.mine != null) {
+        var mv = r.is_mine != null ? r.is_mine : r.mine;
+        if (typeof mv !== "boolean") return null;
+        isMine = mv;
+        if (mv) mineCount++;
+      }
+      rows.push({
+        display_name: displayName, score: score,
+        player_name: playerName, position: position, date: date,
+        rank: rank, is_mine: isMine
+      });
+    }
+    if (mineCount > 1) return null;
     var estimate = forTab === "team"
       ? firstNum(data, ["rank_for_power", "rank_estimate", "estimated_rank"])
       : firstNum(data, ["rank_for_overall", "rank_estimate", "estimated_rank"]);
+    if (estimate != null && (!isInt(estimate) || estimate < 1 || estimate > total + 1)) return null;
+    /* my_rank: 新SQLのみ。無い旧応答は null + present=false で従来表示にフォールバック */
+    var myRank = null, myRankPresent = false;
+    var myRaw = ("my_rank" in data) ? data.my_rank
+      : ("myRank" in data) ? data.myRank
+      : ("mine_rank" in data) ? data.mine_rank : undefined;
+    if (myRaw !== undefined) {
+      myRankPresent = true;
+      if (myRaw !== null) {
+        if (!isInt(myRaw) || myRaw < 1 || myRaw > total) return null;
+        myRank = myRaw;
+      }
+    }
+    if (myRank != null && mineCount === 1) {
+      var mineRow = rows.filter(function (x) { return x.is_mine === true; })[0];
+      var mineIdx = rows.indexOf(mineRow);
+      var mineExpected = mineRow.rank != null ? mineRow.rank
+        : 1 + rows.slice(0, mineIdx).filter(function (x) { return x.score > mineRow.score; }).length;
+      if (mineExpected !== myRank) return null;
+    }
     return {
-      rows: rows.slice(0, 20),
-      total: Math.round(total),
-      estimate: (estimate != null && isInt(Math.round(estimate)) && estimate >= 1) ? Math.round(estimate) : null
+      rows: rows, total: total,
+      estimate: estimate != null ? estimate : null,
+      myRank: myRank, myRankPresent: myRankPresent
     };
   }
 
@@ -1537,9 +1873,10 @@ window.YK_TEAM={
   var listHtmlByTab = { team: "", player: "" };
   var displayedTeam = null;   /* 画面に出したチーム値（送信直前に照合） */
   var displayedPlayer = null; /* 画面に出した登録対象選手（送信直前に照合） */
-  var modalKind = null;       /* deleteTeam | deletePlayer */
+  var modalKind = null;       /* deleteTeam | deletePlayer | resetIdentity */
   var panelHome = null;       /* rankPanel の元の場所 {parent, next} */
   var teamReloadTimer = null;
+  var secretMismatch = false; /* secret不一致を検知したら復帰導線を出す */
 
   function teamInfo() {
     try { return window.YK_TEAM ? window.YK_TEAM.state() : null; } catch (e) { return null; }
@@ -1561,12 +1898,14 @@ window.YK_TEAM={
     }
     var name = cleanName(p.name);
     if (!name) reasons.push("選手名が読み取れないため登録できません。");
+    else if (hasForbiddenNameChar(p.name))
+      reasons.push("選手名に使えない文字（不可視文字・結合文字・異体字セレクタ・特殊な空白）が含まれているため登録できません。");
     if (POSITIONS.indexOf(p.pos) < 0) reasons.push("守備位置（" + (p.pos || "不明") + "）が登録対象のポジションではないため登録できません。");
     if (!isInt(p.overall) || p.overall < OVERALL_MIN || p.overall > OVERALL_MAX)
       reasons.push("総合（" + (p.overall == null ? "不明" : p.overall) + "）が登録できる範囲（" + OVERALL_MIN + "〜" + OVERALL_MAX + "）の外のため登録できません。");
     else if (p.overall === 0 && p.valid !== true)
       reasons.push("総合が0のため、データ不足のカードとして登録できません。");
-    return reasons;
+    return reasons.filter(function (x, i) { return reasons.indexOf(x) === i; });
   }
   /* 登録対象選手を実在確認して返す。消えていたら対象から外して理由を残す。 */
   function resolveTargetPlayer() {
@@ -1592,7 +1931,11 @@ window.YK_TEAM={
   function teamProblems(ti) {
     var problems = [];
     if (!ti) return ["チーム編成を読み取れませんでした。"];
-    if (!isInt(ti.filled) || ti.filled !== 9) problems.push("登録条件未達：スタメンが" + (isInt(ti.filled) ? ti.filled : "?") + "/9のため、まだ登録できません。");
+    if (!isInt(ti.filled) || ti.filled !== 9) {
+      problems.push("登録条件未達：スタメンが" + (isInt(ti.filled) ? ti.filled : "?") + "/9のため、まだ登録できません（あと" +
+        (isInt(ti.filled) && ti.filled < 9 ? (9 - ti.filled) + "人" : "確認") + "必要です。控えは0人でも登録できます）。");
+      return problems;
+    }
     if (!isInt(ti.power) || ti.power < 0 || ti.power > POWER_MAX)
       problems.push("チーム力（" + (ti.power == null ? "不明" : ti.power) + "）が登録できる範囲の外のため登録できません。");
     if (ti.benchFilled != null && (!isInt(ti.benchFilled) || ti.benchFilled < 0 || ti.benchFilled > 11))
@@ -1628,6 +1971,14 @@ window.YK_TEAM={
     return { final: "最終カードに戻る", album: "アルバムに戻る", cards: "プロ入り選手に戻る", team: "マイチーム編成に戻る" }[returnTo] || "";
   }
 
+  function divisionName(st, forTab) {
+    if (!st || !st.id) return "";
+    var v = forTab === "team" ? st.id.team_display_name : st.id.player_display_name;
+    return typeof v === "string" ? v : (st.id.display_name || "");
+  }
+  function otherDivisionName(st, forTab) {
+    return divisionName(st, forTab === "team" ? "player" : "team");
+  }
   function renderRank() {
     var p = $("#rankPanel"); if (!p) return;
     captureNameDraft();
@@ -1660,33 +2011,44 @@ window.YK_TEAM={
     } else if (st.storageError) {
       h += '<p class="ykr-err">この端末の保存領域を読み取れません。閲覧はできますが、登録は保存できるようになってから可能です。</p>';
     }
+    if (secretMismatch && st.id) {
+      h += '<p class="ykr-err">この端末の登録キーがサーバー側と一致しないため、このままでは更新・削除できません。作り直すと新しい登録として登録できますが、古い登録はサーバーに残り、更新・削除できなくなります。ゲームのセーブや選手カードは消えません。</p>' +
+        '<div class="ykr-row"><button class="ykr-btn sub" id="ykrReset">登録データを作り直して復帰する</button></div>';
+    }
     h += '<div class="ykr-row"><input type="text" id="ykrName" placeholder="表示名（' + DISPLAY_NAME_MAX + '文字まで）" aria-label="ランキング表示名" value="' + esc(nameDraft) + '">' +
       '<span class="mu" id="ykrNameCount"></span></div><div class="mu" id="ykrNameHint"></div>';
     if (pendingNotice && tab === "player") h += '<p class="ykr-warn">' + esc(pendingNotice) + "</p>";
 
-    var regName = st.id ? st.id.display_name : "";
-    var nameChanged = !!(regName && cleanName(nameDraft) && cleanName(nameDraft) !== regName);
+    var regName = divisionName(st, tab);
+    var otherName = otherDivisionName(st, tab);
+    var draftClean = cleanName(nameDraft);
+    var nameChanged = !!(regName && draftClean && draftClean !== regName);
+    var nameErr = nameProblem(nameDraft, DISPLAY_NAME_MAX, "表示名");
+    if (!nameErr && otherName && draftClean && draftClean !== otherName)
+      h += '<p class="mu">もう一方の部門の表示名は「' + esc(otherName) + '」です。登録すると表示名「' + esc(draftClean) + '」に合わせます。</p>';
     if (tab === "team") {
       if (ti) {
         var registeredPower = st.id ? st.id.team_power : null;
-        var needsUpdate = registeredPower != null && ti.canRegister && registeredPower !== ti.power;
+        var needsUpdate = registeredPower != null && ti.canRegister &&
+          (ti.power > registeredPower || (ti.power === registeredPower && nameChanged));
+        var renameOnly = registeredPower != null && ti.canRegister && ti.power < registeredPower && nameChanged;
         h += '<p class="ykr-big">あなたのチーム力 <b>' + esc(ti.power) + "</b>（スタメン" + esc(ti.filled) + "/9・控え" + esc(ti.benchFilled) + "/11）" +
-          (needsUpdate ? ' <span class="ykr-badge">要更新</span>' : "") +
+          (needsUpdate ? ' <span class="ykr-badge">要更新</span>' : renameOnly ? ' <span class="ykr-badge">表示名要更新</span>' : "") +
           (registeredPower != null ? '<br><span class="mu">登録済みチーム力：' + esc(registeredPower) +
             (regName ? "（表示名：" + esc(regName) + "）" : "") + "</span>" : "") + "</p>";
         if (!ti.canRegister)
           h += '<p class="mu">登録条件未達：登録はスタメン9/9揃ってから可能です。順位の目安も完成後に表示します。マイチーム編成で空きポジションを埋めてください。</p>';
         else if (registeredPower != null && ti.power < registeredPower)
-          h += '<p class="ykr-warn">今のチーム力は登録済み（' + esc(registeredPower) + "）より弱いため、登録しても登録済みのチーム力がそのまま残ります。表示名の反映結果は登録後に表示します。</p>";
-        else if (registeredPower != null && ti.power === registeredPower && nameChanged)
-          h += '<p class="mu">チーム力は登録済みと同じです。表示名の変更が反映されるかは登録後に表示します。</p>';
+          h += '<p class="ykr-warn">今のチーム力は登録済み（' + esc(registeredPower) + "）より弱いため、登録しても登録済みのチーム力がそのまま残ります（日付も変わりません）。表示名だけは新しい名前に更新されます。</p>";
+        else if (registeredPower != null && ti.power === registeredPower)
+          h += '<p class="mu">チーム力は登録済みと同じです。登録すると表示名が新しい名前に置き換わります（同点でも入れ替わります。登録日は変わりません）。</p>';
         teamProblems(ti).forEach(function (x) {
           if (ti.canRegister || x.indexOf("登録条件未達") !== 0) h += '<p class="ykr-err">' + esc(x) + "</p>";
         });
       } else {
         h += '<p class="mu">チーム編成を読み取れませんでした。</p>';
       }
-      var canTeam = !busy && ti && teamProblems(ti).length === 0 && !(st.corrupted && !st.id);
+      var canTeam = !busy && ti && teamProblems(ti).length === 0 && !nameErr && !(st.corrupted && !st.id);
       h += '<div class="ykr-row"><button class="ykr-btn" id="ykrRegTeam"' + (canTeam ? "" : " disabled") + ">" +
         (busy ? "処理中…" : "チームを登録・更新") + "</button>" +
         '<button class="ykr-btn sub" id="ykrReload">再読み込み</button>' +
@@ -1697,9 +2059,13 @@ window.YK_TEAM={
         var registeredOverall = st.id ? st.id.player_overall : null;
         var targetName = cleanName(target.name);
         var truncated = codePointLen(targetName) > PLAYER_NAME_MAX;
-        var needsUpdateP = registeredOverall != null && !reasons.length && target.overall > registeredOverall;
+        var needsUpdateP = registeredOverall != null && !reasons.length &&
+          (target.overall > registeredOverall ||
+           (target.overall === registeredOverall &&
+            (sliceCodePoints(targetName, PLAYER_NAME_MAX) !== st.id.player_name || nameChanged)));
+        var renameOnlyP = registeredOverall != null && !reasons.length && target.overall < registeredOverall && nameChanged;
         h += '<p class="ykr-big">登録する選手：<b>' + esc(target.name) + "</b>（" + esc(target.pos) + "・総合" + esc(target.overall) + "）" +
-          (needsUpdateP ? ' <span class="ykr-badge">要更新</span>' : "") +
+          (needsUpdateP ? ' <span class="ykr-badge">要更新</span>' : renameOnlyP ? ' <span class="ykr-badge">表示名要更新</span>' : "") +
           (registeredOverall != null
             ? '<br><span class="mu">登録済み：' + esc(st.id.player_name) + "（総合" + esc(registeredOverall) + "）" +
               (regName ? "／表示名：" + esc(regName) : "") + "。選手部門は1人1枚で、総合が一番高い選手だけが載ります。</span>"
@@ -1708,20 +2074,22 @@ window.YK_TEAM={
           h += '<p class="ykr-warn">選手名が' + PLAYER_NAME_MAX + "文字を超えるため、先頭" + PLAYER_NAME_MAX + "文字「" +
             esc(sliceCodePoints(targetName, PLAYER_NAME_MAX)) + "」で登録されます（無言では切り捨てません）。</p>";
         if (registeredOverall != null && !reasons.length && target.overall < registeredOverall)
-          h += '<p class="ykr-warn">この選手は登録済み（総合' + esc(registeredOverall) + "）より弱いため、登録しても選手は入れ替わりません。表示名の反映結果は登録後に表示します。</p>";
+          h += '<p class="ykr-warn">この選手は登録済み（総合' + esc(registeredOverall) + "）より弱いため、登録しても選手は入れ替わりません（日付も変わりません）。表示名だけは新しい名前に更新されます。</p>";
         else if (registeredOverall != null && !reasons.length && target.overall === registeredOverall)
-          h += '<p class="mu">総合は登録済みと同じため、選手は入れ替わりません。表示名の反映結果は登録後に表示します。</p>';
+          h += '<p class="mu">総合は登録済みと同じです。登録するとこの選手に置き換わります（同点でも入れ替わります。登録日は変わりません）。</p>';
         reasons.forEach(function (x) { h += '<p class="ykr-err">' + esc(x) + "</p>"; });
       } else {
         h += '<p class="mu">まだ選手カードがありません。人生を終えると選手部門に登録できます。</p>';
       }
-      var canPlayer = !busy && target && reasons.length === 0 && !(st.corrupted && !st.id);
+      var canPlayer = !busy && target && reasons.length === 0 && !nameErr && !(st.corrupted && !st.id);
       h += '<div class="ykr-row"><button class="ykr-btn" id="ykrRegPlayer"' + (canPlayer ? "" : " disabled") + ">" +
         (busy ? "処理中…" : "選手を登録・更新") + "</button>" +
         '<button class="ykr-btn sub" id="ykrReload">再読み込み</button>' +
         (st.id ? '<button class="ykr-btn danger" id="ykrDelPlayer"' + (busy ? " disabled" : "") + ">自分の選手登録を削除</button>" : "") +
         "</div>";
     }
+    if (st.id && !secretMismatch && !st.corrupted)
+      h += '<div class="ykr-row"><button class="ykr-btn sub" id="ykrReset">登録キーが一致しない場合は作り直す</button></div>';
     h += '<div id="ykrList">' + (listHtmlByTab[tab] || '<p class="mu">ランキングを読み込み中…</p>') + "</div>";
     h += '<div id="ykrModal"></div>';
     p.innerHTML = h;
@@ -1735,9 +2103,20 @@ window.YK_TEAM={
     if (!el) return;
     var n = codePointLen(cleanName(el.value));
     if (count) count.textContent = n + "/" + DISPLAY_NAME_MAX + "文字";
-    if (hint) hint.textContent = n > DISPLAY_NAME_MAX
-      ? "表示名は" + DISPLAY_NAME_MAX + "文字までです（絵文字も1文字として数えます）。超えた分は入力できません。"
-      : "";
+    var err = nameComposing ? "" : nameProblem(el.value, DISPLAY_NAME_MAX, "表示名");
+    if (hint) {
+      hint.textContent = err;
+      hint.className = err ? "ykr-err" : "mu";
+    }
+    /* 登録ボタンの可否も入力に追従させる（理由は上のヒントに表示） */
+    var reg = $("#ykrRegTeam") || $("#ykrRegPlayer");
+    if (reg && !busy) {
+      var st2 = identityState;
+      var baseOk = tab === "team"
+        ? (teamInfo() && teamProblems(teamInfo()).length === 0)
+        : (displayedPlayer && playerReasons(resolveTargetPlayer() || {}).length === 0);
+      reg.disabled = !(baseOk && !err && !(st2.corrupted && !st2.id));
+    }
   }
   function bindRankEvents(p) {
     p.querySelectorAll("[data-ykr-tab]").forEach(function (b) {
@@ -1750,21 +2129,16 @@ window.YK_TEAM={
     });
     var close = p.querySelector("[data-close-panel]");
     if (close) close.onclick = function () {
-      if (returnTo === "final") { goBack(); return; }
+      if (returnTo) { goBack(); return; }
       p.style.display = "none";
-      returnTo = null;
+      pendingPlayer = null; pendingNotice = "";
       loadGen++; /* 閉じた後に古い応答で描画しない */
       syncAllPanelBtns();
     };
     var back = $("#ykrBack");
     if (back) back.onclick = goBack;
     var reset = $("#ykrReset");
-    if (reset) reset.onclick = function () {
-      var r = resetIdentity();
-      renderRank();
-      if (r.ok) { setMsg("登録データを作り直しました。新しい登録として登録できます。"); loadRanking(); }
-      else setMsg("登録データを作り直しましたが、保存できませんでした。以前の破損データも残っているため、まだ登録できません。ブラウザの空き容量を確認して「保存を再試行」を押してください。", true);
-    };
+    if (reset) reset.onclick = function () { modalKind = "resetIdentity"; showModal(); };
     var retrySave = $("#ykrRetrySave");
     if (retrySave) retrySave.onclick = function () {
       var r = ensureIdentityForRegister();
@@ -1777,13 +2151,8 @@ window.YK_TEAM={
       nameEl.addEventListener("compositionstart", function () { nameComposing = true; });
       nameEl.addEventListener("compositionend", function () { nameComposing = false; nameEl.dispatchEvent(new Event("input")); });
       nameEl.oninput = function () {
+        /* 20文字超・使えない文字は無言で切らず、そのまま残して理由を表示する */
         nameDraft = nameEl.value;
-        if (!nameComposing && codePointLen(cleanName(nameDraft)) > DISPLAY_NAME_MAX) {
-          /* コードポイント基準で制限する（絵文字を割らない） */
-          var lead = nameDraft.match(/^\s*/)[0];
-          nameDraft = lead + sliceCodePoints(cleanName(nameDraft), DISPLAY_NAME_MAX);
-          nameEl.value = nameDraft;
-        }
         saveName(nameDraft);
         updateNameHint();
       };
@@ -1808,27 +2177,36 @@ window.YK_TEAM={
   }
   function validNameOrWarn() {
     captureNameDraft();
+    var err = nameProblem(nameDraft, DISPLAY_NAME_MAX, "表示名");
+    if (err) { setMsg(esc(err), true); updateNameHint(); return null; }
     var name = cleanName(nameDraft);
-    if (codePointLen(name) < 1 || codePointLen(name) > DISPLAY_NAME_MAX) {
-      setMsg("表示名を1〜" + DISPLAY_NAME_MAX + "文字で入力してください（絵文字も1文字として数えます）。", true);
-      return null;
-    }
     nameDraft = name;
     saveName(name);
     return name;
   }
   function nameReflectionNote(serverName, submittedName, kept) {
-    if (!serverName) return "表示名の反映結果はサーバー応答で確認できませんでした。";
-    if (serverName === submittedName) return "表示名「" + esc(serverName) + "」も反映されています。";
-    return "表示名は登録済みの「" + esc(serverName) + "」のままです（今回入力した「" + esc(submittedName) + "」は" +
-      (kept ? "反映されていません" : "反映されず、サーバー側の表示名に合わせました") + "）。";
+    if (!serverName) return "表示名の反映結果はサーバー応答で確認できませんでした。入力した表示名は保持しています。";
+    if (serverName === submittedName) return "表示名「" + esc(serverName) + "」は両部門に反映されています。";
+    return "この部門の表示名は登録済みの「" + esc(serverName) + "」のままです。今回入力した「" + esc(submittedName) +
+      "」は消さずに保持したので、もう一方の部門の登録・次回登録で反映できます。";
   }
-  function syncDisplayName(serverName) {
-    if (!serverName) return true;
-    nameDraft = serverName;
+  /* 登録成功時の表示名同期。サーバーが新名を返せば両部門へ、旧名のまま（旧SQLのkept等）なら
+     この部門だけ旧名として記録し、入力した新名はドラフトとして保持する。 */
+  function syncDisplayName(serverName, submittedName, forTab) {
+    nameDraft = submittedName; /* 改名を失わない（旧名が返ってもドラフト保持） */
     var el = $("#ykrName");
-    if (el) el.value = serverName;
-    return saveName(serverName);
+    if (el) el.value = nameDraft;
+    return saveName(nameDraft);
+  }
+  function displayNameUpdates(serverName, submittedName, forTab, sentId) {
+    var thisName = serverName || divisionName({ id: sentId }, forTab) || "";
+    var otherName = (serverName && serverName === submittedName)
+      ? submittedName
+      : otherDivisionName({ id: sentId }, forTab);
+    var u = { display_name: submittedName };
+    if (forTab === "team") { u.team_display_name = thisName; u.player_display_name = otherName; }
+    else { u.player_display_name = thisName; u.team_display_name = otherName; }
+    return u;
   }
 
   /* ---------- ランキング取得 ---------- */
@@ -1875,13 +2253,26 @@ window.YK_TEAM={
     var st = identityState;
     var hasIsMine = rows.some(function (r) { return r.is_mine != null; });
     var h = "";
+    var unit = forTab === "team" ? "チーム" : "人";
+    if (total === 0) {
+      if (basisLabel) h += '<p class="mu">' + esc(basisLabel) + "、まだ登録がないため最初の1位になれます。</p>";
+      return h + '<p class="mu">まだ登録がありません。最初の登録者になれます。</p>';
+    }
+    if (data.myRank != null) {
+      var inTop = rows.some(function (r) { return r.is_mine === true; });
+      h += '<p class="ykr-big">あなたの登録は現在 <b>' + esc(data.myRank) + "位</b>／" + esc(total) + unit + "中です" +
+        (inTop ? "。" : "（上位" + esc(rows.length) + "件の表には載っていません）。") + "</p>";
+    } else if (data.myRankPresent && st.id &&
+        (forTab === "team" ? st.id.team_power != null : st.id.player_overall != null)) {
+      h += '<p class="ykr-warn">サーバー側にあなたの' + (forTab === "team" ? "チーム" : "選手") +
+        '登録が見つかりませんでした（削除済み、または登録データが一致していない可能性があります）。</p>';
+    }
     if (data.estimate != null && basisLabel)
-      h += '<p class="mu">' + esc(basisLabel) + " " + esc(data.estimate) + "位相当（登録" + esc(total) + (forTab === "team" ? "チーム" : "人") + "中・同率は同順位）</p>";
+      h += '<p class="mu">' + esc(basisLabel) + " " + esc(data.estimate) + "位相当（現在の登録は" + esc(total) + unit + "・同率は同順位）</p>";
     else if (forTab === "team") {
       var ti = teamInfo();
       if (ti && !ti.canRegister) h += '<p class="mu">登録条件未達のため、順位の目安は表示しません（スタメン9/9で表示します）。</p>';
     }
-    if (!rows.length) return h + '<p class="mu">まだ登録がありません。最初の登録者になれます。</p>';
     h += '<p class="mu">' + (total > rows.length ? "上位" + esc(rows.length) + "件を表示（全" + esc(total) + "件）" : "全" + esc(total) + "件を表示") + "</p>";
     /* サーバー rank が無ければ同率同順位で計算する */
     var computedRanks = rows.map(function (r, i) {
@@ -1891,13 +2282,13 @@ window.YK_TEAM={
     function isMine(r) {
       if (hasIsMine) return r.is_mine === true;
       /* is_mine が無い旧応答では、表示名だけでは判定せず登録済み値とも一致した場合だけ強調する */
-      if (!st.id || r.display_name !== cleanName(nameDraft)) return false;
+      if (!st.id || r.display_name !== divisionName(st, forTab)) return false;
       if (forTab === "team") return st.id.team_power != null && r.score === st.id.team_power;
       return st.id.player_overall != null && r.score === st.id.player_overall &&
         r.player_name === st.id.player_name;
     }
     if (forTab === "team") {
-      h += '<table class="ykr-table"><colgroup><col style="width:38px"><col><col style="width:70px"><col style="width:76px"></colgroup>' +
+      h += '<table class="ykr-table"><colgroup><col style="width:34px"><col><col style="width:62px"><col style="width:68px"></colgroup>' +
         '<tr><th>順位</th><th>表示名</th><th class="r">チーム力</th><th class="r">日付</th></tr>';
       rows.forEach(function (r, idx) {
         h += '<tr' + (isMine(r) ? ' class="me"' : "") + "><td>" + esc(r.rank != null ? r.rank : computedRanks[idx]) +
@@ -1905,7 +2296,7 @@ window.YK_TEAM={
           '</td><td class="r">' + esc(r.score) + '</td><td class="r" title="' + esc(r.date) + '">' + esc(fmtDate(r.date)) + "</td></tr>";
       });
     } else {
-      h += '<table class="ykr-table"><colgroup><col style="width:36px"><col style="width:30%"><col><col style="width:46px"><col style="width:42px"><col style="width:72px"></colgroup>' +
+      h += '<table class="ykr-table"><colgroup><col style="width:32px"><col style="width:27%"><col><col style="width:40px"><col style="width:38px"><col style="width:64px"></colgroup>' +
         '<tr><th>順位</th><th>表示名</th><th>選手名</th><th>守備</th><th class="r">総合</th><th class="r">日付</th></tr>';
       rows.forEach(function (r, idx) {
         h += '<tr' + (isMine(r) ? ' class="me"' : "") + "><td>" + esc(r.rank != null ? r.rank : computedRanks[idx]) +
@@ -1969,16 +2360,16 @@ window.YK_TEAM={
         loadRanking();
         return;
       }
-      var committed = commitIdentity(sentId, {
-        team_power: result.team_power,
-        display_name: result.display_name || sentId.display_name || ""
-      });
-      var nameSaved = syncDisplayName(result.display_name);
+      secretMismatch = false;
+      var committed = commitIdentity(sentId, Object.assign(
+        { team_power: result.team_power },
+        displayNameUpdates(result.display_name, name, "team", sentId)));
+      var nameSaved = syncDisplayName(result.display_name, name, "team");
       renderRank();
       var msg;
       if (result.kept) {
-        msg = "今のチーム力（" + esc(submitted.power) + "）は登録済みより強くないため、登録済みのチーム力「" + esc(result.team_power) +
-          "」がそのまま残っています。現在 <b>" + esc(result.rank) + "位</b>／" + esc(result.total) + "チーム中です。" +
+        msg = "今のチーム力（" + esc(submitted.power) + "）は登録済みより弱いため、登録済みのチーム力「" + esc(result.team_power) +
+          "」がそのまま残っています（日付も変わりません）。現在 <b>" + esc(result.rank) + "位</b>／" + esc(result.total) + "チーム中です。" +
           nameReflectionNote(result.display_name, name, true);
       } else {
         msg = "登録しました。チーム力" + esc(result.team_power) + "で現在 <b>" + esc(result.rank) + "位</b>／" + esc(result.total) + "チーム中です。" +
@@ -1993,6 +2384,7 @@ window.YK_TEAM={
       loadRanking();
     }).catch(function (e) {
       busy = false;
+      if (isSecretMismatch(e)) secretMismatch = true;
       renderRank();
       setMsg(esc(friendlyError(e, "register")), true);
     });
@@ -2045,20 +2437,19 @@ window.YK_TEAM={
         loadRanking();
         return;
       }
-      var committed = commitIdentity(sentId, {
-        player_overall: result.overall,
-        player_name: sliceCodePoints(result.player_name, PLAYER_NAME_MAX),
-        display_name: result.display_name || sentId.display_name || ""
-      });
-      var nameSaved = syncDisplayName(result.display_name);
-      if (result.kept) pendingPlayer = null; /* 弱い選手を登録対象に残さない */
-      else if (pendingPlayer && pendingPlayer.id === target.id) pendingPlayer = null;
+      secretMismatch = false;
+      var committed = commitIdentity(sentId, Object.assign(
+        { player_overall: result.overall,
+          player_name: sliceCodePoints(result.player_name, PLAYER_NAME_MAX) },
+        displayNameUpdates(result.display_name, name, "player", sentId)));
+      var nameSaved = syncDisplayName(result.display_name, name, "player");
+      pendingPlayer = null; /* 登録完了後は選択選手を残さない（kept含む） */
       pendingNotice = "";
       renderRank();
       var msg;
       if (result.kept) {
         msg = "選手部門は1人1枚で、総合が一番高い選手だけが載ります。登録済みの「" + esc(result.player_name) + "（総合" + esc(result.overall) +
-          "）」がそのまま残っています。現在 <b>" + esc(result.rank) + "位</b>／" + esc(result.total) + "人中です。" +
+          "）」がそのまま残っています（日付も変わりません）。現在 <b>" + esc(result.rank) + "位</b>／" + esc(result.total) + "人中です。" +
           nameReflectionNote(result.display_name, name, true);
       } else {
         msg = "登録しました。「" + esc(result.player_name) + "（総合" + esc(result.overall) + "）」で現在 <b>" + esc(result.rank) +
@@ -2074,6 +2465,7 @@ window.YK_TEAM={
       loadRanking();
     }).catch(function (e) {
       busy = false;
+      if (isSecretMismatch(e)) secretMismatch = true;
       renderRank();
       setMsg(esc(friendlyError(e, "register")), true);
     });
@@ -2083,6 +2475,32 @@ window.YK_TEAM={
   function showModal() {
     var wrap = $("#ykrModal");
     if (!wrap || !modalKind) return;
+    if (modalKind === "resetIdentity") {
+      wrap.innerHTML = '<div class="ykr-modalWrap"><div class="ykr-modal" role="dialog" aria-modal="true" aria-label="登録データ作り直しの確認">' +
+        "<p><b>ランキングの登録データを作り直しますか？</b></p>" +
+        "<p>新しい登録キーで登録できるようになります。ただし、古い登録はサーバーに残ったままになり、この端末からは更新・削除できなくなります（新しい登録と古い登録が両方載ることがあります）。<br>" +
+        "ゲームのセーブデータや選手カード、マイチーム編成は消えません。</p>" +
+        '<div class="ykr-row"><button class="ykr-btn sub" id="ykrModalCancel">やめる</button>' +
+        '<button class="ykr-btn danger" id="ykrModalOk"' + (busy ? " disabled" : "") + ">作り直す</button></div></div></div>";
+      var c2 = $("#ykrModalCancel"), o2 = $("#ykrModalOk");
+      if (c2) c2.onclick = closeModal;
+      if (o2) o2.onclick = function () {
+        closeModal();
+        var r = resetIdentity();
+        if (r.ok) {
+          secretMismatch = false;
+          listHtmlByTab = { team: "", player: "" };
+          renderRank();
+          setMsg("登録データを作り直しました。新しい登録として登録できます（古い登録はサーバーに残っています）。");
+          loadRanking();
+        } else {
+          renderRank();
+          setMsg("登録データを作り直しましたが、保存できませんでした。ブラウザの空き容量を確認して「保存を再試行」を押してください。", true);
+        }
+      };
+      if (c2) c2.focus();
+      return;
+    }
     var st = refreshIdentity();
     var isTeam = modalKind === "deleteTeam";
     var detail = isTeam
@@ -2128,7 +2546,9 @@ window.YK_TEAM={
         loadRanking();
         return;
       }
-      var updates = isTeam ? { team_power: null } : { player_overall: null, player_name: "" };
+      secretMismatch = false;
+      var updates = isTeam ? { team_power: null, team_display_name: "" }
+        : { player_overall: null, player_name: "", player_display_name: "" };
       var committed = commitIdentity(sentId, updates);
       renderRank();
       var msg = result.deleted
@@ -2142,6 +2562,7 @@ window.YK_TEAM={
       loadRanking();
     }).catch(function (e) {
       busy = false;
+      if (isSecretMismatch(e)) secretMismatch = true;
       renderRank();
       setMsg(esc(friendlyError(e, "delete")), true);
     });
@@ -2158,10 +2579,16 @@ window.YK_TEAM={
       panelHome.parent.insertBefore(p, panelHome.next);
     else panelHome.parent.appendChild(p);
   }
-  function openRank(whichTab, player, origin) {
+  function openRank(whichTab, player, origin, keepPendingNotice) {
     if (whichTab) tab = whichTab;
-    if (player) pendingPlayer = player;
+    if (player) { pendingPlayer = player; pendingNotice = ""; }
+    else {
+      /* 明示的に選手を選んで開いた場合以外、前の選択選手を持ち越さない */
+      pendingPlayer = null;
+      if (!keepPendingNotice) pendingNotice = "";
+    }
     if (origin !== undefined) returnTo = origin;
+    modalKind = null;
     var p = $("#rankPanel"); if (!p) return;
     rememberPanelHome(p);
     if (returnTo === "final") {
@@ -2192,6 +2619,7 @@ window.YK_TEAM={
     if (p) p.style.display = "none";
     loadGen++;
     returnTo = null;
+    pendingPlayer = null; pendingNotice = ""; modalKind = null;
     restorePanelHome();
     if (dest === "album" || dest === "cards") {
       var panel = $("#" + (dest === "album" ? "albumPanel" : "cardsPanel"));
@@ -2222,10 +2650,13 @@ window.YK_TEAM={
     rb.disabled = false;
     rb.onclick = function () {
       var p = $("#rankPanel");
-      if (p && p.style.display === "block" && returnTo !== "final") {
+      if (p && p.style.display === "block") {
+        /* 戻り先がある場合は×と同じく元に戻る（迂回で状態を壊さない） */
+        if (returnTo) { goBack(); return; }
         p.style.display = "none";
-        returnTo = null;
+        pendingPlayer = null; pendingNotice = ""; modalKind = null;
         loadGen++;
+        restorePanelHome();
         syncAllPanelBtns();
         return;
       }
@@ -2249,11 +2680,23 @@ window.YK_TEAM={
     if (!player) {
       pendingPlayer = null;
       pendingNotice = "選択した選手カードが見つかりませんでした（削除された可能性があります）。登録対象を確認してください。";
-      openRank("player", null, origin);
+      openRank("player", null, origin, true);
       return;
     }
-    pendingNotice = "";
     openRank("player", player, origin);
+  });
+  /* 他パネルのボタンでランキングが閉じられた場合も状態を残さない */
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest
+      ? e.target.closest("#albumBtn,#cardsBtn,#teamBtn") : null;
+    if (!b) return;
+    var p = $("#rankPanel");
+    if (p && p.style.display !== "block" && (returnTo || pendingPlayer || modalKind)) {
+      returnTo = null; pendingPlayer = null; pendingNotice = ""; modalKind = null;
+      loadGen++;
+      restorePanelHome();
+      syncAllPanelBtns();
+    }
   });
   /* 編成が変わったら、開いているランキング表示を追従させる */
   document.addEventListener("yk-team-change", function () {
@@ -2266,27 +2709,41 @@ window.YK_TEAM={
       if (g) g.onclick = function () { openRank("team", null, "team"); };
     }
     var p = $("#rankPanel");
-    if (p && p.style.display === "block" && tab === "team" && !busy) {
+    if (p && p.style.display === "block" && !busy && !modalKind) {
+      /* カード削除で選択選手が消えた場合もここで対象から外れる */
       renderRank();
       if (teamReloadTimer) clearTimeout(teamReloadTimer);
       teamReloadTimer = setTimeout(loadRanking, 300);
     }
   });
   /* 他タブの変更・保存状態の復帰をリロードなしで反映する */
-  function reevaluate(openOnly) {
+  function reevaluate(openOnly, force) {
     var before = identitySignature();
-    refreshIdentity();
+    var beforeName = nameDraft;
+    var st = refreshIdentity();
     var p = $("#rankPanel");
     var open = p && p.style.display === "block";
-    if (!open) return;
-    if (modalKind) return;
+    if (!open) { pendingPlayer = null; pendingNotice = ""; return; }
+    if (modalKind || busy) return;
+    var identityChanged = before !== identitySignature();
     var nameEl = $("#ykrName");
-    if (!nameEl || document.activeElement !== nameEl) nameDraft = loadName();
-    if (!openOnly || before !== identitySignature()) renderRank();
+    if (!nameEl || document.activeElement !== nameEl) {
+      /* 他タブの改名・登録をハイライトと表示名の両方に同期する */
+      nameDraft = (identityChanged && st.id && st.id.display_name) ? st.id.display_name : loadName();
+    }
+    if (identityChanged) {
+      secretMismatch = false;
+      listHtmlByTab = { team: "", player: "" }; /* 古いidentityのハイライトを残さない */
+    }
+    if (force || identityChanged || nameDraft !== beforeName || !openOnly) {
+      renderRank();
+      if (identityChanged || force) loadRanking();
+    }
   }
   window.addEventListener("storage", function (e) {
-    if (e && e.key && e.key !== RANK_KEY && e.key !== NAME_KEY) return;
-    reevaluate(false);
+    if (e && e.key && e.key !== RANK_KEY && e.key !== NAME_KEY &&
+        e.key !== "yk_final_cards" && e.key !== "yk_team_v1") return;
+    reevaluate(false, !!(e && (e.key === "yk_final_cards" || e.key === "yk_team_v1")));
   });
   window.addEventListener("focus", function () { reevaluate(true); });
   window.addEventListener("pageshow", function () { reevaluate(true); });
