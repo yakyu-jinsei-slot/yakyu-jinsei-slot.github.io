@@ -7,8 +7,8 @@
    ・install/裏側更新の取得は HTTP キャッシュを経由しない（古い index を取り込まない）。
    ・activate で消すのは自ゲームの旧キャッシュ（yjs-pwa- 接頭辞）だけ。
      他ゲームのキャッシュには触らない。
-   ※ ゲームを更新したら CACHE_NAME のバージョンを上げること（例: yjs-pwa-v2）。 */
-var CACHE_NAME = "yjs-pwa-v1";
+   ※ ゲームを更新したら CACHE_NAME のバージョンを上げること（例: yjs-pwa-v3）。 */
+var CACHE_NAME = "yjs-pwa-v3";
 var CORE_ASSETS = [
   "./index.html",
   "./og-image.png",
