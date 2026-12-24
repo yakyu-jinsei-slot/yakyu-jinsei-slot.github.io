@@ -11,7 +11,7 @@
      （版数の文字列はこのファイル内で CACHE_NAME の行にだけ書く。
        コメント等に同じ文字列を書くと、単純置換でコメント側だけ書き換わり
        CACHE_NAME が上がらない事故になるため） */
-var CACHE_NAME = "yjs-pwa-v25";
+var CACHE_NAME = "yjs-pwa-v26";
 var CORE_ASSETS = [
   "./index.html",
   "./og-image.png",
