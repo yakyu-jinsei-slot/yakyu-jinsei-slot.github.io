@@ -11,7 +11,7 @@
      （版数の文字列はこのファイル内で CACHE_NAME の行にだけ書く。
        コメント等に同じ文字列を書くと、単純置換でコメント側だけ書き換わり
        CACHE_NAME が上がらない事故になるため） */
-var CACHE_NAME = "yjs-pwa-v26";
+var CACHE_NAME = "yjs-pwa-v27";
 var CORE_ASSETS = [
   "./index.html",
   "./og-image.png",
@@ -90,7 +90,8 @@ self.addEventListener("activate", function (event) {
 function canonicalKey(url) {
   var scopePath = new URL(self.registration.scope).pathname;
   var path = url.pathname;
-  if (path === scopePath || path === "/" || /\/index\.html$/.test(path)) {
+  /* 本体はスコープ直下の index.html だけ。未知パス配下の index.html は素通し（404を隠さない） */
+  if (path === scopePath || path === scopePath + "index.html") {
     return indexKey();
   }
   for (var i = 0; i < KNOWN_PATHS.length; i++) {
