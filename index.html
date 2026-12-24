@@ -3037,10 +3037,6 @@ document.addEventListener('click',e=>{
   }
 
   /* ---------- 登録 ---------- */
-  function finishBusy() {
-    busy = false;
-    renderRank();
-  }
   function registerTeam() {
     if (busy) return;
     var name = validNameOrWarn(); if (!name) return;
