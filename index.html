@@ -407,7 +407,8 @@ body.matchMode #mh .mhSub{white-space:normal;overflow:visible;text-overflow:clip
 /* v17 fixes 2: mh wrap/mute avoidance, name input, small text, save warn, modal inert, small/landscape match fit */
 #mh .mhSub,#mh .chs{margin-right:0}
 #mh .mhSub{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
-#mh .mhName{white-space:normal;overflow:visible;text-overflow:clip}
+/* ver.38: 順位常時表示で情報バーの高さが増えないよう、名前側は省略で吸収する */
+#mh .mhName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #nm{min-height:44px;font-size:16px;box-sizing:border-box}
 #selHint{font-size:11px;line-height:1.35}
 .fieldCaption{font-size:11.5px}
@@ -671,7 +672,7 @@ body.cardOpen .saveWarn,body.cardOpen .saveOk,body.cardOpen #yjsUpdateBanner{vis
 </style></head><body><div id="app"><div id="mh"></div>
 <section id="s0" class="scr on"><div class="mu" style="margin-top:8px">同い年の高校球児 41,000人</div><h1>野球人生スロット</h1>
 <div class="box"><label class="mu" for="nm">名前</label><input id="nm" placeholder="空欄ならランダムな名前" maxlength="10"><div class="positionIntro">ポジションを選ぶ（総合・最高能力はプロ開始後はプロ能力）</div><div class="positionBoard" id="positionBoard" aria-label="野球の守備位置選択"><button class="positionSlot" data-pos="左翼手" type="button" aria-label="左翼手を選択（次の人生のポジション）"><span class="positionSlotLabel">左翼手</span><small>新しい選手を始める</small></button><button class="positionSlot" data-pos="中堅手" type="button" aria-label="中堅手を選択（次の人生のポジション）"><span class="positionSlotLabel">中堅手</span><small>新しい選手を始める</small></button><button class="positionSlot" data-pos="右翼手" type="button" aria-label="右翼手を選択（次の人生のポジション）"><span class="positionSlotLabel">右翼手</span><small>新しい選手を始める</small></button><button class="positionSlot" data-pos="三塁手" type="button" aria-label="三塁手を選択（次の人生のポジション）"><span class="positionSlotLabel">三塁手</span><small>新しい選手を始める</small></button><button class="positionSlot" data-pos="遊撃手" type="button" aria-label="遊撃手を選択（次の人生のポジション）"><span class="positionSlotLabel">遊撃手</span><small>新しい選手を始める</small></button><button class="positionSlot" data-pos="二塁手" type="button" aria-label="二塁手を選択（次の人生のポジション）"><span class="positionSlotLabel">二塁手</span><small>新しい選手を始める</small></button><button class="positionSlot" data-pos="一塁手" type="button" aria-label="一塁手を選択（次の人生のポジション）"><span class="positionSlotLabel">一塁手</span><small>新しい選手を始める</small></button><button class="positionSlot" data-pos="投手" type="button" aria-label="投手を選択（次の人生のポジション）"><span class="positionSlotLabel">投手</span><small>新しい選手を始める</small></button><button class="positionSlot" data-pos="捕手" type="button" aria-label="捕手を選択（次の人生のポジション）"><span class="positionSlotLabel">捕手</span><small>新しい選手を始める</small></button></div><div class="fieldCaption" id="fieldCaption">選択中：中堅手</div></div><select id="pos" style="display:none"></select>
-<button class="big" id="cont" style="display:none;background:linear-gradient(#8fd1ff,#3aa0ff);box-shadow:0 5px 0 #1b64a8;color:#06203a"></button><button class="big" id="go">はじめる</button><button class="big" id="selBtn" style="background:linear-gradient(#ffd24a,#ffb71a);box-shadow:0 5px 0 #a86e00;color:#3a2400">セレクションで遊ぶ</button><div class="mu" id="selHint" style="text-align:center">投手9球・5枚／野手5打席・3出塁で合格。本編セーブに影響なし</div><div id="cardBtnRow"><button class="big" id="albumBtn" aria-expanded="false" aria-controls="albumPanel" style="background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">選手アルバム</button><button class="big" id="cardsBtn" aria-expanded="false" aria-controls="cardsPanel" style="display:none;background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">プロ入り選手</button></div><div id="albumPanel" class="box" role="region" aria-label="選手アルバム" style="display:none;text-align:left"></div><div id="cardsPanel" class="box" role="region" aria-label="プロ入り選手" style="display:none;text-align:left"></div><div id="teamBtnRow"><button class="big" id="teamBtn" aria-expanded="false" aria-controls="teamPanel" style="background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">マイチーム編成</button><button class="big" id="rankBtn" aria-expanded="false" aria-controls="rankPanel" disabled style="background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">全国ランキング</button></div><div class="mu" id="rankUnavailable">全国ランキングはこの版では利用できません（ランキング機能が有効な版で登録・閲覧できます）。</div><div id="teamPanel" class="box" role="region" aria-label="マイチーム編成" style="display:none;text-align:left"></div><div id="rankPanel" class="box" role="region" aria-label="全国ランキング" style="display:none;text-align:left"></div><details><summary>確率について</summary>この作品はフィクションです。高校球児の人数や順位は雰囲気を出すための目安です。プロ入りできるのは約250人に1人程度で、高校卒業時の指名圏は同学年41,000人中124位以内（総合85以上が目安）です。大学・社会人リーグでは成長は緩やかになります。独立リーグは社会人リーグの2倍（入団3年目まで。4年目以降は1.5倍）の速さで成長しますが、結果が求められる世界です。総合40未満では独立リーグのトライアウトで契約に至らず社会人リーグへ回り、入団後も総合48未満の年はシーズン終了後に契約更新の判定があり、更新されない確率は（48−総合）×2.5%（上限45%）です。社会人リーグにこの契約更新の判定はありませんが、社会人・独立とも3年目以降は年数による引退判定があります。リーグでの実績をもとに、大学リーグは4年目終了時、社会人・独立リーグは毎年のドラフト指名でプロ入りを目指します。社会人・独立リーグの年次判定は、その年の成長の後にドラフト指名と年数による引退判定（シーズンを前に引退を決める判定）があり、判定を通過するとイベントとリーグ戦へ進みます。リーグのイベントは同じものが別の年に再び出ることがあります。高校卒業時に指名されなければ大学セレクションを受け、落ちても社会人・独立リーグへ進めます。ただし総合40未満では、高校卒業時に次の舞台へ進めず野球人生が終わることがあります。また大学ドラフト指名漏れ後の「まだ諦めない」判定で道が残らなかった場合や、社会人・独立リーグで契約更新・年数による引退判定に当たった場合も、そこで野球人生は終わります。ごくまれに、小学1年から高校3年までの年1回の成長判定でのみ、1回あたり41,000分の1の確率で覚醒イベントが起こります（12回の成長判定を通した人生全体では約3,400人に1人程度です。大学・社会人・独立リーグの成長では覚醒抽選はありません）。覚醒してもプロ入りが確定するわけではありません。ごくまれに、生まれ持った特殊な投法・打法（サブマリン、幻影投法、背面投法、神主打法、コンニャク打法、ガニマタ打法、円月打法、威圧感など全20種）を持つことがあり、初期能力に影響します（投法は投手開始時のみ、打法は野手開始時のみ抽選されます）。特殊投法は全9種で合計0.18%（背面投法は0.010%で、球の出所が見えにくい分、空振りを取りやすくなりますが球速と制球は下がります）。特殊打法は全11種で合計0.27%（コンニャク打法0.020%はコンタクトが良くなり、ガニマタ打法0.030%は長打が出やすく、円月打法0.008%はホームランが出やすい代わりに空振りも増えます）。試合中の補正があるのは、サブマリン・剛腕投法・変則セット・幻影投法・背面投法・神主打法・すくい上げ打法・流し打ちの極み・威圧感・コンニャク打法・ガニマタ打法・円月打法の12種です。神主打法・コンニャク打法のコンタクト補正と円月打法の空振り補正は自動打席のみで、スイング操作するキー打席ではタイミング判定を優先するため効きません。すくい上げ打法・ガニマタ打法・流し打ちの極みと、円月打法のホームラン補正はキー打席でも効きます。威圧感は相手投手がストライクゾーンを避けるようになる補正なので、キー打席でも効きます（ボールが増えます）。既存の打法4種（幻の打法・「一本足・極」・天秤打法・振り子打法）は試合中補正はありません（一本足・極はプロキャリアのシーズン評価に+2の補正があります）。既存の投法4種（幻惑投法・二段モーション・竜巻投法・マサカリ投法）は投球判定そのものへの試合中補正はなく、初期能力（球速・制球・変化球・メンタルへの増減）と持ち球の習得しやすさ（球種ごとの習得の重み）に影響します（習得した持ち球の構成を通じて、試合で投げる球種の頻度には間接的に影響します）。通常の投法（スリークォーター・サイドスロー・アンダースロー）は初期能力への影響はなく、持ち球の習得の重みだけが変わります（オーバースローは重みも標準です）。<br>総合は、5つの能力の平均ではありません。ポジションごとに重要な能力を重く見た、選手としての評価値です。たとえば捕手は守備、一塁手はパワー、遊撃手は守備と走力、投手は球速と制球が大きく効きます。また、どの能力でも極端に低いものがあると、その分だけ総合が少し下がります（ポジションで重要でない能力の穴でも、大きすぎれば響きます）。投手は持ち球の構成（決め球の有無など）も少し加味されます。全国ランキングに登録済みの総合・チーム力は、再登録した値が登録済みの値より高い場合に更新されます。弱い値で再登録した場合は既存の記録が保持され、表示名のみ更新されます。同値で再登録した場合は選手・編成と表示名は更新されますが、登録日は変わりません。タイトル画面のポジション盤の総合と一番高い能力は、そのポジションの最新カードのもので、プロ開始後の選手はプロ能力で表示されます。<br>スイング時のストライクゾーンの白枠は、小学校ではずっと表示され、中学校では投球の後半で消え、高校以降（大学セレクション・リーグ含む）は投球中消えます。構える段階と判定後は表示されます。<br>ベンチ入りの野手は、終盤（小学校5回・中学校6回・高校以降7回以降）の各打席の開始時点で得点圏にランナーがいる場合に代打起用の判定があり、総合がスタメン基準に近いほど呼ばれやすくなります（3塁ランナーがいる場合・最終回以降（延長戦を含む）ではさらに上がります）。チャンスが来なければ出番のない試合もあります。起用されたらその打順に入って試合終了まで残ります。ベンチ入りの投手は、抑えは終盤以降（延長戦を含む）の僅差（3点差以内）で登板し、登板後は点差が開いても試合終了まで投げます。中継ぎは決められた回以降、敗戦処理は終盤に3点差以上ついた場面で登板し、どちらも登板後は試合終了まで投げます。登板の判定は各打者の開始時点でも行われ、イニング途中で条件を満たせばその打者から登板します。ただしリリーフには球数の交代目安（スタミナに応じて12〜20球）があり、目安に達すると次の打者から交代します。いずれも試合展開により出番のない試合があります。<br>高校3年の出来事（交際1年の記念日を含む）は、高校2年の春季大会の後に起こります。告白を受けて恋人ができると、交際1年の記念日（リーグ時代でも起こります）、卒業と進路の相談、進学・入団時の遠距離の始まりといった節目イベントが、条件を満たした年に必ず起こります（同じ年に複数重なった場合は続けて起こり、節目の年は別れのイベントより優先されます）。練習や野球を優先する選択を続けると、卒業時の別れ判定やリーグ時代の別れのイベントが出やすくなります。交際3年以上で22歳以上になると、リーグ時代に結婚の選択が提示されます（断っても最大2回まで再び提示され、3回断るとその後は提示されません）。結婚すると表示が「妻」になり、別れのイベントは出ず、代わりに妻の支えのイベントが時々起こります。プロ入り後に条件を満たした場合も、物語の中で結婚することがあります（リーグ時代に結婚を3回断った場合を除きます）。<br>最終カードの称号（二つ名）は、順位や進路だけでなく、覚醒・完全試合・魔球・能力の尖り・持ち球のスタイル・ライバルとの対決・交際・ベンチからの活躍など、その人生の内容でも決まります。従来の順位・進路称号にも珍しさの目安があり、条件を満たした二つ名の中でその目安を上回る一番珍しいものがある場合だけ、それに置き換わります。該当がない場合や上回らない場合は従来の称号のままです。</details><button type="button" id="verInfo" aria-haspopup="dialog" aria-controls="histSheet" aria-label="アップデート履歴を開く">ver.37</button><p style="margin:0 auto;text-align:center;font-size:11px;opacity:.75">アクセス解析（GoatCounter・Cookieなし）を使用しています</p></section>
+<button class="big" id="cont" style="display:none;background:linear-gradient(#8fd1ff,#3aa0ff);box-shadow:0 5px 0 #1b64a8;color:#06203a"></button><button class="big" id="go">はじめる</button><button class="big" id="selBtn" style="background:linear-gradient(#ffd24a,#ffb71a);box-shadow:0 5px 0 #a86e00;color:#3a2400">セレクションで遊ぶ</button><div class="mu" id="selHint" style="text-align:center">投手9球・5枚／野手5打席・3出塁で合格。本編セーブに影響なし</div><div id="cardBtnRow"><button class="big" id="albumBtn" aria-expanded="false" aria-controls="albumPanel" style="background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">選手アルバム</button><button class="big" id="cardsBtn" aria-expanded="false" aria-controls="cardsPanel" style="display:none;background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">プロ入り選手</button></div><div id="albumPanel" class="box" role="region" aria-label="選手アルバム" style="display:none;text-align:left"></div><div id="cardsPanel" class="box" role="region" aria-label="プロ入り選手" style="display:none;text-align:left"></div><div id="teamBtnRow"><button class="big" id="teamBtn" aria-expanded="false" aria-controls="teamPanel" style="background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">マイチーム編成</button><button class="big" id="rankBtn" aria-expanded="false" aria-controls="rankPanel" disabled style="background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">全国ランキング</button></div><div class="mu" id="rankUnavailable">全国ランキングはこの版では利用できません（ランキング機能が有効な版で登録・閲覧できます）。</div><div id="teamPanel" class="box" role="region" aria-label="マイチーム編成" style="display:none;text-align:left"></div><div id="rankPanel" class="box" role="region" aria-label="全国ランキング" style="display:none;text-align:left"></div><details><summary>確率について</summary>この作品はフィクションです。高校球児の人数や順位は雰囲気を出すための目安です。プロ入りできるのは約250人に1人程度で、高校卒業時の指名圏は同学年41,000人中124位以内（総合85以上が目安）です。情報バーの順位は現在の総合からの推定で、最終順位は進路・実績で変わります。大学・社会人リーグでは成長は緩やかになります。独立リーグは社会人リーグの2倍（入団3年目まで。4年目以降は1.5倍）の速さで成長しますが、結果が求められる世界です。総合40未満では独立リーグのトライアウトで契約に至らず社会人リーグへ回り、入団後も総合48未満の年はシーズン終了後に契約更新の判定があり、更新されない確率は（48−総合）×2.5%（上限45%）です。社会人リーグにこの契約更新の判定はありませんが、社会人・独立とも3年目以降は年数による引退判定があります。リーグでの実績をもとに、大学リーグは4年目終了時、社会人・独立リーグは毎年のドラフト指名でプロ入りを目指します。社会人・独立リーグの年次判定は、その年の成長の後にドラフト指名と年数による引退判定（シーズンを前に引退を決める判定）があり、判定を通過するとイベントとリーグ戦へ進みます。リーグのイベントは同じものが別の年に再び出ることがあります。高校卒業時に指名されなければ大学セレクションを受け、落ちても社会人・独立リーグへ進めます。ただし総合40未満では、高校卒業時に次の舞台へ進めず野球人生が終わることがあります。また大学ドラフト指名漏れ後の「まだ諦めない」判定で道が残らなかった場合や、社会人・独立リーグで契約更新・年数による引退判定に当たった場合も、そこで野球人生は終わります。ごくまれに、小学1年から高校3年までの年1回の成長判定でのみ、1回あたり41,000分の1の確率で覚醒イベントが起こります（12回の成長判定を通した人生全体では約3,400人に1人程度です。大学・社会人・独立リーグの成長では覚醒抽選はありません）。覚醒してもプロ入りが確定するわけではありません。ごくまれに、生まれ持った特殊な投法・打法（サブマリン、幻影投法、背面投法、神主打法、コンニャク打法、ガニマタ打法、円月打法、威圧感など全20種）を持つことがあり、初期能力に影響します（投法は投手開始時のみ、打法は野手開始時のみ抽選されます）。特殊投法は全9種で合計0.18%（背面投法は0.010%で、球の出所が見えにくい分、空振りを取りやすくなりますが球速と制球は下がります）。特殊打法は全11種で合計0.27%（コンニャク打法0.020%はコンタクトが良くなり、ガニマタ打法0.030%は長打が出やすく、円月打法0.008%はホームランが出やすい代わりに空振りも増えます）。試合中の補正があるのは、サブマリン・剛腕投法・変則セット・幻影投法・背面投法・神主打法・すくい上げ打法・流し打ちの極み・威圧感・コンニャク打法・ガニマタ打法・円月打法の12種です。神主打法・コンニャク打法のコンタクト補正と円月打法の空振り補正は自動打席のみで、スイング操作するキー打席ではタイミング判定を優先するため効きません。すくい上げ打法・ガニマタ打法・流し打ちの極みと、円月打法のホームラン補正はキー打席でも効きます。威圧感は相手投手がストライクゾーンを避けるようになる補正なので、キー打席でも効きます（ボールが増えます）。既存の打法4種（幻の打法・「一本足・極」・天秤打法・振り子打法）は試合中補正はありません（一本足・極はプロキャリアのシーズン評価に+2の補正があります）。既存の投法4種（幻惑投法・二段モーション・竜巻投法・マサカリ投法）は投球判定そのものへの試合中補正はなく、初期能力（球速・制球・変化球・メンタルへの増減）と持ち球の習得しやすさ（球種ごとの習得の重み）に影響します（習得した持ち球の構成を通じて、試合で投げる球種の頻度には間接的に影響します）。通常の投法（スリークォーター・サイドスロー・アンダースロー）は初期能力への影響はなく、持ち球の習得の重みだけが変わります（オーバースローは重みも標準です）。<br>総合は、5つの能力の平均ではありません。ポジションごとに重要な能力を重く見た、選手としての評価値です。たとえば捕手は守備、一塁手はパワー、遊撃手は守備と走力、投手は球速と制球が大きく効きます。また、どの能力でも極端に低いものがあると、その分だけ総合が少し下がります（ポジションで重要でない能力の穴でも、大きすぎれば響きます）。投手は持ち球の構成（決め球の有無など）も少し加味されます。全国ランキングに登録済みの総合・チーム力は、再登録した値が登録済みの値より高い場合に更新されます。弱い値で再登録した場合は既存の記録が保持され、表示名のみ更新されます。同値で再登録した場合は選手・編成と表示名は更新されますが、登録日は変わりません。タイトル画面のポジション盤の総合と一番高い能力は、そのポジションの最新カードのもので、プロ開始後の選手はプロ能力で表示されます。<br>スイング時のストライクゾーンの白枠は、小学校ではずっと表示され、中学校では投球の後半で消え、高校以降（大学セレクション・リーグ含む）は投球中消えます。構える段階と判定後は表示されます。<br>ベンチ入りの野手は、終盤（小学校5回・中学校6回・高校以降7回以降）の各打席の開始時点で得点圏にランナーがいる場合に代打起用の判定があり、総合がスタメン基準に近いほど呼ばれやすくなります（3塁ランナーがいる場合・最終回以降（延長戦を含む）ではさらに上がります）。チャンスが来なければ出番のない試合もあります。起用されたらその打順に入って試合終了まで残ります。ベンチ入りの投手は、抑えは終盤以降（延長戦を含む）の僅差（3点差以内）で登板し、登板後は点差が開いても試合終了まで投げます。中継ぎは決められた回以降、敗戦処理は終盤に3点差以上ついた場面で登板し、どちらも登板後は試合終了まで投げます。登板の判定は各打者の開始時点でも行われ、イニング途中で条件を満たせばその打者から登板します。ただしリリーフには球数の交代目安（スタミナに応じて12〜20球）があり、目安に達すると次の打者から交代します。いずれも試合展開により出番のない試合があります。<br>高校3年の出来事（交際1年の記念日を含む）は、高校2年の春季大会の後に起こります。告白を受けて恋人ができると、交際1年の記念日（リーグ時代でも起こります）、卒業と進路の相談、進学・入団時の遠距離の始まりといった節目イベントが、条件を満たした年に必ず起こります（同じ年に複数重なった場合は続けて起こり、節目の年は別れのイベントより優先されます）。練習や野球を優先する選択を続けると、卒業時の別れ判定やリーグ時代の別れのイベントが出やすくなります。交際3年以上で22歳以上になると、リーグ時代に結婚の選択が提示されます（断っても最大2回まで再び提示され、3回断るとその後は提示されません）。結婚すると表示が「妻」になり、別れのイベントは出ず、代わりに妻の支えのイベントが時々起こります。プロ入り後に条件を満たした場合も、物語の中で結婚することがあります（リーグ時代に結婚を3回断った場合を除きます）。<br>最終カードの称号（二つ名）は、順位や進路だけでなく、覚醒・完全試合・魔球・能力の尖り・持ち球のスタイル・ライバルとの対決・交際・ベンチからの活躍など、その人生の内容でも決まります。従来の順位・進路称号にも珍しさの目安があり、条件を満たした二つ名の中でその目安を上回る一番珍しいものがある場合だけ、それに置き換わります。該当がない場合や上回らない場合は従来の称号のままです。</details><button type="button" id="verInfo" aria-haspopup="dialog" aria-controls="histSheet" aria-label="アップデート履歴を開く">ver.38</button><p style="margin:0 auto;text-align:center;font-size:11px;opacity:.75">アクセス解析（GoatCounter・Cookieなし）を使用しています</p></section>
 <section id="s1" class="scr"><div class="mu" id="lf"></div><div class="yr" id="yr"></div><div class="mu" id="stor" style="min-height:40px"></div>
 <div class="row" style="align-items:center"><div style="font-size:14px">総合</div><div style="font-size:30px;font-weight:900;min-width:60px" id="pw">0</div><div class="bar" style="flex:1"><i id="pb"></i></div></div>
 <div class="reels" style="display:none" aria-hidden="true"><div class="rl">?</div><div class="rl">?</div><div class="rl">?</div></div><div class="growthPanel" id="growthPanel" aria-live="polite"><div class="growthTitle">今年の成長</div><div class="growthHint">「タップして1年を回す」を押すと、今年の能力成長が決まります。</div></div><div class="gain" id="gn" style="display:none"></div><div class="dots" id="dots"></div><div class="box" id="sts" style="padding:10px"></div>
@@ -686,7 +687,7 @@ body.cardOpen .saveWarn,body.cardOpen .saveOk,body.cardOpen #yjsUpdateBanner{vis
 <section id="s5" class="scr"><div class="mu" id="soHead" style="text-align:center">最後の夏を終えた選手へ</div><h2 style="text-align:center;margin:8px 0">大学セレクション</h2><div class="box" style="text-align:center"><div id="soMsg" aria-live="polite">選手に合わせたセレクションに挑戦しよう。</div><div class="soScore"><b id="soHit">0</b> <span id="soUnit">/ 9 枚</span><small id="soGrade">　9球勝負</small></div><div id="soPitch" aria-live="polite"></div><div class="strikeBoard" id="strikeBoard"><span id="strikeCursor" aria-hidden="true">⚾</span></div><button class="big" id="soThrow">投球開始</button><button class="big" id="selHome" style="display:none;background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">タイトルに戻る</button></div><div class="mu" id="soHelp" style="text-align:center">セレクションの課題に挑戦しよう。</div></section>
 <section id="s6" class="scr"><div class="mu" style="text-align:center">高校卒業後の進路</div><h2 style="text-align:center;margin:8px 0">リーグを選ぶ</h2><div id="leagueBody"></div></section>
 <section id="s7" class="scr"><div class="mu" id="leagueHead" style="text-align:center"></div><div class="yr" id="leagueYear"></div><div class="mu" id="leagueStory" style="min-height:40px"></div><div class="growthPanel" id="leagueGrowthPanel" aria-live="polite"><div class="growthTitle">今年の成長</div><div class="growthHint">「成長を決める」を押すと、今年の能力成長が決まります。</div></div><div class="gain" id="leagueGain" style="display:none"></div><div class="box" id="leagueStatus"></div><button class="big" id="leagueSpin">成長を決める</button></section><section id="s8" class="scr"><div class="mu" style="text-align:center">プロキャリア</div><div class="yr" id="proYear"></div><div class="mu" id="proStory" style="min-height:40px"></div><div class="box" id="proStatus"></div><div class="box" id="proStats"></div><button class="big" id="proAdvance">次のシーズンへ進む</button><button class="big" id="proBack" style="background:#1b2550;color:var(--tx);box-shadow:0 5px 0 #0a1030">プロ入り選手一覧へ戻る</button></section>
-</div><button id="mute" aria-label="音の切り替え" aria-pressed="false"></button><div id="flash"></div><div id="histSheet" role="dialog" aria-modal="true" aria-labelledby="histTitle"><div class="box" id="histBox"><div id="histHead"><b id="histTitle">アップデート履歴</b><button type="button" id="histClose">閉じる</button></div><div id="histList" tabindex="0" aria-label="アップデート履歴の一覧"><div class="histRow"><span class="histVer">ver.37</span><span>試合中のカウント表示を読み上げでも分かるようにし、結合文字を含む選手名がランキング登録名と食い違わないよう直しました</span></div><div class="histRow"><span class="histVer">ver.36</span><span>プロ編投手タイトルと称号「怪物」「緩急の魔術師」が届く条件にし、春夏連覇の表示、最終大会前の出来事の学年表示、満塁四球の失点計上、選手名の空白・不可視文字、ランキング表示名、タイトル保存件数、アニメーション表示の不具合を修正しました</span></div><div class="histRow"><span class="histVer">ver.35</span><span>試合記録（併殺打の打点・犠牲フライの打数・完全試合・防御率表示・延長上限・投手交代表示）、恋愛イベントの順序と記念日、プロ編の成績・タイトル表示、ランキング登録まわりの不具合を修正しました</span></div><div class="histRow"><span class="histVer">ver.34</span><span>投手交代の前後で残った走者が得点したとき、失点・防御率の計上を走者を出した投手に合わせました。代打の成績は代打の打席だけを数えるようにし、四球は代打の打数に入れないようにしました</span></div><div class="histRow"><span class="histVer">ver.33</span><span>選手詳細やランキングの確認画面を開いている間に、更新のお知らせが背後に出て背景がスクロールする不具合を修正しました</span></div><div class="histRow"><span class="histVer">ver.32</span><span>ステータスパネルの球速の小さな増減表示が2行に折り返さないよう直しました</span></div><div class="histRow"><span class="histVer">ver.31</span><span>ステータスパネルの球速の小さな増減表示を成長結果とそろえました</span></div><div class="histRow"><span class="histVer">ver.30</span><span>プロ画面の球速表示と成長結果の小さな増減表示、別タブが止まっている時のランキング操作まわりの不具合を修正しました</span></div><div class="histRow"><span class="histVer">ver.29</span><span>成長結果の数値表示、恋愛イベントの能力増分表示、球速表示の丸め、ランキング通信中の操作と他タブとの競合、音声復帰、公開版のキャッシュ範囲の不具合を修正しました</span></div><div class="histRow"><span class="histVer">ver.28</span><span>覚醒の効果表示と、成長した能力・球速の増分表示を実際の増え方に合わせました</span></div><div class="histRow"><span class="histVer">ver.27</span><span>音声中断時の効果音、球速表示と上限、イベントの能力増減表示、ランキング登録まわりの不具合を修正しました</span></div><div class="histRow"><span class="histVer">ver.26</span><span>電話の着信などで音が止まった後も、効果音が再び鳴るようにしました</span></div><div class="histRow"><span class="histVer">ver.25</span><span>アクセス解析（GoatCounter）を追加しました（Cookieなし・画面にカウンタは表示されません）</span></div><div class="histRow"><span class="histVer">ver.24</span><span>人生の記録を最終カードに保存し、選手アルバム・選手詳細で見返せるようにした。高校3年のイベントは春季大会の後に起こるよう順序を自然にし、最後の夏の結果も記録に残るようにした</span></div><div class="histRow"><span class="histVer">ver.23</span><span>ポジション盤の文字を自動縮小で読みやすくし（極端に長い名前・二つ名は省略され、選手詳細で全文を確認できます）、カードが入った枠をタップすると選手詳細を開けるようにした。学生時代の背番号をポジション番号にした。恋人との進展イベントと結婚を追加。二塁打の打球がファール地域に止まる表示など不具合修正も実施。恋人の節目・結婚イベントが条件成立時に必ず起こるよう不具合修正も実施。別タブで続きから押しても元のタブの保存が止まらないよう修正し、その他不具合修正も実施。</span></div><div class="histRow"><span class="histVer">ver.22</span><span>タイトル画面のポジション盤で、同学年順位の代わりに総合と一番高い能力を表示するように変更。不具合修正も実施</span></div><div class="histRow"><span class="histVer">ver.21</span><span>特殊投法「背面投法」と特殊打法「コンニャク打法」「ガニマタ打法」「円月打法」を追加（特殊投法の合計0.18%・特殊打法の合計0.27%はそのまま）。不具合修正も実施</span></div><div class="histRow"><span class="histVer">ver.20</span><span>バージョン表示とアップデート履歴を追加（タイトル画面下のバージョンをタップで開けます）</span></div><div class="histRow"><span class="histVer">ver.19</span><span>大学ドラフト指名漏れ後に社会人・独立リーグで進めなくなる不具合を修正</span></div><div class="histRow"><span class="histVer">ver.18</span><span>総合値の計算式を変更し、球場デザインを昼の甲子園風に変更。不具合修正も多数</span></div><div class="histRow"><span class="histVer">ver.17</span><span>試合中の選手情報バー表示、画面全体タップでスイング、ドラフト結果の確認表示、ベンチ入りメッセージの整合</span></div><div class="histRow"><span class="histVer">ver.16</span><span>表現の自然化、打順1〜9の細分化、代打チャンス起用、独立リーグの契約更新判定と成長速度アップ（社会人の2倍）、特別な投打法8種追加</span></div><div class="histRow"><span class="histVer">ver.15</span><span>スイング白枠の学年段階制、二つ名29種追加、試合中のポジション表示を復活</span></div><div class="histRow"><span class="histVer">ver.14</span><span>投球中に黄色い表示がボールを隠す問題を修正</span></div><div class="histRow"><span class="histVer">ver.13</span><span>タイトルの「大学セレクションで遊ぶ」を「セレクションで遊ぶ」に変更</span></div><div class="histRow"><span class="histVer">ver.12</span><span>総合値をポジション別の評価値に変更、持ち球のタイプ（空振り型など）を追加</span></div><div class="histRow"><span class="histVer">ver.11</span><span>ストラックアウトのボールの動きを持ち球の球種ごとの軌道に変更</span></div><div class="histRow"><span class="histVer">ver.10</span><span>リーグで成長を決める操作が進まなくなる不具合を修正</span></div><div class="histRow"><span class="histVer">ver.9</span><span>プロ入り率を約250人に1人に調整、不具合修正</span></div><div class="histRow"><span class="histVer">ver.8</span><span>マイチーム・全国ランキングまわりの不具合修正</span></div><div class="histRow"><span class="histVer">ver.7</span><span>マイチーム編成と全国ランキング（チーム力・選手の2部門）を追加</span></div><div class="histRow"><span class="histVer">ver.6</span><span>選手アルバム追加、保存カード上限撤廃、プロ入り選手だけの一覧表示、不具合修正</span></div><div class="histRow"><span class="histVer">ver.5</span><span>名前を空欄にするとランダムな名前が付くように</span></div><div class="histRow"><span class="histVer">ver.4</span><span>野手の全打席を自分の能力で判定・計上、不具合修正</span></div><div class="histRow"><span class="histVer">ver.3</span><span>試合画面とストラックアウト画面をスマホ画面内に収まるレイアウトに（ver.2の変更も含めて公開）</span></div><div class="histRow"><span class="histVer">ver.2</span><span>ストラックアウトのボールが盤面の外にも逸れるように、画面レイアウト調整（ver.3に含めて公開）</span></div><div class="histRow"><span class="histVer">ver.1</span><span>公開開始。タイトルからセレクションで遊べる、大学ドラフト指名漏れ後の「まだ諦めない」追加</span></div></div></div></div><div id="cardSheet" role="dialog" aria-modal="true" aria-labelledby="cardTitle"><div class="box" id="cardBox"><div id="cardHead"><b id="cardTitle">選手詳細</b><button type="button" id="cardClose">閉じる</button></div><div id="cardBody" tabindex="0" aria-label="選手詳細の内容"></div></div></div><div id="mdl" role="dialog" aria-modal="true" aria-labelledby="mdlm"><div class="box"><p id="mdlm"></p><div class="row"><button class="tg" id="mdn">キャンセル</button><button class="tg on" id="mdy">はい</button></div></div></div>
+</div><button id="mute" aria-label="音の切り替え" aria-pressed="false"></button><div id="flash"></div><div id="histSheet" role="dialog" aria-modal="true" aria-labelledby="histTitle"><div class="box" id="histBox"><div id="histHead"><b id="histTitle">アップデート履歴</b><button type="button" id="histClose">閉じる</button></div><div id="histList" tabindex="0" aria-label="アップデート履歴の一覧"><div class="histRow"><span class="histVer">ver.38</span><span>情報バーに同学年順位を常時表示するようにし、全国ランキングは上位100件までスライドで見られるようにしました。ランキング表の日付と守備が途中で切れる問題も直しました</span></div><div class="histRow"><span class="histVer">ver.37</span><span>試合中のカウント表示を読み上げでも分かるようにし、結合文字を含む選手名がランキング登録名と食い違わないよう直しました</span></div><div class="histRow"><span class="histVer">ver.36</span><span>プロ編投手タイトルと称号「怪物」「緩急の魔術師」が届く条件にし、春夏連覇の表示、最終大会前の出来事の学年表示、満塁四球の失点計上、選手名の空白・不可視文字、ランキング表示名、タイトル保存件数、アニメーション表示の不具合を修正しました</span></div><div class="histRow"><span class="histVer">ver.35</span><span>試合記録（併殺打の打点・犠牲フライの打数・完全試合・防御率表示・延長上限・投手交代表示）、恋愛イベントの順序と記念日、プロ編の成績・タイトル表示、ランキング登録まわりの不具合を修正しました</span></div><div class="histRow"><span class="histVer">ver.34</span><span>投手交代の前後で残った走者が得点したとき、失点・防御率の計上を走者を出した投手に合わせました。代打の成績は代打の打席だけを数えるようにし、四球は代打の打数に入れないようにしました</span></div><div class="histRow"><span class="histVer">ver.33</span><span>選手詳細やランキングの確認画面を開いている間に、更新のお知らせが背後に出て背景がスクロールする不具合を修正しました</span></div><div class="histRow"><span class="histVer">ver.32</span><span>ステータスパネルの球速の小さな増減表示が2行に折り返さないよう直しました</span></div><div class="histRow"><span class="histVer">ver.31</span><span>ステータスパネルの球速の小さな増減表示を成長結果とそろえました</span></div><div class="histRow"><span class="histVer">ver.30</span><span>プロ画面の球速表示と成長結果の小さな増減表示、別タブが止まっている時のランキング操作まわりの不具合を修正しました</span></div><div class="histRow"><span class="histVer">ver.29</span><span>成長結果の数値表示、恋愛イベントの能力増分表示、球速表示の丸め、ランキング通信中の操作と他タブとの競合、音声復帰、公開版のキャッシュ範囲の不具合を修正しました</span></div><div class="histRow"><span class="histVer">ver.28</span><span>覚醒の効果表示と、成長した能力・球速の増分表示を実際の増え方に合わせました</span></div><div class="histRow"><span class="histVer">ver.27</span><span>音声中断時の効果音、球速表示と上限、イベントの能力増減表示、ランキング登録まわりの不具合を修正しました</span></div><div class="histRow"><span class="histVer">ver.26</span><span>電話の着信などで音が止まった後も、効果音が再び鳴るようにしました</span></div><div class="histRow"><span class="histVer">ver.25</span><span>アクセス解析（GoatCounter）を追加しました（Cookieなし・画面にカウンタは表示されません）</span></div><div class="histRow"><span class="histVer">ver.24</span><span>人生の記録を最終カードに保存し、選手アルバム・選手詳細で見返せるようにした。高校3年のイベントは春季大会の後に起こるよう順序を自然にし、最後の夏の結果も記録に残るようにした</span></div><div class="histRow"><span class="histVer">ver.23</span><span>ポジション盤の文字を自動縮小で読みやすくし（極端に長い名前・二つ名は省略され、選手詳細で全文を確認できます）、カードが入った枠をタップすると選手詳細を開けるようにした。学生時代の背番号をポジション番号にした。恋人との進展イベントと結婚を追加。二塁打の打球がファール地域に止まる表示など不具合修正も実施。恋人の節目・結婚イベントが条件成立時に必ず起こるよう不具合修正も実施。別タブで続きから押しても元のタブの保存が止まらないよう修正し、その他不具合修正も実施。</span></div><div class="histRow"><span class="histVer">ver.22</span><span>タイトル画面のポジション盤で、同学年順位の代わりに総合と一番高い能力を表示するように変更。不具合修正も実施</span></div><div class="histRow"><span class="histVer">ver.21</span><span>特殊投法「背面投法」と特殊打法「コンニャク打法」「ガニマタ打法」「円月打法」を追加（特殊投法の合計0.18%・特殊打法の合計0.27%はそのまま）。不具合修正も実施</span></div><div class="histRow"><span class="histVer">ver.20</span><span>バージョン表示とアップデート履歴を追加（タイトル画面下のバージョンをタップで開けます）</span></div><div class="histRow"><span class="histVer">ver.19</span><span>大学ドラフト指名漏れ後に社会人・独立リーグで進めなくなる不具合を修正</span></div><div class="histRow"><span class="histVer">ver.18</span><span>総合値の計算式を変更し、球場デザインを昼の甲子園風に変更。不具合修正も多数</span></div><div class="histRow"><span class="histVer">ver.17</span><span>試合中の選手情報バー表示、画面全体タップでスイング、ドラフト結果の確認表示、ベンチ入りメッセージの整合</span></div><div class="histRow"><span class="histVer">ver.16</span><span>表現の自然化、打順1〜9の細分化、代打チャンス起用、独立リーグの契約更新判定と成長速度アップ（社会人の2倍）、特別な投打法8種追加</span></div><div class="histRow"><span class="histVer">ver.15</span><span>スイング白枠の学年段階制、二つ名29種追加、試合中のポジション表示を復活</span></div><div class="histRow"><span class="histVer">ver.14</span><span>投球中に黄色い表示がボールを隠す問題を修正</span></div><div class="histRow"><span class="histVer">ver.13</span><span>タイトルの「大学セレクションで遊ぶ」を「セレクションで遊ぶ」に変更</span></div><div class="histRow"><span class="histVer">ver.12</span><span>総合値をポジション別の評価値に変更、持ち球のタイプ（空振り型など）を追加</span></div><div class="histRow"><span class="histVer">ver.11</span><span>ストラックアウトのボールの動きを持ち球の球種ごとの軌道に変更</span></div><div class="histRow"><span class="histVer">ver.10</span><span>リーグで成長を決める操作が進まなくなる不具合を修正</span></div><div class="histRow"><span class="histVer">ver.9</span><span>プロ入り率を約250人に1人に調整、不具合修正</span></div><div class="histRow"><span class="histVer">ver.8</span><span>マイチーム・全国ランキングまわりの不具合修正</span></div><div class="histRow"><span class="histVer">ver.7</span><span>マイチーム編成と全国ランキング（チーム力・選手の2部門）を追加</span></div><div class="histRow"><span class="histVer">ver.6</span><span>選手アルバム追加、保存カード上限撤廃、プロ入り選手だけの一覧表示、不具合修正</span></div><div class="histRow"><span class="histVer">ver.5</span><span>名前を空欄にするとランダムな名前が付くように</span></div><div class="histRow"><span class="histVer">ver.4</span><span>野手の全打席を自分の能力で判定・計上、不具合修正</span></div><div class="histRow"><span class="histVer">ver.3</span><span>試合画面とストラックアウト画面をスマホ画面内に収まるレイアウトに（ver.2の変更も含めて公開）</span></div><div class="histRow"><span class="histVer">ver.2</span><span>ストラックアウトのボールが盤面の外にも逸れるように、画面レイアウト調整（ver.3に含めて公開）</span></div><div class="histRow"><span class="histVer">ver.1</span><span>公開開始。タイトルからセレクションで遊べる、大学ドラフト指名漏れ後の「まだ諦めない」追加</span></div></div></div></div><div id="cardSheet" role="dialog" aria-modal="true" aria-labelledby="cardTitle"><div class="box" id="cardBox"><div id="cardHead"><b id="cardTitle">選手詳細</b><button type="button" id="cardClose">閉じる</button></div><div id="cardBody" tabindex="0" aria-label="選手詳細の内容"></div></div></div><div id="mdl" role="dialog" aria-modal="true" aria-labelledby="mdlm"><div class="box"><p id="mdlm"></p><div class="row"><button class="tg" id="mdn">キャンセル</button><button class="tg on" id="mdy">はい</button></div></div></div>
 <script>
 const $=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 let SP=1,K=1,AC,MUTE=false;try{MUTE=localStorage.getItem('yk_mute')=='1'}catch(e){}
@@ -1027,12 +1028,31 @@ $('#fkb').innerHTML=o.map((v,i)=>`<button class="fk" data-i="${i}"><b>${v.t}</b>
 document.querySelectorAll('#fkb .fk').forEach(b=>b.onclick=()=>{const v=o[b.dataset.i];tone(700,.15);
 if(v.f==2){const pass=Math.random()<pr/100;pf.chosen=2;pf.pass=pass;sv('forkResult',w);tone(pass?880:220,.3);fork(w,true);return}
 fin(!!v.f,ok&&v.f?sn+'からスカウト→入学':ok?sn+'のスカウトを断り'+ln+'へ':ln+'へ進学')})}
+/* 情報バーの同学年順位（ver.38）: 学生は現在の総合からの推定（rankOf）、
+   セレクション結果〜進路選択まではボーナス込み、リーグ未確定は現在の総合からの推定、
+   結果画面で確定した後は確定順位、プロはカードの確定順位。
+   小学時代と総合23以下の41,000位張り付き期間はリーグ時代も含めて表示しない。
+   年次判定・シーズン終了の結果を見る前は、確定順位を先行表示せず推定のままにする。 */
+function rankLabel(r){if(r==null||r==='')return'';r=Number(r);if(!Number.isFinite(r))return'';r=cl(Math.round(r),1,41000);const t=r>=10000?`同学年上位${Math.min(100,Math.max(.1,r/410)).toFixed(1)}%`:`同学年${r.toLocaleString()}位`;return ` <span style="color:${r<=124?'#ffd24a':'var(--mu)'};font-size:11px;white-space:nowrap">${t}</span>`}
+function displayRank(){
+if(selOnly||!g||!g.sts)return null;
+if((!g.league&&g.i<6)||g.pw<=23)return null;
+const estimate=()=>!g.league&&g.universitySelection!=null?Math.max(1,rankOf(g.pw)-(g.type=='投手'?g.universitySelection*90:g.universitySelection*55)):rankOf(g.pw);
+if(g.pendingAnnual||g.pendingLeagueSeasonEnd)return estimate();
+if(g.pendingLeagueMatchResult&&g.pendingLeagueMatchResult.released)return estimate();
+if(g.league=='大学リーグ'&&g.leagueDraft&&g.uniDraftPro==null)return estimate();
+if(g.leagueRetired)return Math.max(Number.isFinite(rank)?rank:0,leagueRetireRank());
+if(g.uniDraftPro!=null&&g.league=='大学リーグ'&&Number.isFinite(g.uniDraftRank))return g.uniDraftRank;
+if(g.leagueDraft&&Number.isFinite(g.leagueDraftRank)){let r=g.leagueDraftRank;if(g.leagueDraftEligible)r=Math.min(r,124);else if(!g.uniDraftPro)r=Math.max(r,125);return r}
+if(!g.league&&g.pendingStrikeResult&&Number.isFinite(g.pendingStrikeResult.rankAfter))return g.pendingStrikeResult.rankAfter;
+if(!g.league&&g.pendingFielderResult&&Number.isFinite(g.pendingFielderResult.rankAfter))return g.pendingFielderResult.rankAfter;
+return estimate()}
 function updMh(){const el=$('#mh');const on=['s1','s2','s3','s5','s6','s7','s8'].some(id=>$('#'+id).classList.contains('on'));if(!on){el.className='';return}
-if($('#s8').classList.contains('on')){if(!proState){el.className='';return}const c=proState,info=cardAbilityInfo(c),ab=info.abilities||{},names=info.expect||(c.type=='投手'?PIT:BAT);const h=`<div class="mhTop"><span class="mhName">${esc(c.name)}（${esc(c.pos||c.type)}）　<span style="color:var(--mu)">${proYearLabel(c)}</span></span><span>総合 <b style="color:#ffd24a;font-size:17px">${info.overallValid?info.overall:'—'}</b> <span style="color:var(--mu);font-size:11px">${esc(info.abilityLabel)}</span></span></div><div class="mhSub">${esc(c.draft||'プロ入り')}／${esc(c.pitchForm||c.battingForm||'通常フォーム')}${c.partner?'／'+(c.married?'妻：':'交際相手：')+esc(c.partner):''}</div><div class="chs">`+names.map(n=>{const raw=Number(ab[n]),v=Number.isFinite(raw)?Math.round(raw):null,q=v==null?'':gr(v);return `<span class="ch">${n} <b style="color:${q=='S'||q=='A'?'#ffd24a':q=='B'||q=='C'?'#8ac4ff':'#8a96c8'}">${v==null?'—':n=='球速'?cardKmh(c,raw)+'km/h':v}</b></span>`}).join('')+'</div>';if(el.dataset.h!=h){el.innerHTML=h;el.dataset.h=h}el.className='on';return}
+if($('#s8').classList.contains('on')){if(!proState){el.className='';return}const c=proState,info=cardAbilityInfo(c),ab=info.abilities||{},names=info.expect||(c.type=='投手'?PIT:BAT);const h=`<div class="mhTop"><span class="mhName">${esc(c.name)}（${esc(c.pos||c.type)}）　<span style="color:var(--mu)">${proYearLabel(c)}</span></span><span>総合 <b style="color:#ffd24a;font-size:17px">${info.overallValid?info.overall:'—'}</b>${rankLabel(c.rank)} <span style="color:var(--mu);font-size:11px">${esc(info.abilityLabel)}</span></span></div><div class="mhSub">${esc(c.draft||'プロ入り')}／${esc(c.pitchForm||c.battingForm||'通常フォーム')}${c.partner?'／'+(c.married?'妻：':'交際相手：')+esc(c.partner):''}</div><div class="chs">`+names.map(n=>{const raw=Number(ab[n]),v=Number.isFinite(raw)?Math.round(raw):null,q=v==null?'':gr(v);return `<span class="ch">${n} <b style="color:${q=='S'||q=='A'?'#ffd24a':q=='B'||q=='C'?'#8ac4ff':'#8a96c8'}">${v==null?'—':n=='球速'?cardKmh(c,raw)+'km/h':v}</b></span>`}).join('')+'</div>';if(el.dataset.h!=h){el.innerHTML=h;el.dataset.h=h}el.className='on';return}
 if(!g||!g.sts){el.className='';return}
 const lb=$('#s8').classList.contains('on')?(proState?proYearLabel(proState):'プロキャリア'):$('#s3').classList.contains('on')?((M?M.lbl:'高校最後の夏')+' ／ '+(g.stat||'')):$('#s7').classList.contains('on')?`${g.league||'リーグ'} ${g.leagueYear||1}年目`:YN[Math.min(g.i,11)];
 	const partnerLine=g.partner?`${g.married?'妻':'交際相手'}：${esc(g.partner)}／`:'';
-	const h=`<div class="mhTop"><span class="mhName">${esc(g.name)}（${esc(g.pos)}）　<span style="color:var(--mu)">${esc(lb)}</span></span><span>総合 <b style="color:#ffd24a;font-size:17px">${tot()}</b></span></div><div class="mhSub"><b style="color:#ffd24a">${esc(styleLabel())}</b>／${partnerLine}持ち球：${esc(g.type=='投手'?myPitchList().join('・'):'なし')}</div><div class="chs">`+g.names.map((n,i)=>{const v=Math.round(g.sts[i]),q=gr(v);return `<span class="ch">${n} <b style="color:${q=='S'||q=='A'?'#ffd24a':q=='B'||q=='C'?'#8ac4ff':'#8a96c8'}">${n=='球速'?kmh(g.sts[i])+'km/h':v}</b></span>`}).join('')+'</div>';
+	const h=`<div class="mhTop"><span class="mhName">${esc(g.name)}（${esc(g.pos)}）　<span style="color:var(--mu)">${esc(lb)}</span></span><span>総合 <b style="color:#ffd24a;font-size:17px">${tot()}</b>${rankLabel(displayRank())}</span></div><div class="mhSub"><b style="color:#ffd24a">${esc(styleLabel())}</b>／${partnerLine}持ち球：${esc(g.type=='投手'?myPitchList().join('・'):'なし')}</div><div class="chs">`+g.names.map((n,i)=>{const v=Math.round(g.sts[i]),q=gr(v);return `<span class="ch">${n} <b style="color:${q=='S'||q=='A'?'#ffd24a':q=='B'||q=='C'?'#8ac4ff':'#8a96c8'}">${n=='球速'?kmh(g.sts[i])+'km/h':v}</b></span>`}).join('')+'</div>';
 if(el.dataset.h!=h){el.innerHTML=h;el.dataset.h=h}el.className='on'}
 setInterval(updMh,300);
 function renderLittleScout(){show('s2');g.show=false;$('#fkh').innerHTML=`${YN[g.i]} ／ 総合 ${tot()}<div style="margin-top:8px">${stsHtml()}</div>`;$('#fkt').textContent='リトルリーグからスカウトが来た';
@@ -2076,8 +2096,33 @@ document.addEventListener('click',e=>{
 .ykr-btn.danger{background:rgba(255,120,120,.18);color:#ffb3b3;font-weight:700}
 .ykr-btn:disabled{opacity:.5;cursor:default}
 .ykr-table{width:100%;max-width:100%;box-sizing:border-box;border-collapse:collapse;margin-top:8px;font-size:13px;table-layout:fixed}
-@media (max-width:400px){.ykr-table{font-size:12px}.ykr-table th,.ykr-table td{padding:5px 2px}}
 .ykr-table th,.ykr-table td{padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.14);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 表ヘッダはパネル内スライド中も panelHead（実高61px）の下に固定する */
+.ykr-table thead th{position:sticky;top:61px;z-index:2;background:var(--cd)}
+/* 日付列は「2026/12/28」全文が入る幅（〜400px:74px／401px〜:80px）。
+   選手部門は表示名27%→25%と総合38→34pxで捻出し、選手名列は現状維持 */
+.ykr-table col.ykr-cRank{width:34px}.ykr-table col.ykr-cRankP{width:32px}
+.ykr-table col.ykr-cName{width:25%}.ykr-table col.ykr-cPower{width:62px}
+.ykr-table col.ykr-cPos{width:40px}.ykr-table col.ykr-cOverall{width:34px}
+.ykr-table col.ykr-cDate{width:74px}
+/* 守備3文字（遊撃手など）はこの列だけ小さくして全文表示する */
+.ykr-table td.ykr-pos{font-size:10.5px}
+@media (max-width:400px){.ykr-table{font-size:12px}.ykr-table th,.ykr-table td{padding:5px 2px}}
+@media (min-width:401px){.ykr-table col.ykr-cDate{width:80px}}
+/* 登録コントロールは一覧の下に折りたたみ、一覧を開いてすぐ見えるようにする */
+.ykr-reg{margin-top:10px;border-top:1px solid rgba(255,255,255,.14);padding-top:2px}
+.ykr-reg summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--gd);list-style:none}
+.ykr-reg summary::-webkit-details-marker{display:none}
+.ykr-reg summary::after{content:"▸";margin-left:auto;color:var(--mu)}
+.ykr-reg[open] summary::after{content:"▾"}
+/* パネルのpaddingは画面サイズで変わる .box 側の指定に左右されないよう固定する
+   （下部固定バーの負の余白と合わせるため） */
+#s0 #rankPanel,#s4 #rankPanel{padding:0 8px 5px}
+/* 一覧が100件でも登録部へすぐ届くよう、登録・更新バーはパネル下部に固定する */
+.ykr-regBar{position:sticky;bottom:-5px;z-index:4;margin:10px -8px -5px;padding:0 8px;background:var(--cd);border-top:1px solid rgba(255,255,255,.14)}
+.ykr-regBar button{width:100%;min-height:44px;display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--gd);font-weight:700;font-size:14px;cursor:pointer;text-align:left;padding:0}
+.ykr-regBar button::after{content:"▸";margin-left:auto;color:var(--mu)}
+.ykr-regBar button[aria-expanded="true"]::after{content:"▾"}
 .ykr-table td.r,.ykr-table th.r{text-align:right;font-variant-numeric:tabular-nums}
 .ykr-table tr.me td{background:rgba(255,210,74,.16);font-weight:700}
 .ykr-err{color:#ff9c9c}
@@ -2582,11 +2627,12 @@ document.addEventListener('click',e=>{
     var rawRows = Array.isArray(data.top20) ? data.top20
       : Array.isArray(data.rows) ? data.rows
       : Array.isArray(data.items) ? data.items : null;
-    if (!rawRows || rawRows.length > 20) return null;
+    if (!rawRows || rawRows.length > 100) return null;
     var total = firstNum(data, ["total", "count"]);
     if (total == null || !isInt(total) || total < 0) return null;
     if (rawRows.length > total) return null;
-    if (rawRows.length !== Math.min(total, 20)) return null;
+    /* 新SQLは上位100件、旧SQLは上位20件。どちらも受け付け、SQL実行前でも壊れない */
+    if (rawRows.length !== Math.min(total, 100) && rawRows.length !== Math.min(total, 20)) return null;
     var maxScore = forTab === "team" ? POWER_MAX : OVERALL_MAX;
     var rows = [], mineCount = 0;
     for (var i = 0; i < rawRows.length; i++) {
@@ -2648,7 +2694,7 @@ document.addEventListener('click',e=>{
     }
     var isMinePresent = rows.filter(function (x) { return x.is_mine != null; }).length;
     if (myRankPresent && mineCount === 1 && myRank == null) return null;
-    if (myRankPresent && myRank != null && total <= 20 &&
+    if (myRankPresent && myRank != null && total <= rows.length &&
         isMinePresent === rows.length && mineCount === 0) return null;
     if (myRank != null && mineCount === 1) {
       var mineRow = rows.filter(function (x) { return x.is_mine === true; })[0];
@@ -2676,6 +2722,9 @@ document.addEventListener('click',e=>{
   var returnTo = null;      /* final | album | cards | team | null */
   var loadGen = 0;          /* 取得競合対策: 世代が古い応答は破棄 */
   var listHtmlByTab = { team: "", player: "" };
+  var regOpen = false;        /* 登録コントロールの折りたたみ開閉（再描画で保持） */
+  var regManualClosed = false; /* 手動で閉じたら、再描画・タブ切替でも自動で開き直さない（パネルを開き直すまで） */
+  var regScrollPending = false; /* 登録目的で開いた時、一覧取得後に登録部までスクロールする */
   var displayedTeam = null;   /* 画面に出したチーム値（送信直前に照合） */
   var displayedPlayer = null; /* 画面に出した登録対象選手（送信直前に照合） */
   var modalKind = null;       /* deleteTeam | deletePlayer | resetIdentity */
@@ -2761,8 +2810,45 @@ document.addEventListener('click',e=>{
   }
   function setMsg(html, isErr) {
     notice = html ? { html: html, isErr: !!isErr } : null;
+    var html2 = notice ? '<p class="' + (notice.isErr ? "ykr-err" : "") + '">' + notice.html + "</p>" : "";
     var m = $("#ykrMsg");
-    if (m) m.innerHTML = notice ? '<p class="' + (notice.isErr ? "ykr-err" : "") + '">' + notice.html + "</p>" : "";
+    if (m) m.innerHTML = html2;
+    /* 登録部にいる間も完了・エラー通知が見えるよう、登録部内にも同じ通知を出す
+       （読み上げは上部の aria-live 側だけに任せる） */
+    var mr = $("#ykrMsgReg");
+    if (mr) mr.innerHTML = html2;
+    /* 登録部を開いて操作中に完了・エラーが出たら、登録部内の通知が見える位置へ寄せる
+       （一覧を見ているだけの時はスクロールを動かさない） */
+    if (html && html !== "登録中…" && mr) {
+      var reg = $("#ykrReg"), panel = $("#rankPanel");
+      if (reg && reg.open && panel && panel.style.display === "block") {
+        var pr = panel.getBoundingClientRect(), rr = reg.getBoundingClientRect(), mr2 = mr.getBoundingClientRect();
+        var head = panel.querySelector(".panelHead");
+        var headBottom = head ? head.getBoundingClientRect().bottom : pr.top;
+        if (rr.top < pr.bottom && rr.bottom > pr.top && (mr2.top < headBottom || mr2.bottom > pr.bottom)) {
+          var top = mr2.top - pr.top + panel.scrollTop - (headBottom - pr.top) - 4;
+          try {
+            panel.scrollTo({ top: Math.max(0, top),
+              behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+          } catch (e) { panel.scrollTop = Math.max(0, top); }
+        }
+      }
+    }
+  }
+  function syncRegBar(open) {
+    var b = $("#ykrRegBarBtn");
+    if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function scrollToReg() {
+    var p = $("#rankPanel"), reg = $("#ykrReg");
+    if (!p || !reg) return;
+    var head = p.querySelector(".panelHead");
+    var headH = head ? head.getBoundingClientRect().height : 61;
+    var top = reg.getBoundingClientRect().top - p.getBoundingClientRect().top + p.scrollTop - headH - 4;
+    try {
+      p.scrollTo({ top: Math.max(0, top),
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    } catch (e) { p.scrollTop = Math.max(0, top); }
   }
   function captureNameDraft() {
     /* 入力中のみ捕捉する（サーバー同期済みの表示名を古い入力欄で上書きしないため。
@@ -2824,6 +2910,16 @@ document.addEventListener('click',e=>{
       h += '<p class="ykr-err">この端末の登録キーがサーバー側と一致しないため、このままでは更新・削除できません。作り直すと新しい登録として登録できますが、古い登録はサーバーに残り、更新・削除できなくなります。ゲームのセーブや選手カードは消えません。</p>' +
         '<div class="ykr-row"><button class="ykr-btn sub" id="ykrReset"' + (busy ? " disabled" : "") + '>登録データを作り直して復帰する</button></div>';
     }
+    /* 一覧を先に出し、登録コントロールは下に折りたたむ。
+       登録目的で来た場合・警告やエラーがある場合・登録部にフォーカスがある場合は開く */
+    var regFocusIds = ["ykrName", "ykrRegTeam", "ykrRegPlayer", "ykrReload", "ykrDelTeam", "ykrDelPlayer"];
+    var regOpenNow = !regManualClosed && (regOpen || !!returnTo || !!pendingNotice || secretMismatch || st.corrupted ||
+      (notice && notice.isErr) || regFocusIds.indexOf(prevFocusId) >= 0);
+    h += '<div id="ykrList">' + (listHtmlByTab[tab] || '<p class="mu">ランキングを読み込み中…</p>') + "</div>";
+    h += '<details class="ykr-reg" id="ykrReg"' + (regOpenNow ? " open" : "") +
+      '><summary id="ykrRegSummary">登録・更新（' + (tab === "team" ? "表示名とチーム登録" : "表示名と選手登録") + "）</summary>";
+    h += '<div id="ykrMsgReg" class="ykr-notice" aria-hidden="true">' +
+      (notice ? '<p class="' + (notice.isErr ? "ykr-err" : "") + '">' + notice.html + "</p>" : "") + "</div>";
     h += '<div class="ykr-row"><input type="text" id="ykrName" placeholder="表示名（' + DISPLAY_NAME_MAX + '文字まで）" aria-label="ランキング表示名" value="' + esc(nameDraft) + '"' + (busy ? " disabled" : "") + '>' +
       '<span class="mu" id="ykrNameCount"></span></div><div class="mu" id="ykrNameHint"></div>';
     if (pendingNotice && tab === "player") h += '<p class="ykr-warn">' + esc(pendingNotice) + "</p>";
@@ -2899,8 +2995,10 @@ document.addEventListener('click',e=>{
     }
     if (st.id && !secretMismatch && !st.corrupted)
       h += '<div class="ykr-row"><button class="ykr-btn sub" id="ykrReset"' + (busy ? " disabled" : "") + '>登録キーが一致しない場合は作り直す</button></div>';
-    h += '<div id="ykrList">' + (listHtmlByTab[tab] || '<p class="mu">ランキングを読み込み中…</p>') + "</div>";
+    h += "</details>";
     h += '<div id="ykrModal"></div>';
+    h += '<div class="ykr-regBar"><button type="button" id="ykrRegBarBtn" aria-expanded="' + regOpenNow +
+      '" aria-controls="ykrReg">登録・更新（' + (tab === "team" ? "表示名とチーム登録" : "表示名と選手登録") + "）</button></div>";
     p.innerHTML = h;
     bindRankEvents(p);
     updateNameHint();
@@ -2908,7 +3006,12 @@ document.addEventListener('click',e=>{
     else if (prevFocusId) {
       var fe = document.getElementById(prevFocusId);
       if (fe && !fe.disabled) { try { fe.focus(); if (prevSel && fe.setSelectionRange) fe.setSelectionRange(prevSel[0], prevSel[1]); } catch (e) {} }
-      else { var me = $("#ykrMsg"); if (me) { try { me.focus(); } catch (e) {} } }
+      else if (regFocusIds.indexOf(prevFocusId) >= 0) {
+        /* 登録部で操作中（通信中でボタン無効など）は上部の通知へ飛ばさず、その場に留まる */
+        var sum = $("#ykrRegSummary");
+        if (sum) { try { sum.focus({ preventScroll: true }); } catch (e) {} }
+      }
+      else { var me = $("#ykrMsg"); if (me) { try { me.focus({ preventScroll: true }); } catch (e) {} } }
     }
   }
 
@@ -2988,6 +3091,26 @@ document.addEventListener('click',e=>{
     var dt = $("#ykrDelTeam"); if (dt) dt.onclick = function () { modalKind = "deleteTeam"; showModal(); };
     var dp = $("#ykrDelPlayer"); if (dp) dp.onclick = function () { modalKind = "deletePlayer"; showModal(); };
     var retry = $("#ykrRetry"); if (retry) retry.onclick = loadRanking;
+    var reg = $("#ykrReg");
+    if (reg) {
+      reg.addEventListener("toggle", function () { regOpen = reg.open; syncRegBar(reg.open); });
+      var sum = $("#ykrRegSummary");
+      if (sum) sum.addEventListener("click", function () {
+        /* クリック直後はまだ開閉前。手動で閉じた場合は自動オープン条件より優先する */
+        if (reg.open) { regManualClosed = true; regOpen = false; }
+        else { regManualClosed = false; regOpen = true; }
+        syncRegBar(!reg.open);
+      });
+    }
+    var barBtn = $("#ykrRegBarBtn");
+    if (barBtn) barBtn.onclick = function () {
+      if (busy) return;
+      var reg2 = $("#ykrReg");
+      if (!reg2) return;
+      if (reg2.open) { regManualClosed = true; regOpen = false; reg2.open = false; }
+      else { regManualClosed = false; regOpen = true; reg2.open = true; scrollToReg(); }
+      syncRegBar(reg2.open);
+    };
   }
   function setListHtml(forTab, html) {
     listHtmlByTab[forTab] = html;
@@ -3078,10 +3201,12 @@ document.addEventListener('click',e=>{
         return;
       }
       setListHtml(forTab, tableHtml(normalized, forTab, basisLabel));
+      if (regScrollPending) { regScrollPending = false; if (returnTo && !regManualClosed) scrollToReg(); }
     }).catch(function (e) {
       if (gen !== loadGen) return;
       setListHtml(forTab, '<p class="ykr-err">' + esc(friendlyError(e, "load")) + "</p>" +
         '<div class="ykr-row"><button class="ykr-btn sub" id="ykrRetry">再試行</button></div>');
+      if (regScrollPending) { regScrollPending = false; if (returnTo && !regManualClosed) scrollToReg(); }
     });
   }
   function tableHtml(data, forTab, basisLabel) {
@@ -3124,25 +3249,25 @@ document.addEventListener('click',e=>{
         r.player_name === st.id.player_name;
     }
     if (forTab === "team") {
-      h += '<table class="ykr-table"><colgroup><col style="width:34px"><col><col style="width:62px"><col style="width:68px"></colgroup>' +
-        '<tr><th>順位</th><th>表示名</th><th class="r">チーム力</th><th class="r">日付</th></tr>';
+      h += '<table class="ykr-table"><colgroup><col class="ykr-cRank"><col><col class="ykr-cPower"><col class="ykr-cDate"></colgroup>' +
+        '<thead><tr><th>順位</th><th>表示名</th><th class="r">チーム力</th><th class="r">日付</th></tr></thead><tbody>';
       rows.forEach(function (r, idx) {
         h += '<tr' + (isMine(r) ? ' class="me"' : "") + "><td>" + esc(r.rank != null ? r.rank : computedRanks[idx]) +
           '</td><td title="' + esc(r.display_name) + '">' + esc(r.display_name) +
           '</td><td class="r">' + esc(r.score) + '</td><td class="r" title="' + esc(r.date) + '">' + esc(fmtDate(r.date)) + "</td></tr>";
       });
     } else {
-      h += '<table class="ykr-table"><colgroup><col style="width:32px"><col style="width:27%"><col><col style="width:40px"><col style="width:38px"><col style="width:64px"></colgroup>' +
-        '<tr><th>順位</th><th>表示名</th><th>選手名</th><th>守備</th><th class="r">総合</th><th class="r">日付</th></tr>';
+      h += '<table class="ykr-table"><colgroup><col class="ykr-cRankP"><col class="ykr-cName"><col><col class="ykr-cPos"><col class="ykr-cOverall"><col class="ykr-cDate"></colgroup>' +
+        '<thead><tr><th>順位</th><th>表示名</th><th>選手名</th><th>守備</th><th class="r">総合</th><th class="r">日付</th></tr></thead><tbody>';
       rows.forEach(function (r, idx) {
         h += '<tr' + (isMine(r) ? ' class="me"' : "") + "><td>" + esc(r.rank != null ? r.rank : computedRanks[idx]) +
           '</td><td title="' + esc(r.display_name) + '">' + esc(r.display_name) +
           '</td><td title="' + esc(r.player_name) + '">' + esc(r.player_name) +
-          "</td><td>" + esc(r.position) +
+          '</td><td class="ykr-pos">' + esc(r.position) +
           '</td><td class="r">' + esc(r.score) + '</td><td class="r" title="' + esc(r.date) + '">' + esc(fmtDate(r.date)) + "</td></tr>";
       });
     }
-    return h + "</table>";
+    return h + "</tbody></table>";
   }
 
   /* ---------- 登録 ---------- */
@@ -3515,6 +3640,8 @@ document.addEventListener('click',e=>{
     }
     if (origin !== undefined) returnTo = origin;
     modalKind = null;
+    regManualClosed = false; /* 開き直しでは自動オープン条件をあらためて適用する */
+    regScrollPending = !!returnTo;
     var p = $("#rankPanel"); if (!p) return;
     rememberPanelHome(p);
     if (returnTo === "final") {
@@ -3533,6 +3660,7 @@ document.addEventListener('click',e=>{
     renderRank();
     loadRanking();
     p.scrollTop = 0;
+    if (returnTo) scrollToReg(); /* 一覧取得後にもう一度寄せる（regScrollPending） */
     try {
       p.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     } catch (e) {}
